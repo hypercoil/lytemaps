@@ -5,8 +5,7 @@ Functions for working with data/osf.json file
 
 import json
 import os
-
-from pkg_resources import resource_filename
+from importlib.resources import files
 
 from .utils import _get_session, _md5_sum_file
 
@@ -24,9 +23,7 @@ REDIR_KEYS = ['space', 'den']
 INFO_KEYS = ['source', 'refs', 'comments', 'demographics']
 
 # distribution JSON
-OSFJSON = resource_filename(
-    'lytemaps', os.path.join('datasets', 'data', 'osf.json')
-)
+OSFJSON = str(files('lytemaps').joinpath('datasets/data/osf.json'))
 
 
 def parse_filename(fname, return_ext=True, verbose=False):

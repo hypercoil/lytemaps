@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "lytemaps"
-version = "0.0.3"
+version = "0.0.4"
 description = "Lightweight implementation of neuromaps"
 authors = [
   { name = "Network Neuroscience Lab" },
@@ -23,13 +23,15 @@ classifiers = [
     "Operating System :: POSIX :: Linux",
     "Operating System :: MacOS :: MacOS X",
 ]
-requires-python = ">=3.8"
+requires-python = ">=3.10"
 dependencies = [
     "joblib",
     "nibabel >=3.0.0",
     "numpy >=1.14.0",
     "pooch",
+    "requests",
     "scipy >=0.17",
+    "templateflow >=25.1.1",
 ]
 
 [project.urls]
@@ -50,7 +52,11 @@ omit = [
 [tool.pytest.ini_options]
 doctest_optionflags = "NORMALIZE_WHITESPACE"
 xfail_strict = true
-addopts = "-rx"
+addopts = "-rx -m 'not network and not slow'"
+markers = [
+    "network: marks tests that require network access (deselected by default)",
+    "slow: marks tests that run real resampling (deselected by default)",
+]
 
 [tool.ruff]
 ignore = [

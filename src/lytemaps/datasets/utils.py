@@ -7,12 +7,12 @@ import hashlib
 import json
 import os
 import warnings
+from importlib.resources import files
 from pathlib import Path
 from typing import Any, List, Mapping, Optional, Tuple, Union
 
 import pooch
 import requests
-from pkg_resources import resource_filename
 
 RESTRICTED = ["grh4d"]
 BASE_URL = 'https://files.osf.io/v1/resources/' # Not currently used
@@ -69,11 +69,7 @@ def _disaggregate_resources(return_restricted: bool = False) -> Tuple[
     Mapping[str, str],
     Mapping[str, str],
 ]:
-    # TODO: Migrate to importlib.resources
-    fn = resource_filename(
-        'lytemaps',
-        os.path.join('datasets', 'data', 'osf.json'),
-    )
+    fn = str(files('lytemaps').joinpath('datasets/data/osf.json'))
     with open(fn) as src:
         atlas_resources = _osfify_urls(json.load(src), return_restricted)
 
@@ -185,9 +181,7 @@ def get_dataset_info(
         Information on requested data
     """
 
-    # TODO: Migrate to importlib.resources
-    fn = resource_filename('lytemaps',
-                           os.path.join('datasets', 'data', 'osf.json'))
+    fn = str(files('lytemaps').joinpath('datasets/data/osf.json'))
     with open(fn) as src:
         osf_resources = _osfify_urls(json.load(src), return_restricted)
 

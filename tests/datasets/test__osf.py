@@ -3,7 +3,14 @@
 Unit tests for OSF interfaces
 """
 
-from pkg_resources import resource_filename
+from importlib.resources import files
+
+
+def resource_filename(package: str, resource: str) -> str:
+    """Back-compat shim for the test file's legacy
+    pkg_resources.resource_filename calls; mirrors the Phase 0
+    fix applied to the source modules."""
+    return str(files(package).joinpath(resource))
 
 import pytest
 

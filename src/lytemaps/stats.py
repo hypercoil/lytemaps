@@ -9,13 +9,25 @@ import numpy as np
 from scipy import special
 from scipy import stats as sstats
 
-try:
-    from scipy.stats._stats_py import _chk2_asarray  # scipy >= 1.8.0
-except ImportError:
-    from scipy.stats.stats import _chk2_asarray  # scipy < 1.8.0
-
 from .images import load_data
 from .utils import check_random_state
+
+
+def _chk2_asarray(a, b, axis):
+    # Inlined from scipy.stats._stats_py (private API in scipy <
+    # 1.16). Vendored here to keep lytemaps decoupled from scipy
+    # internals, which have moved/disappeared over scipy releases.
+    if axis is None:
+        a = np.ravel(a)
+        b = np.ravel(b)
+        outaxis = 0
+    else:
+        a = np.asarray(a)
+        b = np.asarray(b)
+        outaxis = axis
+    if a.size == 0 or b.size == 0:
+        raise ValueError("Input vector should not be empty.")
+    return a, b, outaxis
 
 
 def compare_images(src, trg, metric='pearsonr', ignore_zero=True, nulls=None,
