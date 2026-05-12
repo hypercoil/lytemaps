@@ -1,0 +1,271 @@
+# -*- coding: utf-8 -*-
+"""Tests for the unified fetcher in ``lytemaps.datasets.fetch``."""
+from __future__ import annotations
+
+from pathlib import Path
+
+import pytest
+
+from lytemaps.datasets import (
+    available_atlases,
+    available_templates,
+    fetch_surface,
+    fetch_template,
+    fetch_transform,
+    template_citations,
+    template_description,
+)
+from lytemaps.datasets.fetch import fetch
+from lytemaps.types import SurfaceSpec, TemplateSpec, TransformSpec
+
+
+# ---------------------------------------------------------------------------
+# Catalog
+# ---------------------------------------------------------------------------
+
+
+class TestCatalog:
+    def test_available_templates_includes_civet(self):
+        # CIVET is the one OSF-only template; the unified
+        # catalog should still surface it alongside templateflow's.
+        out = available_templates()
+        assert "civet" in out
+        assert "fsLR" in out
+        assert "NMT31Sym" in out
+
+    def test_available_templates_filter_excludes_civet_for_macaque(self):
+        out = available_templates(species="macaque")
+        assert "civet" not in out
+        assert "NMT31Sym" in out
+
+    def test_available_atlases_for_nmt31sym_non_empty(self):
+        # NMT31Sym ships CHARM/SARM/D99 atlases.
+        atlases = available_atlases(template="NMT31Sym")
+        assert isinstance(atlases, list)
+        assert "CHARM" in atlases
+
+    def test_template_description_for_fslr(self):
+        d = template_description("fsLR")
+        assert d["Identifier"] == "fsLR"
+
+    def test_template_citations_for_fslr(self):
+        cites = template_citations("fsLR")
+        assert isinstance(cites, tuple)
+        assert len(cites) > 0
+        # The fsLR descriptor cites the Van Essen 2012 DOI.
+        assert any("10.1093/cercor/bhr291" in c for c in cites)
+
+
+# ---------------------------------------------------------------------------
+# fetch_surface — the canonical hyve entry point
+# ---------------------------------------------------------------------------
+
+
+class TestFetchSurface:
+    @pytest.mark.network
+    def test_fslr_l_midthickness(self):
+        p = fetch_surface(template="fsLR", density="32k", hemi="L")
+        assert isinstance(p, Path)
+        assert p.exists()
+        assert p.name.endswith("_midthickness.surf.gii")
+
+    @pytest.mark.network
+    def test_fslr_l_inflated(self):
+        # NB: templateflow's fsLR ships midthickness / inflated /
+        # veryinflated / sphere / flat — but not pial. (Pial is
+        # subject-specific in HCP and isn't a Conte69 template.)
+        out = fetch_surface(
+            template="fsLR", density="32k", hemi="L",
+            suffix="inflated",
+        )
+        paths = out if isinstance(out, list) else [out]
+        assert all(isinstance(p, Path) for p in paths)
+        assert all("inflated" in p.name for p in paths)
+
+    @pytest.mark.network
+    def test_macaque_midthickness(self):
+        # New multi-species capability that wasn't in v0.0.3.
+        # NMT31Sym ships a plain midthickness and a desc-inf300
+        # variant — without `desc=`, multiple files match, so
+        # the fetcher returns a list.
+        out = fetch_surface(
+            template="NMT31Sym", hemi="L", suffix="midthickness",
+        )
+        assert isinstance(out, (Path, list))
+        if isinstance(out, list):
+            assert all(p.exists() for p in out)
+            assert all("NMT31Sym" in p.name for p in out)
+        else:
+            assert out.exists()
+
+    @pytest.mark.network
+    def test_as_spec_returns_surface_spec(self):
+        s = fetch_surface(
+            template="fsLR", density="32k", hemi="L", as_spec=True,
+        )
+        assert isinstance(s, SurfaceSpec)
+        assert s.template == "fsLR"
+        assert s.hemi == "L"
+        assert s.density == "32k"
+        assert s.suffix == "midthickness"
+        assert s.source == "templateflow"
+
+    def test_validation_rejects_missing_hemi(self):
+        with pytest.raises(ValueError):
+            fetch_surface(template="fsLR", density="32k")
+
+    def test_validation_rejects_invalid_hemi(self):
+        with pytest.raises(ValueError):
+            fetch_surface(template="fsLR", density="32k", hemi="B")
+
+
+# ---------------------------------------------------------------------------
+# fetch_template — generic template fetch
+# ---------------------------------------------------------------------------
+
+
+class TestFetchTemplate:
+    @pytest.mark.network
+    def test_fetch_mni152_t1w(self):
+        out = fetch_template(
+            template="MNI152NLin2009cAsym",
+            suffix="T1w",
+            resolution=1,
+        )
+        paths = out if isinstance(out, list) else [out]
+        assert all(isinstance(p, Path) and p.exists() for p in paths)
+        assert all(p.name.endswith(".nii.gz") for p in paths)
+
+    @pytest.mark.network
+    def test_fetch_template_as_spec(self):
+        out = fetch_template(
+            template="MNI152NLin2009cAsym",
+            suffix="T1w",
+            resolution=1,
+            as_spec=True,
+        )
+        # Multiple T1w files at res-1 may match (e.g., desc-brain
+        # variants); take whichever specs we get and confirm
+        # the entity tuple is correct.
+        specs = out if isinstance(out, list) else [out]
+        assert all(isinstance(s, TemplateSpec) for s in specs)
+        for s in specs:
+            assert s.template == "MNI152NLin2009cAsym"
+            assert s.suffix == "T1w"
+            assert s.resolution == 1
+            assert s.source == "templateflow"
+
+
+# ---------------------------------------------------------------------------
+# fetch_transform — templateflow xfm files
+# ---------------------------------------------------------------------------
+
+
+class TestFetchTransform:
+    @pytest.mark.network
+    def test_fetch_mni_to_mni_xfm(self):
+        # A known templateflow transform pair.
+        out = fetch_transform(
+            from_template="MNI152NLin6Asym",
+            to_template="MNI152NLin2009cAsym",
+            mode="image",
+        )
+        # Single Path or list depending on file count.
+        if isinstance(out, list):
+            assert all(p.exists() for p in out)
+        else:
+            assert out.exists()
+
+    def test_validation_requires_from_and_to(self):
+        with pytest.raises(ValueError):
+            fetch_transform(from_template="MNI152NLin6Asym",
+                            to_template="")
+
+
+# ---------------------------------------------------------------------------
+# fetch_atlas — dispatching on call shape
+# ---------------------------------------------------------------------------
+
+
+class TestFetchAtlasDispatch:
+    def test_keyword_shape_routes_to_unified(self):
+        # We don't actually fetch (no network mark on this test);
+        # we just verify the call doesn't raise the legacy-shape
+        # error, and validation kicks in on missing entities.
+        from lytemaps.datasets import fetch_atlas
+        # template + atlas → unified path; missing other entities
+        # is fine until the templateflow query runs.
+        # Use try_match indirectly via the chain: this should
+        # find no match (we don't supply enough entities to
+        # disambiguate) and fall through to FileNotFoundError.
+        with pytest.raises((FileNotFoundError, ValueError)):
+            fetch_atlas(template="fsLR", atlas="DefinitelyNotAnAtlas")
+
+    def test_positional_shape_emits_deprecation_warning(self):
+        # Legacy: fetch_atlas('fsLR', '32k'). We don't want to
+        # download (would hit OSF or templateflow legacy), so we
+        # just verify the warning is emitted and the original
+        # function is invoked.
+        from lytemaps.datasets import fetch_atlas
+        with pytest.warns(DeprecationWarning):
+            try:
+                fetch_atlas("not-a-real-atlas-name", "32k")
+            except Exception:
+                # OSF will likely raise — we just care about the
+                # warning emission.
+                pass
+
+    def test_atlas_keyword_without_template_raises(self):
+        from lytemaps.datasets import fetch_atlas
+        with pytest.raises(TypeError):
+            fetch_atlas()
+
+
+# ---------------------------------------------------------------------------
+# Unified fetch routing
+# ---------------------------------------------------------------------------
+
+
+class TestUnifiedFetchRouting:
+    def test_civet_query_falls_through_to_not_implemented(self):
+        # CIVET isn't in templateflow; Phase B's OSF backend is
+        # a stub; so the unified fetcher should fall through
+        # with a clear FileNotFoundError mentioning both.
+        with pytest.raises(FileNotFoundError) as exc:
+            fetch(
+                {"template": "civet", "density": "41k", "hemi": "L"},
+                context="surface",
+            )
+        assert "civet" in str(exc.value) or "templateflow" in str(exc.value).lower()
+
+
+# ---------------------------------------------------------------------------
+# Public surface
+# ---------------------------------------------------------------------------
+
+
+class TestPublicSurface:
+    def test_imports_at_dataset_namespace(self):
+        from lytemaps import datasets
+        for name in (
+            "fetch_template",
+            "fetch_surface",
+            "fetch_transform",
+            "fetch_atlas",
+            "available_templates",
+            "available_atlases",
+            "template_description",
+            "template_citations",
+        ):
+            assert hasattr(datasets, name), f"missing: {name}"
+
+    def test_legacy_fetch_fsaverage_still_imports(self):
+        # Back-compat: the legacy public surface is preserved.
+        from lytemaps.datasets import (
+            fetch_civet,
+            fetch_fsaverage,
+            fetch_fslr,
+            fetch_mni152,
+            fetch_annotation,
+            available_annotations,
+        )
