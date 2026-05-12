@@ -269,3 +269,57 @@ class TestPublicSurface:
             fetch_annotation,
             available_annotations,
         )
+
+
+# ---------------------------------------------------------------------------
+# Hypercoil RGBA colormaps (per-vertex RGBA over fsLR / fsaverage)
+# ---------------------------------------------------------------------------
+
+
+class TestHypercoilColormaps:
+    """The OSF-hosted per-vertex RGBA colormaps shipped under
+    ``source='hypercoil'`` with ``tags=['colormap']``.
+
+    These aren't traditional brain annotations — they're vertex-
+    level RGBA palettes that downstream tools project onto
+    arbitrary parcellations. Registered under the ``annotations``
+    namespace because that's the existing OSF-fetch surface.
+    """
+
+    def test_registered_for_both_templates(self):
+        from lytemaps.datasets import available_annotations
+        keys = list(available_annotations(source="hypercoil"))
+        # 2 desc × 2 space = 4 keys (hemis collapse in the key tuple).
+        assert len(keys) == 4
+        spaces = {k[2] for k in keys}
+        descs = {k[1] for k in keys}
+        assert spaces == {"fsLR", "fsaverage"}
+        assert descs == {"modal", "network"}
+
+    def test_filtering_by_desc(self):
+        from lytemaps.datasets import available_annotations
+        modal = list(available_annotations(source="hypercoil", desc="modal"))
+        network = list(available_annotations(source="hypercoil", desc="network"))
+        assert len(modal) == 2  # one per template
+        assert len(network) == 2
+
+    def test_filtering_by_tag(self):
+        # Every hypercoil entry carries the 'colormap' tag.
+        from lytemaps.datasets import available_annotations
+        cmaps = list(available_annotations(tags="colormap"))
+        # Future-proof against more colormap sources: at least
+        # the 4 we just registered.
+        assert len(cmaps) >= 4
+
+    @pytest.mark.network
+    def test_fetch_one_returns_local_path(self, tmp_path):
+        from lytemaps.datasets import fetch_annotation
+        p = fetch_annotation(
+            source="hypercoil", desc="modal",
+            space="fsLR", hemi="L",
+            verbose=0,
+        )
+        # Returned path exists on disk and is a .gii.
+        import os
+        assert os.path.exists(p)
+        assert str(p).endswith(".gii")
