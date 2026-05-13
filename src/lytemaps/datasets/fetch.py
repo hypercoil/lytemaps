@@ -267,6 +267,7 @@ def fetch_surface(
     extension: str = ".surf.gii",
     cohort: int | None = None,
     desc: str | None = None,
+    space: str | None = None,
     data_dir: Path | None = None,
     as_spec: bool = False,
     verbose: int = 1,
@@ -277,6 +278,15 @@ def fetch_surface(
     'midthickness'``, ``extension='.surf.gii'``. Pass a different
     suffix to retrieve ``pial``/``white``/``inflated``/
     ``sphere``/etc.
+
+    ``space`` selects a registered surface — e.g.
+    ``space='fsLR'`` on a ``template='fsaverage'``,
+    ``suffix='sphere'`` query returns the fsaverage sphere that
+    has been warped onto fsLR's coordinate convention
+    (templateflow ships these as ``tpl-fsaverage_space-fsLR_
+    hemi-L_den-164k_sphere.surf.gii``). The default ``None``
+    excludes the registered files, returning the bare
+    template-native sphere.
     """
     return fetch(
         {
@@ -287,6 +297,7 @@ def fetch_surface(
             "extension": extension,
             "cohort": cohort,
             "desc": desc,
+            "space": space,
         },
         context="surface",
         as_spec=as_spec,

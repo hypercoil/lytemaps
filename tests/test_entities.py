@@ -107,11 +107,18 @@ class TestContextAliases:
             context="atlas",
         ) == {"template": "fsLR", "atlas": "Schaefer2018"}
 
-    def test_space_rewrites_in_surface_context(self):
+    def test_space_kept_in_surface_context(self):
+        # Surface context preserves ``space=`` as a separate
+        # filename entity (used by templateflow to distinguish
+        # bare vs registered spheres, e.g.
+        # ``tpl-fsaverage_space-fsLR_..._sphere.surf.gii``).
+        # The neuromaps shorthand "space= means template=" no
+        # longer applies here — callers must say ``template=``
+        # explicitly in surface queries.
         assert normalise(
-            {"space": "fsLR", "hemi": "L"},
+            {"template": "fsLR", "space": "fsaverage", "hemi": "L"},
             context="surface",
-        ) == {"template": "fsLR", "hemi": "L"}
+        ) == {"template": "fsLR", "space": "fsaverage", "hemi": "L"}
 
     def test_space_kept_in_annotation_context(self):
         # neuromaps uses ``space`` as the annotation's template
@@ -237,13 +244,20 @@ class TestValidate:
 
 class TestRoundTrip:
     def test_neuromaps_idiom(self):
-        # The neuromaps shorthand for "fsLR midthickness left at 32k".
+        # The neuromaps shorthand "space= means template=" still
+        # works in the legacy template/atlas contexts. Surface
+        # context, by contrast, preserves ``space=`` as the BIDS
+        # filename entity (see ``test_space_kept_in_surface_context``).
         q = normalise(
-            {"space": "fsLR", "den": "32k", "hemi": "L"},
-            context="surface",
+            {"space": "fsLR", "den": "32k", "atlas": "Schaefer2018"},
+            context="atlas",
         )
-        validate_query(q, fetch_type="surface")
-        assert q == {"template": "fsLR", "density": "32k", "hemi": "L"}
+        validate_query(q, fetch_type="atlas")
+        assert q == {
+            "template": "fsLR",
+            "density": "32k",
+            "atlas": "Schaefer2018",
+        }
 
     def test_templateflow_idiom(self):
         q = normalise(

@@ -17,6 +17,9 @@ def _chk2_asarray(a, b, axis):
     # Inlined from scipy.stats._stats_py (private API in scipy <
     # 1.16). Vendored here to keep lytemaps decoupled from scipy
     # internals, which have moved/disappeared over scipy releases.
+    # Empty-input policy: pass through unchanged. ``efficient_pearsonr``
+    # handles empty arrays explicitly downstream (NaN return),
+    # matching the pre-scipy-1.16 behaviour callers depend on.
     if axis is None:
         a = np.ravel(a)
         b = np.ravel(b)
@@ -25,8 +28,6 @@ def _chk2_asarray(a, b, axis):
         a = np.asarray(a)
         b = np.asarray(b)
         outaxis = axis
-    if a.size == 0 or b.size == 0:
-        raise ValueError("Input vector should not be empty.")
     return a, b, outaxis
 
 
@@ -289,7 +290,10 @@ def efficient_pearsonr(a, b, ddof=1, nan_policy='propagate', return_pval=True):
     if return_pval:
         # taken from scipy.stats
         ab = (n_obs / 2) - 1
-        prob = 2 * special.btdtr(ab, ab, 0.5 * (1 - np.abs(corr)))
+        # scipy.special.btdtr was removed in scipy 1.15; the
+        # regularized incomplete beta function ``betainc(a, b, x)``
+        # is the same quantity.
+        prob = 2 * special.betainc(ab, ab, 0.5 * (1 - np.abs(corr)))
 
         return corr, prob
 

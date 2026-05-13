@@ -115,14 +115,19 @@ Context = Literal["template", "atlas", "annotation", "transform", "surface"]
 CONTEXT_ALIASES: Final[Mapping[Context, Mapping[str, str]]] = {
     "template": {"space": "template"},
     "atlas": {"space": "template"},
-    "surface": {"space": "template"},
+    "surface": {},
     "annotation": {},
     "transform": {},
 }
 """Context-sensitive aliases applied on top of :data:`ALIASES`.
-For ``template``/``atlas``/``surface`` contexts, ``space=`` is
-rewritten to ``template=``. For ``annotation`` and ``transform``
-contexts ``space=`` stays as a distinct canonical entity."""
+For ``template`` and ``atlas`` contexts, ``space=`` is rewritten
+to ``template=`` — the templateflow shorthand where "MNI152
+space" means "the MNI152 template." For ``surface``,
+``annotation`` and ``transform`` contexts, ``space=`` stays as a
+distinct canonical entity: it filters the BIDS ``space-X``
+filename entity, which on surfaces distinguishes the bare
+template-native sphere from registered counterparts
+(``tpl-fsaverage_space-fsLR_..._sphere.surf.gii``)."""
 
 
 HEMI_VALUES: Final[frozenset[str]] = frozenset({"L", "R"})
@@ -194,8 +199,6 @@ def normalise(
     context_aliases = CONTEXT_ALIASES.get(context, {})
     out: dict[str, Any] = {}
     for raw_key, value in query.items():
-        if value is None:
-            continue
         canonical = ALIASES.get(
             raw_key,
             context_aliases.get(raw_key, raw_key),
@@ -206,6 +209,18 @@ def normalise(
                 f"{canonical!r}); canonical entities are: "
                 f"{sorted(CANONICAL_ENTITIES)}."
             )
+        # ``None`` values are dropped in every context except
+        # ``surface``, where ``space=None`` is *meaningful* — it
+        # filters for files with no ``space-X`` filename entity
+        # (the bare template-native surface, e.g. fsLR's
+        # ``tpl-fsLR_..._sphere.surf.gii`` as opposed to the
+        # ``tpl-fsLR_space-fsaverage_..._sphere.surf.gii``
+        # registered counterpart). This propagates the templateflow
+        # API's ``space=None`` filtering semantics one layer up.
+        if value is None and not (
+            context == "surface" and canonical == "space"
+        ):
+            continue
         out[canonical] = value
     return out
 
