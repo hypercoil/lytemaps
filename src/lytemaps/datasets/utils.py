@@ -112,7 +112,33 @@ def _disaggregate_resources(return_restricted: bool = False) -> Tuple[
     for atlas, data in atlas_resources.items():
         try:
             for granularity, info in data.items():
-                key = f'tpl-{atlas}_granularity-{granularity}.tar.gz'
+                # Detect the per-file lazy-fetch model: granularities
+                # that are already BIDS-style filename stems (contain
+                # any of ``cohort-``, ``res-``, ``hemi-``, or a
+                # literal ``.json``/``.tsv``/``.gii``/``.nii``
+                # extension) name a single file rather than a per-
+                # density tarball. Register them with their real
+                # filenames so pooch caches/saves them correctly.
+                # Falls back to the tarball naming for the legacy
+                # density-keyed entries (civet, fsaverage, fsLR,
+                # MNI152).
+                is_per_file = (
+                    any(tok in granularity for tok in ('cohort-', 'res-', 'hemi-'))
+                    or granularity.endswith(('.json', '.tsv', '.gii', '.gii.gz', '.nii', '.nii.gz'))
+                )
+                if is_per_file:
+                    if any(granularity.endswith(ext) for ext in ('.json', '.tsv', '.gii', '.gii.gz', '.nii', '.nii.gz')):
+                        # Already has an extension; register as-is
+                        # under the atlas's tpl-<atlas>/ subdir.
+                        fname = granularity
+                    else:
+                        # Entity stem; default to .nii.gz (the BME-X
+                        # convention; revisit if a per-file atlas
+                        # ships .gii or other extensions).
+                        fname = f'tpl-{atlas}_{granularity}.nii.gz'
+                    key = f'tpl-{atlas}/{fname}'
+                else:
+                    key = f'tpl-{atlas}_granularity-{granularity}.tar.gz'
                 url = info['url']
                 md5 = f"md5:{info['md5']}"
                 atlas_registry[key] = md5

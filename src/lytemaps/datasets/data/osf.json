@@ -105,6 +105,72 @@
     ],
     "md5": "8e6c4679366031d44b030e9566e101a0"
   },
+  "BMEX": {
+    "template_description.json": {
+      "url": ["qpjx6", "6a175f0b057c9bfee28293d7"],
+      "md5": "29c7a06f3a01ed3eaaaedce5a73d0bca"
+    },
+    "cohort-1_res-08_T2w": {
+      "url": ["qpjx6", "6a175f0cea7c74b6e1829204"],
+      "md5": "10cd2a4cef70d53fc01554667518822e"
+    },
+    "cohort-2_res-08_T1w": {
+      "url": ["qpjx6", "6a175f0d365b2e64af829b0d"],
+      "md5": "90b082fe1d0f3c5ab9282d2b9693d4bc"
+    },
+    "cohort-2_res-08_T2w": {
+      "url": ["qpjx6", "6a175f0bd7bb299e22cc768c"],
+      "md5": "6aa5c257d3221e3fa457ba3816a152dd"
+    },
+    "cohort-3_res-08_T1w": {
+      "url": ["qpjx6", "6a175f0c365b2e64af829b0b"],
+      "md5": "90b082fe1d0f3c5ab9282d2b9693d4bc"
+    },
+    "cohort-3_res-08_T2w": {
+      "url": ["qpjx6", "6a175f078b3b06f044f7ce54"],
+      "md5": "6aa5c257d3221e3fa457ba3816a152dd"
+    },
+    "cohort-4_res-08_T1w": {
+      "url": ["qpjx6", "6a175f0f3ac531f040f7cb40"],
+      "md5": "d411b861c8afd41141e2a87e4157fd3e"
+    },
+    "cohort-4_res-08_T2w": {
+      "url": ["qpjx6", "6a175f0dd7bb299e22cc7690"],
+      "md5": "7adaa653ed5a0fed0e3e41aeb8d4ede9"
+    },
+    "cohort-5_res-08_T1w": {
+      "url": ["qpjx6", "6a175f0d228de06907cc7b3a"],
+      "md5": "521dfae6c708fb021eaafe6c8853c15d"
+    },
+    "cohort-5_res-08_T2w": {
+      "url": ["qpjx6", "6a175f0f86a6ec448b829288"],
+      "md5": "5716cab3aed2aff34d421bb09e010d92"
+    },
+    "cohort-6_res-08_T1w": {
+      "url": ["qpjx6", "6a175f0eddadf8f7c44a5d70"],
+      "md5": "a340faaff299ab03666c44a10026fbbe"
+    },
+    "cohort-6_res-08_T2w": {
+      "url": ["qpjx6", "6a175f10eb30319adbf7c7cd"],
+      "md5": "392bc4504fe0100091fb008253e75b48"
+    },
+    "cohort-7_res-08_T1w": {
+      "url": ["qpjx6", "6a175f10ccd4eebd66cc7ee6"],
+      "md5": "a340faaff299ab03666c44a10026fbbe"
+    },
+    "cohort-7_res-08_T2w": {
+      "url": ["qpjx6", "6a175f0f8b3b06f044f7ce57"],
+      "md5": "392bc4504fe0100091fb008253e75b48"
+    },
+    "cohort-8_res-08_T1w": {
+      "url": ["qpjx6", "6a175f10923496f370cc7762"],
+      "md5": "c1bcafb96e42b810992db6515cecd0c2"
+    },
+    "cohort-8_res-08_T2w": {
+      "url": ["qpjx6", "6a175f0dd7bb299e22cc768e"],
+      "md5": "5ae33f28d5fc5cd165e5eff04e30e7ff"
+    }
+  },
   "annotations": [
     {
       "source": "abagen",

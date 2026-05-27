@@ -26,8 +26,30 @@ DENSITIES = dict(
     fsaverage=['3k', '10k', '41k', '164k'],
     fsLR=['4k', '8k', '32k', '164k'],
     MNI152=['1mm', '2mm', '3mm'],
+    # BME-X templates are a single 0.8mm-iso template family (8
+    # age cohorts x {T1w, T2w}, cohort-1 fetal is T2w-only). The
+    # 'all' key reflects the single tarball that packages every
+    # cohort + modality; per-cohort + per-modality selection
+    # happens inside ``fetch_bmex``.
+    BMEX=['all'],
 )
 """Available densities, or resolutions for MNI152, of each atlas."""
+
+# Cohort label aliases for BME-X (cohorts 1..8 = fetal, then
+# 0/3/6/9/12/18/24-month). The canonical id is the integer; the
+# string labels are convenience for callers who'd rather write
+# ``fetch_bmex(cohort='month24')`` than ``cohort=8``.
+_BMEX_COHORT_ALIAS: Mapping[Any, int] = {
+    'fetal': 1, 1: 1, '1': 1,
+    'month0': 2, 'mo0': 2, '0mo': 2, 2: 2, '2': 2,
+    'month3': 3, 'mo3': 3, '3mo': 3, 3: 3, '3': 3,
+    'month6': 4, 'mo6': 4, '6mo': 4, 4: 4, '4': 4,
+    'month9': 5, 'mo9': 5, '9mo': 5, 5: 5, '5': 5,
+    'month12': 6, 'mo12': 6, '12mo': 6, 6: 6, '6': 6,
+    'month18': 7, 'mo18': 7, '18mo': 7, 7: 7, '7': 7,
+    'month24': 8, 'mo24': 8, '24mo': 8, 8: 8, '8': 8,
+    'adult': 8,  # Sun et al. NBME 2025: month24 is the adult-applicable variant
+}
 
 
 _atlas_docs = dict(
@@ -216,6 +238,100 @@ Returns
 -------
 {genericatlas}
 """.format(**_atlas_docs, densities="', '".join(DENSITIES['MNI152']))
+
+
+def fetch_bmex(
+    cohort: Any = 'month24',
+    suffix: str | None = None,
+    verbose: int = 1,
+) -> Bunch | Path:
+    """Fetch BME-X (Brain MRI Enhancement) lifespan templates.
+
+    The BME-X release ships **custom DBC-Lab averaged templates**
+    at 0.8 mm isotropic spacing across 8 age cohorts -- fetal
+    (T2w only) and the seven monthly ages 0/3/6/9/12/18/24 months
+    (each with T1w and T2w). Per Sun et al. NBME 2025, the
+    24-month cohort is also used for adult inference; we map
+    ``cohort='adult'`` to cohort 8 for convenience.
+
+    The templates are NOT derived from MNI152, MNI-Pediatric-Asym,
+    MNI-Infant (Fonov), NIHPD, or the UNC Infant Atlas (Shi); they
+    are custom averages co-registered to a shared internal frame
+    (origin -73.3, -122.2, -137.3 mm; intensity range [0, 1000]).
+
+    Parameters
+    ----------
+    cohort : int, str, or None, default 'month24'
+        Cohort selector. Accepts the integer index 1-8, the
+        string labels 'fetal', 'month0', 'month3', 'month6',
+        'month9', 'month12', 'month18', 'month24', and the
+        alias 'adult' for cohort 8. Pass None to get a Bunch
+        of all 15 files (cohort 1 only has T2w; cohorts 2-8
+        have both T1w and T2w).
+    suffix : {'T1w', 'T2w'}, optional
+        Modality. If given, returns a single Path. If None,
+        returns a Bunch with the cohort's available modalities.
+        Required-but-unavailable combinations (cohort=1 with
+        suffix='T1w') raise ValueError.
+    verbose : int
+
+    Returns
+    -------
+    Path or Bunch
+        Single Path if ``suffix`` is given; a Bunch keyed by
+        ``T1w``/``T2w`` if ``suffix`` is None and ``cohort`` is
+        specified; a Bunch keyed by ``cohort-N_suffix`` if both
+        ``cohort`` and ``suffix`` are None.
+
+    References
+    ----------
+    Sun Y., Wang L., et al. (2025). A foundation model for
+    enhancing magnetic resonance images and downstream
+    segmentation, registration and diagnostic tasks.
+    Nature Biomedical Engineering. doi:10.1038/s41551-024-01283-7.
+    """
+    # Available (cohort, modalities) pairs. Cohort 1 (fetal) is T2-only.
+    cohort_modalities = {
+        i: (['T2w'] if i == 1 else ['T1w', 'T2w']) for i in range(1, 9)
+    }
+
+    def _fetch_one(ci: int, s: str) -> Path:
+        """Pooch-fetch a single tpl-BMEX file by cohort + suffix."""
+        registry_key = f'tpl-BMEX/tpl-BMEX_cohort-{ci}_res-08_{s}.nii.gz'
+        return Path(ATLASES.fetch(registry_key))
+
+    if cohort is None and suffix is None:
+        # Bunch of all 15 files keyed by ``cohort_<N>_<suffix>``.
+        flat: dict[str, Path] = {}
+        for ci, mods in cohort_modalities.items():
+            for s in mods:
+                flat[f'cohort_{ci}_{s}'] = _fetch_one(ci, s)
+        return _bunch_outputs(list(flat.keys()), list(flat.values()), False)
+
+    if cohort is None:
+        raise ValueError(
+            'fetch_bmex: must specify cohort when suffix is given'
+        )
+
+    if cohort not in _BMEX_COHORT_ALIAS:
+        raise ValueError(
+            f'fetch_bmex: unknown cohort {cohort!r}; available: '
+            f'{sorted({k for k in _BMEX_COHORT_ALIAS if isinstance(k, str)})}'
+        )
+    ci = _BMEX_COHORT_ALIAS[cohort]
+    available = cohort_modalities[ci]
+
+    if suffix is None:
+        # Bunch with whatever modalities this cohort has.
+        paths = [_fetch_one(ci, s) for s in available]
+        return _bunch_outputs(available, paths, False)
+
+    if suffix not in available:
+        raise ValueError(
+            f'fetch_bmex: cohort {cohort!r} (index {ci}) has no '
+            f'{suffix} variant; available: {available}'
+        )
+    return _fetch_one(ci, suffix)
 
 
 def fetch_regfusion(atlas: str, verbose: int = 1) -> Bunch:
