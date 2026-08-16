@@ -1,0 +1,14 @@
+{
+  "Authors": [],
+  "DataUseTerms": "PLACEHOLDER \u2014 HCP Open Access Data Use Terms; complete before M3",
+  "License": null,
+  "LicenseFile": "LICENSE",
+  "Name": "enigma",
+  "ReferencesAndLinks": [],
+  "RequiresAcceptance": true,
+  "SourceCommit": null,
+  "SourceRepository": null,
+  "_LicenseText": null,
+  "_hint": "ENIGMA subcortex + conte69 cortical lineage. conte69 is HCP-derived -> RequiresAcceptance true, DataUseTerms = HCP terms.",
+  "_status": "TEMPLATE \u2014 maintainer completes stub fields before M3"
+}

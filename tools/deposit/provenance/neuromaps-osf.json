@@ -1,0 +1,14 @@
+{
+  "Authors": [],
+  "DataUseTerms": null,
+  "License": null,
+  "LicenseFile": "LICENSE",
+  "Name": "neuromaps-osf",
+  "ReferencesAndLinks": [],
+  "RequiresAcceptance": false,
+  "SourceCommit": null,
+  "SourceRepository": null,
+  "_LicenseText": null,
+  "_hint": "neuromaps annotation corpus migrated off OSF 4mw3a. Per-annotation refs live in annotations.json (M2), not here.",
+  "_status": "TEMPLATE \u2014 maintainer completes stub fields before M3"
+}

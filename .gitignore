@@ -3,10 +3,12 @@ docs/generated/
 docs/auto_examples/
 docs/modules/
 
-# Data-host migration (M0+): never commit snapshot bytes or host tokens.
-# The snapshot lives outside the repo by default ($LYTEMAPS_SNAPSHOT_DIR);
-# these guards catch a snapshot dir accidentally pointed inside the tree.
+# Data-host migration (M0+): never commit snapshot/staging bytes or tokens.
+# Snapshot (M0) and staging (M2) live outside the repo by default
+# ($LYTEMAPS_SNAPSHOT_DIR / $LYTEMAPS_STAGING_DIR); these guards catch a
+# dir accidentally pointed inside the tree. dois.json IS committed (public).
 snapshot/
+staging/
 *.part
 tools/deposit/.env
 

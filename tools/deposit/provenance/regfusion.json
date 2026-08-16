@@ -1,0 +1,14 @@
+{
+  "Authors": [],
+  "DataUseTerms": null,
+  "License": null,
+  "LicenseFile": "LICENSE",
+  "Name": "regfusion",
+  "ReferencesAndLinks": [],
+  "RequiresAcceptance": false,
+  "SourceCommit": null,
+  "SourceRepository": null,
+  "_LicenseText": null,
+  "_hint": "Wu et al. registration-fusion MNI<->fsaverage mappings. Confirm SourceRepository (likely ThomasYeoLab) + License.",
+  "_status": "TEMPLATE \u2014 maintainer completes stub fields before M3"
+}

@@ -1,0 +1,14 @@
+{
+  "Authors": [],
+  "DataUseTerms": null,
+  "License": null,
+  "LicenseFile": "LICENSE",
+  "Name": "suitpy",
+  "ReferencesAndLinks": [],
+  "RequiresAcceptance": false,
+  "SourceCommit": null,
+  "SourceRepository": null,
+  "_LicenseText": null,
+  "_hint": "Cerebellar SUIT atlas. Repo likely github.com/DiedrichsenLab/SUITPy; confirm License + SourceCommit.",
+  "_status": "TEMPLATE \u2014 maintainer completes stub fields before M3"
+}

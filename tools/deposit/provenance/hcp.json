@@ -1,0 +1,14 @@
+{
+  "Authors": [],
+  "DataUseTerms": "PLACEHOLDER \u2014 HCP Open Access Data Use Terms; complete before M3",
+  "License": null,
+  "LicenseFile": "LICENSE",
+  "Name": "hcp",
+  "ReferencesAndLinks": [],
+  "RequiresAcceptance": true,
+  "SourceCommit": null,
+  "SourceRepository": null,
+  "_LicenseText": null,
+  "_hint": "HCP / hcp-utils S1200 (MSMAll) + HippUnfold lineage. RequiresAcceptance true; DataUseTerms = HCP Open Access terms.",
+  "_status": "TEMPLATE \u2014 maintainer completes stub fields before M3"
+}

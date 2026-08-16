@@ -1,0 +1,14 @@
+{
+  "Authors": [],
+  "DataUseTerms": null,
+  "License": null,
+  "LicenseFile": "LICENSE",
+  "Name": "civet",
+  "ReferencesAndLinks": [],
+  "RequiresAcceptance": false,
+  "SourceCommit": null,
+  "SourceRepository": null,
+  "_LicenseText": null,
+  "_hint": "CIVET surfaces (MNI). Confirm SourceRepository/License; CIVET is typically distributed under an academic licence.",
+  "_status": "TEMPLATE \u2014 maintainer completes stub fields before M3"
+}
