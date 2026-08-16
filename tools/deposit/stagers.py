@@ -40,15 +40,29 @@ HEMI = {"lh": "L", "rh": "R", "L": "L", "R": "R"}
 # vertex count fixes it unambiguously (verified against the snapshot).
 ENIGMA_DEN = {163842: "164k", 40962: "41k", 32492: "32k", 10242: "10k"}
 
-# The ENIGMA cortical *plotting* surfaces (fsa / fsa5 / fsa6 and the fsa5+
-# subcortex composite) carry no surface-type semantics in either filename or
-# GIfTI metadata. conte69-32k is unambiguously the fsLR midthickness (same
-# vertex count as the HCP midthickness); for the fsaverage-family meshes we
-# label the FreeSurfer-canonical default and flag it for maintainer review
-# in the dedup report. Redundancy copies only — templateflow serves the
-# authoritative fsaverage geometry.
-ENIGMA_CORTICAL_SUFFIX = "pial"
-_SUFFIX_INFERRED = "surface-type inferred (no metadata); confirm before M3"
+# M3 geometry audit of the ENIGMA fsaverage-family plotting meshes (Δmax vs
+# the shipped fsaverage surfaces, both hemispheres, verified against the
+# snapshot):
+#   fsa  (164k) == shipped white  (Δ=0)  -> pure redundancy, dropped
+#   fsa5 (10k)  == shipped pial   (Δ=0)  -> pure redundancy, dropped
+#   fsa6 (41k)  matches nothing (~61 mm off even de-centred). Rendered in the
+#               hypercoil viz engine: a genuinely folded pial-family cortical
+#               surface (radial-fold cv=0.318 ≈ pial 0.322, not inflated/
+#               sphere), but a geometrically distinct brain uniformly shrunk
+#               to ~0.6× (hemi area ~27k mm² vs ~77k; 22.5 mm median residual
+#               after best-fit similarity onto fsaverage pial). Kept
+#               desc-enigma pial — fold-type is pial; the scale is an ENIGMA
+#               source anomaly, flagged for downstream awareness.
+# conte69-32k is unambiguously the fsLR-32k midthickness (matching vertex
+# count) and stages into tpl-fsLR. The fsa5+subcortex composite is a
+# redundant plotting mesh (fsa5 pial cortex Δ=0 + subcortex, concatenated)
+# and is dropped; only the standalone subcortex (sctx) is net-new.
+ENIGMA_CORTICAL_SUFFIX = "pial"  # fold-family confirmed for the fsa6 mesh
+_SUFFIX_INFERRED = (
+    "pial-family fold structure confirmed by rendering (cv=0.318); geometry "
+    "is a distinct brain at ~0.6× scale (hemi area ~27k mm² vs ~77k), not the "
+    "canonical fsaverage pial — ENIGMA source scaling anomaly"
+)
 
 # Payload we never carry: licences/readmes/scenes/masks are not geometry.
 _DROP_NAMES = {"README.md", "README", "COPYING", "LICENSE", ".DS_Store"}
@@ -304,7 +318,13 @@ def _pick_gifti(source: Path, stem: str) -> tuple[Path, list[Path]]:
 
 
 def stage_enigma(source: Path, dataset_root: Path) -> StageResult:
-    """ENIGMA net-new: subcortex (sctx) + fsa5+subcortex composite."""
+    """ENIGMA net-new subcortex (sctx).
+
+    Only the standalone subcortical mesh is net-new. The ``fsa5_with_sctx``
+    composite (fsa5 pial cortex, Δ=0 on its 10242-vertex cortical block, glued
+    to the subcortex) and its sphere are dropped per the M3 maintainer
+    decision — a redundant whole-brain plotting mesh, not a distinct surface.
+    """
     bin_ = _Bin(dataset_root)
     for h in ("lh", "rh"):
         # subcortical surface — its own ENIGMA space, no standard density.
@@ -313,22 +333,19 @@ def stage_enigma(source: Path, dataset_root: Path) -> StageResult:
             src, f"tpl-ENIGMA_hemi-{HEMI[h]}_subcortex.surf.gii",
             source=f"ENIGMA/{src.name}", cls="N",
         )
-        # fsa5 + subcortex composite mesh (+ its sphere).
+        # fsa5 + subcortex composite mesh (+ its sphere): dropped (M3).
         keep, drops = _pick_gifti(source, f"fsa5_with_sctx_{h}")
-        bin_.copy(
-            keep,
-            f"tpl-ENIGMA_hemi-{HEMI[h]}_desc-fsa5sctx_"
-            f"{ENIGMA_CORTICAL_SUFFIX}.surf.gii",
-            source=f"ENIGMA/{keep.name}", cls="N", note=_SUFFIX_INFERRED,
+        bin_.drop(
+            f"ENIGMA/{keep.name}",
+            "redundant fsa5-pial+subcortex plotting composite (M3 decision)",
         )
         for d in drops:
             bin_.drop(f"ENIGMA/{d.name}", "duplicate GIfTI format (§6.4)")
         sph = source / f"fsa5_with_sctx_sphere_{h}.gii"
         if sph.exists():
-            bin_.copy(
-                sph,
-                f"tpl-ENIGMA_hemi-{HEMI[h]}_desc-fsa5sctx_sphere.surf.gii",
-                source=f"ENIGMA/{sph.name}", cls="N",
+            bin_.drop(
+                f"ENIGMA/{sph.name}",
+                "sphere for dropped composite (M3 decision)",
             )
         for m in (f"fsa5_with_sctx_{h}_mask.csv",):
             if (source / m).exists():
@@ -337,43 +354,60 @@ def stage_enigma(source: Path, dataset_root: Path) -> StageResult:
 
 
 def stage_fsaverage_enigma(source: Path, dataset_root: Path) -> StageResult:
-    """ENIGMA fsaverage-family cortical surfaces → desc-enigma redundancy."""
+    """ENIGMA fsaverage-family cortical surfaces.
+
+    Per the M3 geometry audit: fsa (164k) and fsa5 (10k) — mesh **and**
+    sphere — are byte-identical (Δ=0) to the shipped fsaverage white/pial and
+    sphere, so they are dropped as pure redundancy. Only fsa6 (41k), which
+    matches no shipped surface, survives — carried ``desc-enigma`` pial (its
+    fold family, confirmed by rendering) with a flag noting the ~0.6× scale
+    anomaly of the ENIGMA source geometry.
+    """
+    import nibabel as nib  # deferred; only the enigma pass needs it
+
     bin_ = _Bin(dataset_root)
-    # (stem, has_sphere_stem)
-    families = [
-        ("fsa", "fsa_sphere"),     # 164k
-        ("fsa6", None),            # 41k (no sphere shipped)
-        ("fsa5", "fsa5_sphere"),   # 10k
-    ]
-    for stem, sphere_stem in families:
+    # Redundant families: mesh + sphere proven identical to a shipped surface.
+    for stem, sphere_stem, twin in (
+        ("fsa", "fsa_sphere", "white"),   # 164k == shipped white (Δ=0)
+        ("fsa5", "fsa5_sphere", "pial"),  # 10k  == shipped pial  (Δ=0)
+    ):
         for h in ("lh", "rh"):
             keep, drops = _pick_gifti(source, f"{stem}_{h}")
-            import nibabel as nib  # deferred; only the enigma pass needs it
-            nv = _n_vertices(nib, keep)
-            den = ENIGMA_DEN[nv]
-            bin_.copy(
-                keep,
-                f"tpl-fsaverage_den-{den}_hemi-{HEMI[h]}_desc-enigma_"
-                f"{ENIGMA_CORTICAL_SUFFIX}.surf.gii",
-                source=f"ENIGMA/{keep.name}", cls="R", note=_SUFFIX_INFERRED,
+            bin_.drop(
+                f"ENIGMA/{keep.name}",
+                f"byte-identical to shipped fsaverage {twin} (Δ=0); "
+                f"pure redundancy (M3 audit)",
             )
             for d in drops:
                 bin_.drop(f"ENIGMA/{d.name}", "duplicate GIfTI format (§6.4)")
-            if sphere_stem:
-                sph = source / f"{sphere_stem}_{h}.gii"
-                if sph.exists():
-                    bin_.copy(
-                        sph,
-                        f"tpl-fsaverage_den-{den}_hemi-{HEMI[h]}_"
-                        f"desc-enigma_sphere.surf.gii",
-                        source=f"ENIGMA/{sph.name}", cls="R",
-                    )
-            # Drop only this family's own vertex mask (fsa/fsa6 have none);
-            # conte69 masks belong to the fsLR pass, composite masks to the
-            # ENIGMA pass — attributed there, not here.
+            sph = source / f"{sphere_stem}_{h}.gii"
+            if sph.exists():
+                bin_.drop(
+                    f"ENIGMA/{sph.name}",
+                    "byte-identical to shipped fsaverage sphere (Δ=0); "
+                    "pure redundancy (M3 audit)",
+                )
             mask = source / f"{stem}_{h}_mask.csv"
             if mask.exists():
                 bin_.drop(f"ENIGMA/{mask.name}", "non-mesh (vertex mask)")
+
+    # fsa6 (41k): pial-family fold structure (rendered), distinct ~0.6×-scale
+    # brain — kept desc-enigma pial with the scale-anomaly flag.
+    for h in ("lh", "rh"):
+        keep, drops = _pick_gifti(source, f"fsa6_{h}")
+        nv = _n_vertices(nib, keep)
+        den = ENIGMA_DEN[nv]
+        bin_.copy(
+            keep,
+            f"tpl-fsaverage_den-{den}_hemi-{HEMI[h]}_desc-enigma_"
+            f"{ENIGMA_CORTICAL_SUFFIX}.surf.gii",
+            source=f"ENIGMA/{keep.name}", cls="R", note=_SUFFIX_INFERRED,
+        )
+        for d in drops:
+            bin_.drop(f"ENIGMA/{d.name}", "duplicate GIfTI format (§6.4)")
+        mask = source / f"fsa6_{h}_mask.csv"
+        if mask.exists():
+            bin_.drop(f"ENIGMA/{mask.name}", "non-mesh (vertex mask)")
     return bin_.result
 
 

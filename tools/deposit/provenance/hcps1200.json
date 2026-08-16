@@ -1,12 +1,28 @@
 {
-  "Authors": [],
-  "Comments": null,
+  "Authors": [
+    "Van Essen, David C",
+    "Smith, Stephen M",
+    "Barch, Deanna M",
+    "Behrens, Timothy EJ",
+    "Yacoub, Essa",
+    "Ugurbil, Kamil",
+    "Wu-Minn HCP Consortium",
+    "others"
+  ],
+  "Comments": "MEG alpha (8-12 Hz) power distribution from the Human Connectome Project S1200 release; MEG beta (15-29 Hz) power distribution from the Human Connectome Project S1200 release; MEG delta (2-4 Hz) power distribution from the Human Connectome Project S1200 release; MEG low gamma (30-59 Hz) power distribution from the Human Connectome Project S1200 release; MEG high gamma (60-90 Hz) power distribution from the Human Connectome Project S1200 release; MEG theta (5-7 Hz) power distribution from the Human Connectome Project S1200 release; MEG intrinsic timescale from the Human Connectome Project S1200 release; MRI T1w/T2w ratio from the Human Connectome Project S1200 release; MRI cortical thickness from the Human Connectome Project S1200 release",
   "DataUseTerms": null,
-  "Demographics": null,
+  "Demographics": {
+    "N": 33,
+    "age": "22-35"
+  },
   "License": null,
   "LicenseFile": "LICENSE",
   "Name": "hcps1200",
-  "ReferencesAndLinks": [],
+  "ReferencesAndLinks": [
+    "David C Van Essen, Stephen M Smith, Deanna M Barch, Timothy EJ Behrens, Essa Yacoub, Kamil Ugurbil, Wu-Minn HCP Consortium, and others. The wu-minn human connectome project: an overview. Neuroimage, 80:62\u201379, 2013.",
+    "Golia Shafiei, Sylvain Baillet, and Bratislav Misic. Human electromagnetic and haemodynamic networks systematically converge in unimodal cortex and diverge in transmodal cortex. PLoS biology, 20(8):e3001735, 2022.",
+    "Matthew F Glasser, Timothy S Coalson, Emma C Robinson, Carl D Hacker, John Harwell, Essa Yacoub, Kamil Ugurbil, Jesper Andersson, Christian F Beckmann, Mark Jenkinson, and others. A multi-modal parcellation of human cerebral cortex. Nature, 536(7615):171\u2013178, 2016."
+  ],
   "RequiresAcceptance": false,
   "SourceCommit": null,
   "SourceRepository": null,
@@ -16,6 +32,7 @@
     "functional",
     "structural"
   ],
+  "_LicenseURL": null,
   "_kind": "annotation-source",
-  "_status": "TEMPLATE \u2014 maintainer completes Authors / ReferencesAndLinks / Comments / Demographics before M3"
+  "_status": "GENERATED from neuromaps meta.json + neuromaps.bib (bibkeys: van2013neuroimage, shafiei2022plosbiol, glasser2016multi)"
 }

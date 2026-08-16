@@ -1,12 +1,36 @@
 {
-  "Authors": [],
-  "Comments": null,
+  "Authors": [
+    "Gallezot, Jean-Dominique",
+    "Nabulsi, Nabeel",
+    "Neumeister, Alexander",
+    "Planeta-Wilson, Beata",
+    "Williams, Wendol A",
+    "Singhal, Tarun",
+    "Kim, Sunhee",
+    "Maguire, R Paul",
+    "McCarthy, Timothy",
+    "Frost, J James",
+    "others"
+  ],
+  "Comments": "PET tracer binding (BPnd) to 5-HT1b (serotonin receptor)",
   "DataUseTerms": null,
-  "Demographics": null,
+  "Demographics": {
+    "N": 23,
+    "age": "28.7 +/- 7"
+  },
   "License": null,
   "LicenseFile": "LICENSE",
   "Name": "gallezot2010",
-  "ReferencesAndLinks": [],
+  "ReferencesAndLinks": [
+    "Jean-Dominique Gallezot, Nabeel Nabulsi, Alexander Neumeister, Beata Planeta-Wilson, Wendol A Williams, Tarun Singhal, Sunhee Kim, R Paul Maguire, Timothy McCarthy, J James Frost, and others. Kinetic modeling of the serotonin 5-ht1b receptor radioligand [11c] p943 in humans. Journal of Cerebral Blood Flow & Metabolism, 30(1):196\u2013210, 2010.",
+    "Justine Y Hansen, Golia Shafiei, Ross D Markello, Kelly Smart, Sylvia ML Cox, Martin N\u00f8rgaard, Vincent Beliveau, Yanjun Wu, Jean-Dominique Gallezot, \u00c9tienne Aumont, and others. Mapping neurotransmitter systems to the structural and functional organization of the human neocortex. Nature neuroscience, 25(11):1569\u20131581, 2022.",
+    "James W Murrough, Shannan Henry, Jian Hu, Jean-Dominique Gallezot, Beata Planeta-Wilson, John F Neumaier, and Alexander Neumeister. Reduced ventral striatal/ventral pallidal serotonin 1b receptor binding potential in major depressive disorder. Psychopharmacology, 213(2):547\u2013553, 2011.",
+    "James W Murrough, Christoph Czermak, Shannan Henry, Nabeel Nabulsi, Jean-Dominique Gallezot, Ralitza Gueorguieva, Beata Planeta-Wilson, John H Krystal, John F Neumaier, Yiyun Huang, and others. The effect of early trauma exposure on serotonin type 1b receptor expression revealed by reduced selective radioligand binding. Archives of general psychiatry, 68(9):892\u2013900, 2011.",
+    "David Matuskey, Zubin Bhagwagar, Beata Planeta, Brian Pittman, Jean-Dominique Gallezot, Jason Chen, Jane Wanyiri, Soheila Najafzadeh, Jim Ropchan, Paul Geha, and others. Reductions in brain 5-ht1b receptor availability in primarily cocaine-dependent humans. Biological psychiatry, 76(10):816\u2013822, 2014.",
+    "Christopher Pittenger, Thomas G Adams Jr, Jean-Dominique Gallezot, Michael J Crowley, Nabeel Nabulsi, James Ropchan, Hong Gao, Stephen A Kichuk, Ryan Simpson, Eileen Billingslea, and others. Ocd is associated with an altered association between sensorimotor gating and cortical and subcortical 5-ht1b receptor binding. Journal of affective disorders, 196:87\u201396, 2016.",
+    "Aybala Saricicek, Jason Chen, Beata Planeta, Barbara Ruf, Kalyani Subramanyam, Kathleen Maloney, David Matuskey, David Labaree, Lorenz Deserno, Alexander Neumeister, and others. Test\u2013retest reliability of the novel 5-ht 1b receptor pet radioligand [11 c] p943. European journal of nuclear medicine and molecular imaging, 42(3):468\u2013477, 2015.",
+    "Stephen R Baldassarri, Eunkyung Park, Sjoerd J Finnema, Beata Planeta, Nabeel Nabulsi, Soheila Najafzadeh, Jim Ropchan, Yiyun Huang, Jonas Hannestad, Kathleen Maloney, and others. Inverse changes in raphe and cortical 5-ht1b receptor availability after acute tryptophan depletion in healthy human subjects. Synapse, 74(10):e22159, 2020."
+  ],
   "RequiresAcceptance": false,
   "SourceCommit": null,
   "SourceRepository": null,
@@ -14,6 +38,7 @@
     "PET",
     "receptors"
   ],
+  "_LicenseURL": null,
   "_kind": "annotation-source",
-  "_status": "TEMPLATE \u2014 maintainer completes Authors / ReferencesAndLinks / Comments / Demographics before M3"
+  "_status": "GENERATED from neuromaps meta.json + neuromaps.bib (bibkeys: gallezot2010jcerebbloodflowmetab, hansen2022natneuro)"
 }

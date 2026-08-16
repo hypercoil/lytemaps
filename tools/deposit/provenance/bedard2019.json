@@ -1,12 +1,27 @@
 {
-  "Authors": [],
-  "Comments": null,
+  "Authors": [
+    "Bedard, Marc-Andre",
+    "Aghourian, Meghmik",
+    "Legault-Denis, Camille",
+    "Postuma, Ronald B",
+    "Soucy, Jean-Paul",
+    "Gagnon, Jean-Fran\u00e7ois",
+    "Pelletier, Am\u00e9lie",
+    "Montplaisir, Jacques"
+  ],
+  "Comments": "PET tracer binding (SUVR) to VAChT (acetylcholine transporter)",
   "DataUseTerms": null,
-  "Demographics": null,
+  "Demographics": {
+    "N": 5,
+    "age": "68.3 +/- 3.1"
+  },
   "License": null,
   "LicenseFile": "LICENSE",
   "Name": "bedard2019",
-  "ReferencesAndLinks": [],
+  "ReferencesAndLinks": [
+    "Marc-Andre Bedard, Meghmik Aghourian, Camille Legault-Denis, Ronald B Postuma, Jean-Paul Soucy, Jean-Fran\u00e7ois Gagnon, Am\u00e9lie Pelletier, and Jacques Montplaisir. Brain cholinergic alterations in idiopathic rem sleep behaviour disorder: a pet imaging study with 18f-feobv. Sleep medicine, 58:35\u201341, 2019.",
+    "Justine Y Hansen, Golia Shafiei, Ross D Markello, Kelly Smart, Sylvia ML Cox, Martin N\u00f8rgaard, Vincent Beliveau, Yanjun Wu, Jean-Dominique Gallezot, \u00c9tienne Aumont, and others. Mapping neurotransmitter systems to the structural and functional organization of the human neocortex. Nature neuroscience, 25(11):1569\u20131581, 2022."
+  ],
   "RequiresAcceptance": false,
   "SourceCommit": null,
   "SourceRepository": null,
@@ -14,6 +29,7 @@
     "PET",
     "receptors"
   ],
+  "_LicenseURL": null,
   "_kind": "annotation-source",
-  "_status": "TEMPLATE \u2014 maintainer completes Authors / ReferencesAndLinks / Comments / Demographics before M3"
+  "_status": "GENERATED from neuromaps meta.json + neuromaps.bib (bibkeys: bedard2019sleepmed, hansen2022natneuro)"
 }

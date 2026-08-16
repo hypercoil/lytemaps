@@ -1,12 +1,29 @@
 {
-  "Authors": [],
-  "Comments": null,
+  "Authors": [
+    "Margulies, Daniel S",
+    "Ghosh, Satrajit S",
+    "Goulas, Alexandros",
+    "Falkiewicz, Marcel",
+    "Huntenburg, Julia M",
+    "Langs, Georg",
+    "Bezgin, Gleb",
+    "Eickhoff, Simon B",
+    "Castellanos, F Xavier",
+    "Petrides, Michael",
+    "others"
+  ],
+  "Comments": "Diffusion map embedding gradient 1 of group-averaged functional connectivity; Diffusion map embedding gradient 2 of group-averaged functional connectivity; Diffusion map embedding gradient 3 of group-averaged functional connectivity; Diffusion map embedding gradient 4 of group-averaged functional connectivity; Diffusion map embedding gradient 5 of group-averaged functional connectivity; Diffusion map embedding gradient 6 of group-averaged functional connectivity; Diffusion map embedding gradient 7 of group-averaged functional connectivity; Diffusion map embedding gradient 8 of group-averaged functional connectivity; Diffusion map embedding gradient 9 of group-averaged functional connectivity; Diffusion map embedding gradient 10 of group-averaged functional connectivity",
   "DataUseTerms": null,
-  "Demographics": null,
+  "Demographics": {
+    "N": 820,
+    "age": null
+  },
   "License": null,
   "LicenseFile": "LICENSE",
   "Name": "margulies2016",
-  "ReferencesAndLinks": [],
+  "ReferencesAndLinks": [
+    "Daniel S Margulies, Satrajit S Ghosh, Alexandros Goulas, Marcel Falkiewicz, Julia M Huntenburg, Georg Langs, Gleb Bezgin, Simon B Eickhoff, F Xavier Castellanos, Michael Petrides, and others. Situating the default-mode network along a principal gradient of macroscale cortical organization. Proc Natl Acad Sci USA, 113(44):12574\u201312579, 2016."
+  ],
   "RequiresAcceptance": false,
   "SourceCommit": null,
   "SourceRepository": null,
@@ -15,6 +32,7 @@
     "fMRI",
     "functional"
   ],
+  "_LicenseURL": null,
   "_kind": "annotation-source",
-  "_status": "TEMPLATE \u2014 maintainer completes Authors / ReferencesAndLinks / Comments / Demographics before M3"
+  "_status": "GENERATED from neuromaps meta.json + neuromaps.bib (bibkeys: margulies2016pnas)"
 }

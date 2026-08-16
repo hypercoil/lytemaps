@@ -1,12 +1,29 @@
 {
-  "Authors": [],
-  "Comments": null,
+  "Authors": [
+    "Xu, Ting",
+    "Nenning, Karl-Heinz",
+    "Schwartz, Ernst",
+    "Hong, Seok-Jun",
+    "Vogelstein, Joshua T",
+    "Goulas, Alexandros",
+    "Fair, Damien A",
+    "Schroeder, Charles E",
+    "Margulies, Daniel S",
+    "Smallwood, Jonny",
+    "others"
+  ],
+  "Comments": "Cross-species functional homology; Evolutionary cortical expansion",
   "DataUseTerms": null,
-  "Demographics": null,
+  "Demographics": {
+    "N": null,
+    "age": null
+  },
   "License": null,
   "LicenseFile": "LICENSE",
   "Name": "xu2020",
-  "ReferencesAndLinks": [],
+  "ReferencesAndLinks": [
+    "Ting Xu, Karl-Heinz Nenning, Ernst Schwartz, Seok-Jun Hong, Joshua T Vogelstein, Alexandros Goulas, Damien A Fair, Charles E Schroeder, Daniel S Margulies, Jonny Smallwood, and others. Cross-species functional alignment reveals evolutionary hierarchy within the connectome. Neuroimage, 223:117346, 2020."
+  ],
   "RequiresAcceptance": false,
   "SourceCommit": null,
   "SourceRepository": null,
@@ -15,6 +32,7 @@
     "functional",
     "structural"
   ],
+  "_LicenseURL": null,
   "_kind": "annotation-source",
-  "_status": "TEMPLATE \u2014 maintainer completes Authors / ReferencesAndLinks / Comments / Demographics before M3"
+  "_status": "GENERATED from neuromaps meta.json + neuromaps.bib (bibkeys: xu2020neuroimage)"
 }

@@ -114,7 +114,9 @@ is excluded automatically.
 | `LYTEMAPS_STAGING_DIR` | staging tree location (never committed) | M1/M2 |
 | `DATAVERSE_TOKEN` | Harvard Dataverse API token (never committed) | M3 |
 | `DATAVERSE_SERVER`, `DATAVERSE_PARENT` | host + parent dataverse alias | M3 |
-| `ZENODO_TOKEN` | Zenodo API token (never committed) | M3 |
+| `DATAVERSE_CONTACT_EMAIL` | dataset contact e-mail (required to create/update; Dataverse mandates it, the descriptor does not carry it) | M3 |
+| `DATAVERSE_SUBJECT` | `;`-separated controlled-vocab subject(s) (default "Medicine, Health and Life Sciences") | M3 |
+| `ZENODO_TOKEN` | Zenodo API token (`deposit:write`+`deposit:actions`; never committed) | M3 |
 | `ZENODO_SERVER` | host (use `sandbox.zenodo.org` to rehearse) | M3 |
 
 ## Adding a future dataset

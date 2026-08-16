@@ -1,12 +1,24 @@
 {
-  "Authors": [],
-  "Comments": null,
+  "Authors": [
+    "Yarkoni, Tal",
+    "Poldrack, Russell A",
+    "Nichols, Thomas E",
+    "Van Essen, David C",
+    "Wager, Tor D"
+  ],
+  "Comments": "PC1 of Neurosynth terms in the Cognitive Atlas (123 terms total)",
   "DataUseTerms": null,
-  "Demographics": null,
+  "Demographics": {
+    "N": null,
+    "age": null
+  },
   "License": null,
   "LicenseFile": "LICENSE",
   "Name": "neurosynth",
-  "ReferencesAndLinks": [],
+  "ReferencesAndLinks": [
+    "Tal Yarkoni, Russell A Poldrack, Thomas E Nichols, David C Van Essen, and Tor D Wager. Large-scale automated synthesis of human functional neuroimaging data. Nature Methods, 8(8):665, 2011.",
+    "Russell A Poldrack, Aniket Kittur, Donald Kalar, Eric Miller, Christian Seppa, Yolanda Gil, D Stott Parker, Fred W Sabb, and Robert M Bilder. The cognitive atlas: toward a knowledge foundation for cognitive neuroscience. Frontiers Neuroinform, 5:17, 2011."
+  ],
   "RequiresAcceptance": false,
   "SourceCommit": null,
   "SourceRepository": null,
@@ -17,6 +29,7 @@
     "meta-analysis",
     "structural"
   ],
+  "_LicenseURL": null,
   "_kind": "annotation-source",
-  "_status": "TEMPLATE \u2014 maintainer completes Authors / ReferencesAndLinks / Comments / Demographics before M3"
+  "_status": "GENERATED from neuromaps meta.json + neuromaps.bib (bibkeys: yarkoni2011natmethods)"
 }

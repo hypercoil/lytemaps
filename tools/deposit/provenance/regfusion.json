@@ -1,14 +1,27 @@
 {
-  "Authors": [],
+  "Authors": [
+    "Wu, Jianxiao",
+    "Ngo, Gia H.",
+    "Greve, Douglas N.",
+    "Li, Jingwei",
+    "He, Tong",
+    "Fischl, Bruce",
+    "Eickhoff, Simon B.",
+    "Yeo, B. T. Thomas"
+  ],
   "DataUseTerms": null,
-  "License": null,
+  "License": "MIT",
   "LicenseFile": "LICENSE",
-  "Name": "regfusion",
-  "ReferencesAndLinks": [],
+  "Name": "Registration-fusion MNI152 ↔ fsaverage/fsLR mappings",
+  "ReferencesAndLinks": [
+    "https://doi.org/10.1002/hbm.24213",
+    "https://github.com/ThomasYeoLab/CBIG/tree/master/stable_projects/registration/Wu2017_RegistrationFusion"
+  ],
   "RequiresAcceptance": false,
-  "SourceCommit": null,
-  "SourceRepository": null,
+  "SourceCommit": "ffcc2e0f657943ce00a1b6a968396f32250e495c",
+  "SourceRepository": "https://github.com/netneurolab/neuromaps",
   "_LicenseText": null,
-  "_hint": "Wu et al. registration-fusion MNI<->fsaverage mappings. Confirm SourceRepository (likely ThomasYeoLab) + License.",
-  "_status": "TEMPLATE \u2014 maintainer completes stub fields before M3"
+  "_kind": "template",
+  "_note": "Registration-fusion volumetric↔surface warps (Wu et al. 2018, Hum Brain Mapp 39:3793–3808; upstream CBIG repository, verified MIT). Following the byte-provenance convention, SourceRepository/SourceCommit record where the mirrored bytes were pulled (the neuromaps OSF distribution, main HEAD at pull time); the upstream project (CBIG) is credited in ReferencesAndLinks. License is the upstream MIT.",
+  "_status": "FILLED (verified: Wu et al. 2018; CBIG = MIT; SourceCommit = neuromaps main HEAD at pull time)."
 }

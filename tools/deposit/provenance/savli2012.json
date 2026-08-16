@@ -1,12 +1,29 @@
 {
-  "Authors": [],
-  "Comments": null,
+  "Authors": [
+    "Savli, Markus",
+    "Bauer, Andreas",
+    "Mitterhauser, Markus",
+    "Ding, Yu-Shin",
+    "Hahn, Andreas",
+    "Kroll, Tina",
+    "Neumeister, Alexander",
+    "Haeusler, Daniela",
+    "Ungersboeck, Johanna",
+    "Henry, Shannan",
+    "others"
+  ],
+  "Comments": "PET tracer binding (BPnd) to 5-HT2a (serotonin receptor); PET tracer binding (BPnd) to 5-HTT (serotonin transporter); PET tracer binding (BPnd) to 5-HT1b (serotonin receptor); PET tracer binding (BPnd) to 5-HT1a (serotonin receptor)",
   "DataUseTerms": null,
-  "Demographics": null,
+  "Demographics": {
+    "N": 19,
+    "age": "28.2 +/- 5.7"
+  },
   "License": null,
   "LicenseFile": "LICENSE",
   "Name": "savli2012",
-  "ReferencesAndLinks": [],
+  "ReferencesAndLinks": [
+    "Markus Savli, Andreas Bauer, Markus Mitterhauser, Yu-Shin Ding, Andreas Hahn, Tina Kroll, Alexander Neumeister, Daniela Haeusler, Johanna Ungersboeck, Shannan Henry, and others. Normative database of the serotonergic system in healthy subjects using multi-tracer pet. Neuroimage, 63(1):447\u2013459, 2012."
+  ],
   "RequiresAcceptance": false,
   "SourceCommit": null,
   "SourceRepository": null,
@@ -14,6 +31,7 @@
     "PET",
     "receptors"
   ],
+  "_LicenseURL": null,
   "_kind": "annotation-source",
-  "_status": "TEMPLATE \u2014 maintainer completes Authors / ReferencesAndLinks / Comments / Demographics before M3"
+  "_status": "GENERATED from neuromaps meta.json + neuromaps.bib (bibkeys: savli2012neuroimage)"
 }

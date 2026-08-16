@@ -15,6 +15,7 @@ calls and mutates nothing — the real upload is the maintainer's to run (M3).
 from __future__ import annotations
 
 import argparse
+import json
 import os
 from pathlib import Path
 from typing import Optional
@@ -22,6 +23,19 @@ from typing import Optional
 from . import common
 
 DEFAULT_SERVER = "https://zenodo.org"
+_HTTP_TIMEOUT = 600  # s; large surface meshes upload slowly
+
+# Descriptor SPDX-ish licence string -> Zenodo licence id (best-effort; an
+# unmapped licence is simply left for the maintainer to set on the draft).
+_LICENSE_MAP = {
+    "MIT": "mit",
+    "CC0-1.0": "cc-zero",
+    "CC-BY-4.0": "cc-by-4.0",
+    "CC-BY-SA-4.0": "cc-by-sa-4.0",
+    "BSD-3-Clause": "bsd-3-clause",
+    "GPL-3.0": "gpl-3.0",
+    "Apache-2.0": "apache-2.0",
+}
 
 # M4 build inputs, not dataset payload — never uploaded to a host.
 _NON_PAYLOAD = {
@@ -104,9 +118,13 @@ def run(args: argparse.Namespace) -> int:
         )
         return 2
 
-    version_doi, concept_doi = _execute(
-        token, server, dataset_root, existing, args
-    )
+    try:
+        version_doi, concept_doi = _execute(
+            token, server, dataset_root, existing, args
+        )
+    except Exception as exc:  # network / host / config — surface cleanly
+        print(f"  error: {exc}")
+        return 2
     common.record_doi(
         args.dataset,
         zenodo_doi=version_doi,
@@ -119,6 +137,72 @@ def run(args: argparse.Namespace) -> int:
     return 0
 
 
+# --------------------------------------------------------------------------- #
+# Live REST flow (M3). Uses ``requests`` (a hard dependency) + the Zenodo     #
+# bucket file API. Isolated so a backend swap stays local (§3.6).             #
+# --------------------------------------------------------------------------- #
+
+def _api(method: str, url: str, token: str, **kw):
+    """One authenticated Zenodo call; raise with the body on failure."""
+    import requests
+
+    r = requests.request(
+        method, url, headers={"Authorization": f"Bearer {token}"},
+        timeout=_HTTP_TIMEOUT, **kw
+    )
+    if not r.ok:
+        raise RuntimeError(
+            f"Zenodo {method} {url} -> {r.status_code}: {r.text[:500]}"
+        )
+    return r.json() if r.content else {}
+
+
+def _metadata(desc: dict) -> dict:
+    authors = desc.get("Authors") or []
+    creators = [{"name": a} for a in authors] or [{"name": "lytemaps"}]
+    parts = [desc.get("Name") or desc.get("Identifier") or ""]
+    refs = desc.get("ReferencesAndLinks") or []
+    if refs:
+        parts.append("References: " + "; ".join(refs))
+    src = desc.get("SourceRepository")
+    if src:
+        parts.append(f"Source: {src} @ {desc.get('SourceCommit')}")
+    md: dict = {
+        "title": desc.get("Name") or desc.get("Identifier"),
+        "upload_type": "dataset",
+        "description": " ".join(p for p in parts if p),
+        "creators": creators,
+        "access_right": "open",
+    }
+    lic = _LICENSE_MAP.get(desc.get("License") or "")
+    if lic:
+        md["license"] = lic
+    return md
+
+
+def _new_version_draft(server: str, token: str, existing: dict) -> dict:
+    """Open a fresh draft under the concept and return its deposition."""
+    dep_id = existing.get("zenodo_deposition_id")
+    if not dep_id:
+        concept = existing.get("zenodo_concept_doi")
+        found = _api(
+            "GET", f"{server}/api/deposit/depositions", token,
+            params={"q": f"conceptdoi:{concept}", "size": 1,
+                    "sort": "mostrecent"},
+        )
+        if not found:
+            raise RuntimeError(
+                f"no Zenodo deposition found for concept {concept}"
+            )
+        dep_id = found[0]["id"]
+    started = _api(
+        "POST",
+        f"{server}/api/deposit/depositions/{dep_id}/actions/newversion",
+        token,
+    )
+    return _api("GET", started["links"]["latest_draft"], token)
+
+
 def _execute(
     token: str,
     server: str,
@@ -126,13 +210,67 @@ def _execute(
     existing: dict,
     args: argparse.Namespace,
 ) -> tuple[str, str]:
-    """Issue the real REST flow. Implemented in M3 against a live token."""
-    _ = (token, server, dataset_root, existing, args)
-    raise NotImplementedError(
-        "live Zenodo upload is wired in M3 (needs ZENODO_TOKEN, ideally "
-        "against sandbox.zenodo.org first). The call plan above is exact; "
-        "--dry-run exercises it end-to-end without a host."
+    """Create/version a deposition, sync files, publish; return both DOIs."""
+    descriptor = json.loads(
+        (dataset_root / "template_description.json").read_text(
+            encoding="utf-8"
+        )
     )
+    payload = [p for p in sorted(dataset_root.rglob("*")) if _is_payload(p)]
+    want = {str(p.relative_to(dataset_root)) for p in payload}
+
+    if existing.get("zenodo_concept_doi") or existing.get(
+        "zenodo_deposition_id"
+    ):
+        dep = _new_version_draft(server, token, existing)
+        # A new version inherits the prior files; drop any no longer staged
+        # (e.g. the ENIGMA meshes removed in the M3 audit).
+        for fmeta in _api(
+            "GET",
+            f"{server}/api/deposit/depositions/{dep['id']}/files", token,
+        ):
+            if fmeta.get("filename") not in want:
+                _api(
+                    "DELETE",
+                    f"{server}/api/deposit/depositions/{dep['id']}/files/"
+                    f"{fmeta['id']}", token,
+                )
+    else:
+        dep = _api(
+            "POST", f"{server}/api/deposit/depositions", token, json={}
+        )
+
+    dep_id = dep["id"]
+    bucket = dep["links"]["bucket"]
+    common.record_doi(args.dataset, zenodo_deposition_id=dep_id)
+
+    import requests
+
+    for p in payload:
+        rel = str(p.relative_to(dataset_root))
+        with open(p, "rb") as fh:
+            r = requests.put(
+                f"{bucket}/{rel}", data=fh,
+                headers={"Authorization": f"Bearer {token}"},
+                timeout=_HTTP_TIMEOUT,
+            )
+        if not r.ok:
+            raise RuntimeError(
+                f"Zenodo PUT {bucket}/{rel} -> {r.status_code}: {r.text[:300]}"
+            )
+
+    _api(
+        "PUT", f"{server}/api/deposit/depositions/{dep_id}", token,
+        json={"metadata": _metadata(descriptor)},
+    )
+    published = _api(
+        "POST",
+        f"{server}/api/deposit/depositions/{dep_id}/actions/publish", token,
+    )
+    meta = published.get("metadata", {})
+    version_doi = published.get("doi") or meta.get("doi")
+    concept_doi = published.get("conceptdoi") or meta.get("conceptdoi")
+    return version_doi, concept_doi
 
 
 def add_parser(p: argparse.ArgumentParser) -> None:

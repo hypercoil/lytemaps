@@ -1,12 +1,27 @@
 {
-  "Authors": [],
-  "Comments": null,
+  "Authors": [
+    "N\u00f8rgaard, Martin",
+    "Beliveau, Vincent",
+    "Ganz, Melanie",
+    "Svarer, Claus",
+    "Pinborg, Lars H",
+    "Keller, Sune H",
+    "Jensen, Peter S",
+    "Greve, Douglas N",
+    "Knudsen, Gitte M"
+  ],
+  "Comments": "PET and autoradiography informed GABAa benzodiazepine binding-site density (Bmax; gaba receptor)",
   "DataUseTerms": null,
-  "Demographics": null,
-  "License": null,
+  "Demographics": {
+    "N": 16,
+    "age": "26.6 +/- 8"
+  },
+  "License": "CC BY-NC-SA 4.0",
   "LicenseFile": "LICENSE",
   "Name": "norgaard2021",
-  "ReferencesAndLinks": [],
+  "ReferencesAndLinks": [
+    "Martin N\u00f8rgaard, Vincent Beliveau, Melanie Ganz, Claus Svarer, Lars H Pinborg, Sune H Keller, Peter S Jensen, Douglas N Greve, and Gitte M Knudsen. A high-resolution in vivo atlas of the human brain's benzodiazepine binding site of gabaa receptors. NeuroImage, 232:117878, 2021."
+  ],
   "RequiresAcceptance": false,
   "SourceCommit": null,
   "SourceRepository": null,
@@ -14,6 +29,7 @@
     "PET",
     "receptors"
   ],
+  "_LicenseURL": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
   "_kind": "annotation-source",
-  "_status": "TEMPLATE \u2014 maintainer completes Authors / ReferencesAndLinks / Comments / Demographics before M3"
+  "_status": "GENERATED from neuromaps meta.json + neuromaps.bib (bibkeys: norgaard2021neuroimage)"
 }

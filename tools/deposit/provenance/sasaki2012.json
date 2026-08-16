@@ -1,12 +1,29 @@
 {
-  "Authors": [],
-  "Comments": null,
+  "Authors": [
+    "Sasaki, Takeshi",
+    "Ito, Hiroshi",
+    "Kimura, Yasuyuki",
+    "Arakawa, Ryosuke",
+    "Takano, Harumasa",
+    "Seki, Chie",
+    "Kodaka, Fumitoshi",
+    "Fujie, Saori",
+    "Takahata, Keisuke",
+    "Nogami, Tsuyoshi",
+    "others"
+  ],
+  "Comments": "PET tracer binding (BPnd) to DAT (dopamine transporter)",
   "DataUseTerms": null,
-  "Demographics": null,
+  "Demographics": {
+    "N": 6,
+    "age": "31.06 +/- 7.7"
+  },
   "License": null,
   "LicenseFile": "LICENSE",
   "Name": "sasaki2012",
-  "ReferencesAndLinks": [],
+  "ReferencesAndLinks": [
+    "Takeshi Sasaki, Hiroshi Ito, Yasuyuki Kimura, Ryosuke Arakawa, Harumasa Takano, Chie Seki, Fumitoshi Kodaka, Saori Fujie, Keisuke Takahata, Tsuyoshi Nogami, and others. Quantification of dopamine transporter in human brain using pet with 18f-fe-pe2i. Journal of Nuclear Medicine, 53(7):1065\u20131073, 2012."
+  ],
   "RequiresAcceptance": false,
   "SourceCommit": null,
   "SourceRepository": null,
@@ -14,6 +31,7 @@
     "PET",
     "receptors"
   ],
+  "_LicenseURL": null,
   "_kind": "annotation-source",
-  "_status": "TEMPLATE \u2014 maintainer completes Authors / ReferencesAndLinks / Comments / Demographics before M3"
+  "_status": "GENERATED from neuromaps meta.json + neuromaps.bib (bibkeys: sasaki2012jnuclmed)"
 }

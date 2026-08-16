@@ -1,12 +1,27 @@
 {
-  "Authors": [],
-  "Comments": null,
+  "Authors": [
+    "Mueller, Sophia",
+    "Wang, Danhong",
+    "Fox, Michael D",
+    "Yeo, BT Thomas",
+    "Sepulcre, Jorge",
+    "Sabuncu, Mert R",
+    "Shafee, Rebecca",
+    "Lu, Jie",
+    "Liu, Hesheng"
+  ],
+  "Comments": "Intersubject variability of resting-state functional connectivity.",
   "DataUseTerms": null,
-  "Demographics": null,
+  "Demographics": {
+    "N": 25,
+    "age": "51.8 +/- 6.99"
+  },
   "License": null,
   "LicenseFile": "LICENSE",
   "Name": "mueller2013",
-  "ReferencesAndLinks": [],
+  "ReferencesAndLinks": [
+    "Sophia Mueller, Danhong Wang, Michael D Fox, BT Thomas Yeo, Jorge Sepulcre, Mert R Sabuncu, Rebecca Shafee, Jie Lu, and Hesheng Liu. Individual variability in functional connectivity architecture of the human brain. Neuron, 77(3):586\u2013595, 2013."
+  ],
   "RequiresAcceptance": false,
   "SourceCommit": null,
   "SourceRepository": null,
@@ -15,6 +30,7 @@
     "fMRI",
     "functional"
   ],
+  "_LicenseURL": null,
   "_kind": "annotation-source",
-  "_status": "TEMPLATE \u2014 maintainer completes Authors / ReferencesAndLinks / Comments / Demographics before M3"
+  "_status": "GENERATED from neuromaps meta.json + neuromaps.bib (bibkeys: mueller2013individual)"
 }

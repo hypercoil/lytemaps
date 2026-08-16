@@ -1,12 +1,29 @@
 {
-  "Authors": [],
-  "Comments": null,
+  "Authors": [
+    "Turtonen, Otto",
+    "Saarinen, Aino",
+    "Nummenmaa, Lauri",
+    "Tuominen, Lauri",
+    "Tikka, Maria",
+    "Armio, Reetta-Liina",
+    "Hautam\u00e4ki, Airi",
+    "Laurikainen, Heikki",
+    "Raitakari, Olli",
+    "Keltikangas-J\u00e4rvinen, Liisa",
+    "others"
+  ],
+  "Comments": "PET tracer binding (BPnd) to MOR (mu-opioid receptor)",
   "DataUseTerms": null,
-  "Demographics": null,
+  "Demographics": {
+    "N": 39,
+    "age": "39.38 +/- 5.05"
+  },
   "License": null,
   "LicenseFile": "LICENSE",
   "Name": "turtonen2020",
-  "ReferencesAndLinks": [],
+  "ReferencesAndLinks": [
+    "Otto Turtonen, Aino Saarinen, Lauri Nummenmaa, Lauri Tuominen, Maria Tikka, Reetta-Liina Armio, Airi Hautam\u00e4ki, Heikki Laurikainen, Olli Raitakari, Liisa Keltikangas-J\u00e4rvinen, and others. Adult attachment system links with brain mu opioid receptor availability in vivo. Biological Psychiatry: Cognitive Neuroscience and Neuroimaging, 6(3):360\u2013369, 2021."
+  ],
   "RequiresAcceptance": false,
   "SourceCommit": null,
   "SourceRepository": null,
@@ -14,6 +31,7 @@
     "PET",
     "receptors"
   ],
+  "_LicenseURL": null,
   "_kind": "annotation-source",
-  "_status": "TEMPLATE \u2014 maintainer completes Authors / ReferencesAndLinks / Comments / Demographics before M3"
+  "_status": "GENERATED from neuromaps meta.json + neuromaps.bib (bibkeys: turtonen2021biolpsychiatrycnni)"
 }

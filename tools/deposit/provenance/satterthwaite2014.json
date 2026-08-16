@@ -1,12 +1,29 @@
 {
-  "Authors": [],
-  "Comments": null,
+  "Authors": [
+    "Satterthwaite, Theodore D",
+    "Shinohara, Russell T",
+    "Wolf, Daniel H",
+    "Hopson, Ryan D",
+    "Elliott, Mark A",
+    "Vandekar, Simon N",
+    "Ruparel, Kosha",
+    "Calkins, Monica E",
+    "Roalf, David R",
+    "Gennatas, Efstathios D",
+    "others"
+  ],
+  "Comments": "Cerebral blood flow",
   "DataUseTerms": null,
-  "Demographics": null,
+  "Demographics": {
+    "N": 922,
+    "age": " 8-22"
+  },
   "License": null,
   "LicenseFile": "LICENSE",
   "Name": "satterthwaite2014",
-  "ReferencesAndLinks": [],
+  "ReferencesAndLinks": [
+    "Theodore D Satterthwaite, Russell T Shinohara, Daniel H Wolf, Ryan D Hopson, Mark A Elliott, Simon N Vandekar, Kosha Ruparel, Monica E Calkins, David R Roalf, Efstathios D Gennatas, and others. Impact of puberty on the evolution of cerebral perfusion during adolescence. Proceedings of the National Academy of Sciences, 111(23):8643\u20138648, 2014."
+  ],
   "RequiresAcceptance": false,
   "SourceCommit": null,
   "SourceRepository": null,
@@ -14,6 +31,7 @@
     "ASL",
     "functional"
   ],
+  "_LicenseURL": null,
   "_kind": "annotation-source",
-  "_status": "TEMPLATE \u2014 maintainer completes Authors / ReferencesAndLinks / Comments / Demographics before M3"
+  "_status": "GENERATED from neuromaps meta.json + neuromaps.bib (bibkeys: satterthwaite2014pnas)"
 }

@@ -1,12 +1,31 @@
 {
-  "Authors": [],
-  "Comments": null,
+  "Authors": [
+    "Sandiego, Christine M",
+    "Gallezot, Jean-Dominique",
+    "Lim, Keunpoong",
+    "Ropchan, Jim",
+    "Lin, Shu-fei",
+    "Gao, Hong",
+    "Morris, Evan D",
+    "Cosgrove, Kelly P"
+  ],
+  "Comments": "PET tracer binding (BPnd) to D2 (dopamine receptor)",
   "DataUseTerms": null,
-  "Demographics": null,
+  "Demographics": {
+    "N": 55,
+    "age": "32.45 +/- 9.69"
+  },
   "License": null,
   "LicenseFile": "LICENSE",
   "Name": "sandiego2015",
-  "ReferencesAndLinks": [],
+  "ReferencesAndLinks": [
+    "Christine M Sandiego, Jean-Dominique Gallezot, Keunpoong Lim, Jim Ropchan, Shu-fei Lin, Hong Gao, Evan D Morris, and Kelly P Cosgrove. Reference region modeling approaches for amphetamine challenge studies with [11c] flb 457 and pet. Journal of Cerebral Blood Flow & Metabolism, 35(4):623\u2013629, 2015.",
+    "Justine Y Hansen, Golia Shafiei, Ross D Markello, Kelly Smart, Sylvia ML Cox, Martin N\u00f8rgaard, Vincent Beliveau, Yanjun Wu, Jean-Dominique Gallezot, \u00c9tienne Aumont, and others. Mapping neurotransmitter systems to the structural and functional organization of the human neocortex. Nature neuroscience, 25(11):1569\u20131581, 2022.",
+    "Christopher T Smith, Jennifer L Crawford, Linh C Dang, Kendra L Seaman, M Danica San Juan, Aishwarya Vijay, Daniel T Katz, David Matuskey, Ronald L Cowan, Evan D Morris, and others. Partial-volume correction increases estimated dopamine d2-like receptor binding potential and reduces adult age differences. Journal of Cerebral Blood Flow & Metabolism, 39(5):822\u2013833, 2019.",
+    "Yasmin Zakiniaeiz, Ansel T Hillmer, David Matuskey, Nabeel Nabulsi, Jim Ropchan, Carolyn M Mazure, Marina R Picciotto, Yiyun Huang, Sherry A McKee, Evan D Morris, and others. Sex differences in amphetamine-induced dopamine release in the dorsolateral prefrontal cortex of tobacco smokers. Neuropsychopharmacology, 44(13):2205\u20132211, 2019.",
+    "Mark Slifstein, Elsmarieke Van De Giessen, Jared Van Snellenberg, Judy L Thompson, Rajesh Narendran, Roberto Gil, Elizabeth Hackett, Ragy Girgis, Najate Ojeil, Holly Moore, and others. Deficits in prefrontal cortical and extrastriatal dopamine release in schizophrenia: a positron emission tomographic functional magnetic resonance imaging study. JAMA psychiatry, 72(4):316\u2013324, 2015.",
+    "Christine M Sandiego, David Matuskey, Meaghan Lavery, Erin McGovern, Yiyun Huang, Nabeel Nabulsi, Jim Ropchan, Marina R Picciotto, Evan D Morris, Sherry A McKee, and others. The effect of treatment with guanfacine, an alpha2 adrenergic agonist, on dopaminergic tone in tobacco smokers: an [11 c] flb457 pet study. Neuropsychopharmacology, 43(5):1052\u20131058, 2018."
+  ],
   "RequiresAcceptance": false,
   "SourceCommit": null,
   "SourceRepository": null,
@@ -14,6 +33,7 @@
     "PET",
     "receptors"
   ],
+  "_LicenseURL": null,
   "_kind": "annotation-source",
-  "_status": "TEMPLATE \u2014 maintainer completes Authors / ReferencesAndLinks / Comments / Demographics before M3"
+  "_status": "GENERATED from neuromaps meta.json + neuromaps.bib (bibkeys: sandiego2015jcerebbloodflowmetab, hansen2022natneuro)"
 }

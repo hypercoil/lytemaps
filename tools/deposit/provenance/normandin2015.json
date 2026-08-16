@@ -1,12 +1,32 @@
 {
-  "Authors": [],
-  "Comments": null,
+  "Authors": [
+    "Normandin, Marc D",
+    "Zheng, Ming-Qiang",
+    "Lin, Kuo-Shyan",
+    "Mason, N Scott",
+    "Lin, Shu-Fei",
+    "Ropchan, Jim",
+    "Labaree, David",
+    "Henry, Shannan",
+    "Williams, Wendol A",
+    "Carson, Richard E",
+    "others"
+  ],
+  "Comments": "PET tracer binding (Vt) to CB1 (cannabinoid receptor)",
   "DataUseTerms": null,
-  "Demographics": null,
+  "Demographics": {
+    "N": 77,
+    "age": "30.01 +/- 8.87"
+  },
   "License": null,
   "LicenseFile": "LICENSE",
   "Name": "normandin2015",
-  "ReferencesAndLinks": [],
+  "ReferencesAndLinks": [
+    "Marc D Normandin, Ming-Qiang Zheng, Kuo-Shyan Lin, N Scott Mason, Shu-Fei Lin, Jim Ropchan, David Labaree, Shannan Henry, Wendol A Williams, Richard E Carson, and others. Imaging the cannabinoid cb1 receptor in humans with [11c] omar: assessment of kinetic analysis methods, test\u2013retest reproducibility, and gender differences. Journal of Cerebral Blood Flow & Metabolism, 35(8):1313\u20131322, 2015.",
+    "Deepak Cyril D\u2019Souza, Jose A Cortes-Briones, Mohini Ranganathan, Halle Thurnauer, Gina Creatura, Toral Surti, Beata Planeta, Alexander Neumeister, Brian Pittman, Marc D Normandin, and others. Rapid changes in cannabinoid 1 receptor availability in cannabis-dependent male subjects after abstinence from cannabis. Biological psychiatry: cognitive neuroscience and neuroimaging, 1(1):60\u201367, 2016.",
+    "Mohini Ranganathan, Jose Cortes-Briones, Rajiv Radhakrishnan, Halle Thurnauer, Beata Planeta, Patrick Skosnik, Hong Gao, David Labaree, Alexander Neumeister, Brian Pittman, and others. Reduced brain cannabinoid receptor availability in schizophrenia. Biological psychiatry, 79(12):997\u20131005, 2016.",
+    "Alexander Neumeister, Marc D Normandin, James W Murrough, Shannan Henry, Christopher R Bailey, David A Luckenbaugh, Keri Tuit, Ming-Qiang Zheng, Isaac R Galatzer-Levy, Rajita Sinha, and others. Positron emission tomography shows elevated cannabinoid cb 1 receptor binding in men with alcohol dependence. Alcoholism: Clinical and Experimental Research, 36(12):2104\u20132109, 2012."
+  ],
   "RequiresAcceptance": false,
   "SourceCommit": null,
   "SourceRepository": null,
@@ -14,6 +34,7 @@
     "PET",
     "receptors"
   ],
+  "_LicenseURL": null,
   "_kind": "annotation-source",
-  "_status": "TEMPLATE \u2014 maintainer completes Authors / ReferencesAndLinks / Comments / Demographics before M3"
+  "_status": "GENERATED from neuromaps meta.json + neuromaps.bib (bibkeys: normandin2015jcerebbloodflowmetab)"
 }

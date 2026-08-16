@@ -1,12 +1,29 @@
 {
-  "Authors": [],
-  "Comments": null,
+  "Authors": [
+    "Smith, Christopher T",
+    "Crawford, Jennifer L",
+    "Dang, Linh C",
+    "Seaman, Kendra L",
+    "San Juan, M Danica",
+    "Vijay, Aishwarya",
+    "Katz, Daniel T",
+    "Matuskey, David",
+    "Cowan, Ronald L",
+    "Morris, Evan D",
+    "others"
+  ],
+  "Comments": "PET tracer binding (BPnd) to D2 (dopamine receptor)",
   "DataUseTerms": null,
-  "Demographics": null,
+  "Demographics": {
+    "N": 37,
+    "age": "48.36 +/- 16.93"
+  },
   "License": null,
   "LicenseFile": "LICENSE",
   "Name": "smith2017",
-  "ReferencesAndLinks": [],
+  "ReferencesAndLinks": [
+    "Christopher T Smith, Jennifer L Crawford, Linh C Dang, Kendra L Seaman, M Danica San Juan, Aishwarya Vijay, Daniel T Katz, David Matuskey, Ronald L Cowan, Evan D Morris, and others. Partial-volume correction increases estimated dopamine d2-like receptor binding potential and reduces adult age differences. Journal of Cerebral Blood Flow & Metabolism, 39(5):822\u2013833, 2019."
+  ],
   "RequiresAcceptance": false,
   "SourceCommit": null,
   "SourceRepository": null,
@@ -14,6 +31,7 @@
     "PET",
     "receptors"
   ],
+  "_LicenseURL": null,
   "_kind": "annotation-source",
-  "_status": "TEMPLATE \u2014 maintainer completes Authors / ReferencesAndLinks / Comments / Demographics before M3"
+  "_status": "GENERATED from neuromaps meta.json + neuromaps.bib (bibkeys: smith2019jcerebbloodflowmetab)"
 }

@@ -1,12 +1,29 @@
 {
-  "Authors": [],
-  "Comments": null,
+  "Authors": [
+    "Kantonen, Tatu",
+    "Karjalainen, Tomi",
+    "Isoj\u00e4rvi, Janne",
+    "Nuutila, Pirjo",
+    "Tuisku, Jouni",
+    "Rinne, Juha",
+    "Hietala, Jarmo",
+    "Kaasinen, Valtteri",
+    "Kalliokoski, Kari",
+    "Scheinin, Harry",
+    "others"
+  ],
+  "Comments": "PET tracer binding (BPnd) to MOR (mu-opioid receptor)",
   "DataUseTerms": null,
-  "Demographics": null,
+  "Demographics": {
+    "N": 204,
+    "age": "32.3 +/- 10.8"
+  },
   "License": null,
   "LicenseFile": "LICENSE",
   "Name": "kantonen2020",
-  "ReferencesAndLinks": [],
+  "ReferencesAndLinks": [
+    "Tatu Kantonen, Tomi Karjalainen, Janne Isoj\u00e4rvi, Pirjo Nuutila, Jouni Tuisku, Juha Rinne, Jarmo Hietala, Valtteri Kaasinen, Kari Kalliokoski, Harry Scheinin, and others. Interindividual variability and lateralization of \u00b5-opioid receptors in the human brain. NeuroImage, 217:116922, 2020."
+  ],
   "RequiresAcceptance": false,
   "SourceCommit": null,
   "SourceRepository": null,
@@ -14,6 +31,7 @@
     "PET",
     "receptors"
   ],
+  "_LicenseURL": null,
   "_kind": "annotation-source",
-  "_status": "TEMPLATE \u2014 maintainer completes Authors / ReferencesAndLinks / Comments / Demographics before M3"
+  "_status": "GENERATED from neuromaps meta.json + neuromaps.bib (bibkeys: kantonen2020neuroimage)"
 }

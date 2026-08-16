@@ -1,18 +1,50 @@
 {
-  "Authors": [],
-  "Comments": null,
+  "Authors": [
+    "Finnema, Sjoerd J",
+    "Nabulsi, Nabeel B",
+    "Mercier, Jo\u00ebl",
+    "Lin, Shu-fei",
+    "Chen, Ming-Kai",
+    "Matuskey, David",
+    "Gallezot, Jean-Dominique",
+    "Henry, Shannan",
+    "Hannestad, Jonas",
+    "Huang, Yiyun",
+    "others"
+  ],
+  "Comments": "PET tracer binding (BPnd) to SV2A (synaptic vesicle glycoprotein 2A, a synapse marker)",
   "DataUseTerms": null,
-  "Demographics": null,
+  "Demographics": {
+    "N": 76,
+    "age": "48.9 +/- 18.4"
+  },
   "License": null,
   "LicenseFile": "LICENSE",
   "Name": "finnema2016",
-  "ReferencesAndLinks": [],
+  "ReferencesAndLinks": [
+    "Sjoerd J Finnema, Nabeel B Nabulsi, Jo\u00ebl Mercier, Shu-fei Lin, Ming-Kai Chen, David Matuskey, Jean-Dominique Gallezot, Shannan Henry, Jonas Hannestad, Yiyun Huang, and others. Kinetic evaluation and test\u2013retest reproducibility of [11c] ucb-j, a novel radioligand for positron emission tomography imaging of synaptic vesicle glycoprotein 2a in humans. Journal of Cerebral Blood Flow & Metabolism, 38(11):2041\u20132052, 2018.",
+    "Mika Naganawa, Nabeel Nabulsi, Shannan Henry, David Matuskey, Shu-Fei Lin, Lawrence Slieker, Adam J Schwarz, Nancy Kant, Cynthia Jesudason, Kevin Ruley, and others. First-in-human assessment of 11c-lsn3172176, an m1 muscarinic acetylcholine receptor pet radiotracer. Journal of Nuclear Medicine, 62(4):553\u2013560, 2021.",
+    "Justine Y Hansen, Golia Shafiei, Jacob W Vogel, Kelly Smart, Carrie E Bearden, Martine Hoogman, Barbara Franke, Daan Van Rooij, Jan Buitelaar, Carrie R McDonald, and others. Local molecular and global connectomic contributions to cross-disorder cortical abnormalities. Nature communications, 13(1):1\u201317, 2022.",
+    "Ming-Kai Chen, Adam P Mecca, Mika Naganawa, Jean-Dominique Gallezot, Takuya Toyonaga, Jayanta Mondal, Sjoerd J Finnema, Shu-fei Lin, Ryan S O\u2019Dell, Julia W McDonald, and others. Comparison of [11c] ucb-j and [18f] fdg pet in alzheimer\u2019s disease: a tracer kinetic modeling study. Journal of Cerebral Blood Flow & Metabolism, pages 0271678X211004312, 2021.",
+    "Ryan S O\u2019Dell, Adam P Mecca, Ming-Kai Chen, Mika Naganawa, Takuya Toyonaga, Yihuan Lu, Tyler A Godek, Joanna E Harris, Hugh H Bartlett, Emmie R Banks, and others. Association of a\u03b2 deposition and regional synaptic density in early alzheimer\u2019s disease: a pet imaging study with [11 c] ucb-j. Alzheimer's Research & Therapy, 13(1):1\u201312, 2021.",
+    "Kelly Smart, Heather Liu, David Matuskey, Ming-Kai Chen, Kristen Torres, Nabeel Nabulsi, David Labaree, Jim Ropchan, Ansel T Hillmer, Yiyun Huang, and others. Binding of the synaptic vesicle radiotracer [11c] ucb-j is unchanged during functional brain activation using a visual stimulation task. Journal of Cerebral Blood Flow & Metabolism, 41(5):1067\u20131079, 2021.",
+    "Julian J Weiss, Rachela Calvi, Mika Naganawa, Takuya Toyonaga, Shelli F Farhadian, Michelle Chintanaphol, Jennifer Chiarelle, Ming-Qiang Zheng, Jim Ropchan, Yiyun Huang, Robert H Pietrzak, Richard E Carson, and Serena Spudich. Preliminary in vivo evidence of reduced synaptic density in human immunodeficiency virus (hiv) despite antiretroviral therapy. Clinical Infectious Diseases, 73(8):1404\u20131411, 2021.",
+    "Rajiv Radhakrishnan, Patrick D Skosnik, Mohini Ranganathan, Mika Naganawa, Takuya Toyonaga, Sjoerd Finnema, Ansel T Hillmer, Irina Esterlis, Yiyun Huang, Nabeel Nabulsi, and others. In vivo evidence of lower synaptic vesicle density in schizophrenia. Molecular Psychiatry, pages 1\u20139, 2021.",
+    "Deepak Cyril D\u2019Souza, Jose A Cortes-Briones, Mohini Ranganathan, Halle Thurnauer, Gina Creatura, Toral Surti, Beata Planeta, Alexander Neumeister, Brian Pittman, Marc D Normandin, and others. Rapid changes in cannabinoid 1 receptor availability in cannabis-dependent male subjects after abstinence from cannabis. Biological psychiatry: cognitive neuroscience and neuroimaging, 1(1):60\u201367, 2016.",
+    "Sjoerd J Finnema, Takuya Toyonaga, Kamil Detyniecki, Ming-Kai Chen, Mark Dias, Qianyu Wang, Shu-Fei Lin, Mika Naganawa, Jean-Dominique Gallezot, Yihuan Lu, and others. Reduced synaptic vesicle protein 2a binding in temporal lobe epilepsy: a [11c] ucb-j positron emission tomography study. Epilepsia, 61(10):2183\u20132193, 2020.",
+    "Jason Bini, Daniel Holden, Kathryn Fontaine, Tim Mulnix, Yihuan Lu, David Matuskey, Jim Ropchan, Nabeel Nabulsi, Yiyun Huang, and Richard E Carson. Human adult and adolescent biodistribution and dosimetry of the synaptic vesicle glycoprotein 2a radioligand 11 c-ucb-j. EJNMMI research, 10(1):1\u20138, 2020.",
+    "Adam P Mecca, Ming-Kai Chen, Ryan S O'Dell, Mika Naganawa, Takuya Toyonaga, Tyler A Godek, Joanna E Harris, Hugh H Bartlett, Wenzhen Zhao, Nabeel B Nabulsi, and others. In vivo measurement of widespread synaptic loss in alzheimer's disease with sv2a pet. Alzheimer's & Dementia, 16(7):974\u2013982, 2020.",
+    "Sjoerd J Finnema, Samantha Rossano, Mika Naganawa, Shannan Henry, Hong Gao, Richard Pracitto, Ralph P Maguire, Jo\u00ebl Mercier, Sophie Kervyn, Jean-Marie Nicolas, and others. A single-center, open-label positron emission tomography study to evaluate brivaracetam and levetiracetam synaptic vesicle glycoprotein 2a binding in healthy volunteers. Epilepsia, 60(5):958\u2013967, 2019.",
+    "Sophie E Holmes, Dustin Scheinost, Sjoerd J Finnema, Mika Naganawa, Margaret T Davis, Nicole DellaGioia, Nabeel Nabulsi, David Matuskey, Gustavo A Angarita, Robert H Pietrzak, and others. Lower synaptic density is associated with depression severity and network alterations. Nature communications, 10(1):1\u201310, 2019.",
+    "Ming-Kai Chen, Adam P Mecca, Mika Naganawa, Sjoerd J Finnema, Takuya Toyonaga, Shu-fei Lin, Soheila Najafzadeh, Jim Ropchan, Yihuan Lu, Julia W McDonald, and others. Assessing synaptic density in alzheimer disease with synaptic vesicle glycoprotein 2a positron emission tomographic imaging. JAMA neurology, 75(10):1215\u20131224, 2018."
+  ],
   "RequiresAcceptance": false,
   "SourceCommit": null,
   "SourceRepository": null,
   "Tags": [
     "PET"
   ],
+  "_LicenseURL": null,
   "_kind": "annotation-source",
-  "_status": "TEMPLATE \u2014 maintainer completes Authors / ReferencesAndLinks / Comments / Demographics before M3"
+  "_status": "GENERATED from neuromaps meta.json + neuromaps.bib (bibkeys: finnema2018jcerebbloodflowmetab, naganawa2021jnuclmed, hansen2022natcommun)"
 }

@@ -1,12 +1,30 @@
 {
-  "Authors": [],
-  "Comments": null,
+  "Authors": [
+    "Naganawa, Mika",
+    "Nabulsi, Nabeel",
+    "Henry, Shannan",
+    "Matuskey, David",
+    "Lin, Shu-Fei",
+    "Slieker, Lawrence",
+    "Schwarz, Adam J",
+    "Kant, Nancy",
+    "Jesudason, Cynthia",
+    "Ruley, Kevin",
+    "others"
+  ],
+  "Comments": "PET tracer binding (BPnd) to M1 (acetylcholine receptor)",
   "DataUseTerms": null,
-  "Demographics": null,
+  "Demographics": {
+    "N": 24,
+    "age": "40.45 +/- 11.71"
+  },
   "License": null,
   "LicenseFile": "LICENSE",
   "Name": "naganawa2020",
-  "ReferencesAndLinks": [],
+  "ReferencesAndLinks": [
+    "Mika Naganawa, Nabeel Nabulsi, Shannan Henry, David Matuskey, Shu-Fei Lin, Lawrence Slieker, Adam J Schwarz, Nancy Kant, Cynthia Jesudason, Kevin Ruley, and others. First-in-human assessment of 11c-lsn3172176, an m1 muscarinic acetylcholine receptor pet radiotracer. Journal of Nuclear Medicine, 62(4):553\u2013560, 2021.",
+    "Justine Y Hansen, Golia Shafiei, Ross D Markello, Kelly Smart, Sylvia ML Cox, Martin N\u00f8rgaard, Vincent Beliveau, Yanjun Wu, Jean-Dominique Gallezot, \u00c9tienne Aumont, and others. Mapping neurotransmitter systems to the structural and functional organization of the human neocortex. Nature neuroscience, 25(11):1569\u20131581, 2022."
+  ],
   "RequiresAcceptance": false,
   "SourceCommit": null,
   "SourceRepository": null,
@@ -14,6 +32,7 @@
     "PET",
     "receptors"
   ],
+  "_LicenseURL": null,
   "_kind": "annotation-source",
-  "_status": "TEMPLATE \u2014 maintainer completes Authors / ReferencesAndLinks / Comments / Demographics before M3"
+  "_status": "GENERATED from neuromaps meta.json + neuromaps.bib (bibkeys: naganawa2021jnuclmed, hansen2022natneuro)"
 }

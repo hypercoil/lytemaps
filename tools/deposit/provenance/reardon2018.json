@@ -1,12 +1,29 @@
 {
-  "Authors": [],
-  "Comments": null,
+  "Authors": [
+    "Reardon, PK",
+    "Seidlitz, Jakob",
+    "Vandekar, Simon",
+    "Liu, Siyuan",
+    "Patel, Raihaan",
+    "Park, Min Tae M",
+    "Alexander-Bloch, Aaron",
+    "Clasen, Liv S",
+    "Blumenthal, Jonathan D",
+    "Lalonde, Francois M",
+    "others"
+  ],
+  "Comments": "Cortical areal scaling during development from the HCP dataset (S1200 release); Cortical areal scaling during development from the NIH dataset; Cortical areal scaling during development from the PNC dataset",
   "DataUseTerms": null,
-  "Demographics": null,
+  "Demographics": {
+    "N": 1113,
+    "age": null
+  },
   "License": null,
   "LicenseFile": "LICENSE",
   "Name": "reardon2018",
-  "ReferencesAndLinks": [],
+  "ReferencesAndLinks": [
+    "PK Reardon, Jakob Seidlitz, Simon Vandekar, Siyuan Liu, Raihaan Patel, Min Tae M Park, Aaron Alexander-Bloch, Liv S Clasen, Jonathan D Blumenthal, Francois M Lalonde, and others. Normative brain size variation and brain shape diversity in humans. Science, 360(6394):1222\u20131227, 2018."
+  ],
   "RequiresAcceptance": false,
   "SourceCommit": null,
   "SourceRepository": null,
@@ -14,6 +31,7 @@
     "MRI",
     "structural"
   ],
+  "_LicenseURL": null,
   "_kind": "annotation-source",
-  "_status": "TEMPLATE \u2014 maintainer completes Authors / ReferencesAndLinks / Comments / Demographics before M3"
+  "_status": "GENERATED from neuromaps meta.json + neuromaps.bib (bibkeys: reardon2018science)"
 }

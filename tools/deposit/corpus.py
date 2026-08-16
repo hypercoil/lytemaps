@@ -24,6 +24,7 @@ Two ideas here, both following the "generated, never hand-edited" discipline
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 from typing import Optional
 
@@ -32,8 +33,18 @@ from . import common, stage
 # Legacy annotation index (source of the derivable Name/Tags/coverage).
 _OSF_JSON = common.REPO_ROOT / "src/lytemaps/datasets/data/osf.json"
 
+# Vendored authoritative citation metadata (see vendor/README.md). The
+# generator *derives* per-source provenance from these — Authors from the
+# bib, References/Demographics/Licence from the meta — never hand-authored.
+_VENDOR = common.DEPOSIT_DIR / "vendor"
+_NEUROMAPS_META = _VENDOR / "neuromaps_meta.json"
+_NEUROMAPS_BIB = _VENDOR / "neuromaps.bib"
+
 # Annotation-source provenance carries the template keys plus these.
 ANNOTATION_EXTRA_KEYS = ("Name", "Tags", "Comments", "Demographics")
+
+# _status marker on a file the generator owns (safe to refresh in place).
+_GEN_MARK = "GENERATED from neuromaps"
 
 # neuromapsLab-internal-only OSF project, never migrated (D3).
 _RESTRICTED_PROJECTS = {"grh4d"}
@@ -48,19 +59,149 @@ def _load_osf_annotations() -> list[dict]:
     return doc.get("annotations", [])
 
 
+# TeX accent command -> Unicode combining mark, and standalone TeX letters.
+_TEX_COMBINING = {
+    '"': "\u0308", "'": "\u0301", "`": "\u0300", "^": "\u0302",
+    "~": "\u0303", "=": "\u0304", ".": "\u0307", "v": "\u030c",
+    "u": "\u0306", "c": "\u0327", "H": "\u030b", "r": "\u030a",
+    "k": "\u0328",
+}
+_TEX_LETTERS = {
+    "ss": "ß", "aa": "å", "AA": "Å", "ae": "æ", "AE": "Æ",
+    "oe": "œ", "OE": "Œ", "o": "ø", "O": "Ø", "l": "ł", "L": "Ł",
+    "i": "ı", "j": "ȷ",
+}
+
+
+def _detex(s: str) -> str:
+    """Render common BibTeX accent/letter escapes to Unicode; strip braces."""
+    import unicodedata
+
+    def _acc(m: "re.Match") -> str:
+        base = m.group(2) + _TEX_COMBINING[m.group(1)]
+        return unicodedata.normalize("NFC", base)
+
+    # \"o  \"{o}  \v{S}  \v S  ->  accented letter
+    s = re.sub(r"\\([\"'`^~=.vucHrk])\s*\{?([A-Za-z])\}?", _acc, s)
+    for k in sorted(_TEX_LETTERS, key=len, reverse=True):
+        for form in ("{\\%s}" % k, "\\%s{}" % k, "\\%s " % k, "\\%s" % k):
+            s = s.replace(form, _TEX_LETTERS[k])
+    s = s.replace("{", "").replace("}", "").replace("\\", "")
+    return " ".join(s.split())
+
+
+def _bib_field(entry: str, field: str) -> Optional[str]:
+    """Return a brace-delimited field's raw body, brace-balanced."""
+    m = re.search(rf"\b{field}\s*=\s*", entry)
+    if not m or m.end() >= len(entry) or entry[m.end()] != "{":
+        return None
+    depth = 0
+    for j in range(m.end(), len(entry)):
+        if entry[j] == "{":
+            depth += 1
+        elif entry[j] == "}":
+            depth -= 1
+            if depth == 0:
+                return entry[m.end() + 1:j]
+    return None
+
+
+def _parse_bib(text: str) -> dict[str, list[str]]:
+    """Map bibkey -> ``["Family, Given", …]`` from a BibTeX file.
+
+    Brace-balanced field extraction handles multi-level nesting (e.g.
+    ``{\\v{S}tefan}``); accents render to Unicode. ``and others`` is preserved
+    verbatim so a truncated author list stays honest.
+    """
+    out: dict[str, list[str]] = {}
+    for entry in re.split(r"(?=@\w+\s*\{)", text):
+        km = re.match(r"@\w+\s*\{([^,]+),", entry)
+        if not km:
+            continue
+        raw = _bib_field(entry, "author")
+        if raw is None:
+            continue
+        names = [
+            _detex(a) for a in re.split(r"\s+and\s+", raw) if a.strip()
+        ]
+        out[km.group(1).strip()] = names
+    return out
+
+
+def _load_neuromaps_meta() -> dict[str, list[dict]]:
+    if not _NEUROMAPS_META.is_file():
+        return {}
+    doc = json.loads(_NEUROMAPS_META.read_text(encoding="utf-8"))
+    by_src: dict[str, list[dict]] = {}
+    for e in doc.get("annotations", []):
+        by_src.setdefault(e["annot"]["source"], []).append(e)
+    return by_src
+
+
+def _derive_source(
+    entries: list[dict], bib: dict[str, list[str]]
+) -> dict:
+    """Aggregate a source's neuromaps entries into provenance fields."""
+    refs: list[str] = []
+    descs: list[str] = []
+    primary_keys: list[str] = []
+    demo: Optional[dict] = None
+    lic: Optional[dict] = None
+    for e in entries:
+        fd = e.get("full_desc")
+        if fd and fd not in descs:
+            descs.append(fd)
+        for kind in ("primary", "secondary"):
+            for r in (e.get("refs") or {}).get(kind, []):
+                cite = (r.get("citation") or "").strip()
+                if cite and cite not in refs:
+                    refs.append(cite)
+                bk = (r.get("bibkey") or "").strip()
+                if kind == "primary" and bk and bk not in primary_keys:
+                    primary_keys.append(bk)
+        if demo is None and e.get("demographics"):
+            demo = e["demographics"]
+        if lic is None and e.get("license"):
+            lic = e["license"]
+    # Authors: from the first resolvable primary citation (mixing author
+    # lists across distinct papers would misattribute).
+    authors: list[str] = []
+    for bk in primary_keys:
+        if bib.get(bk):
+            authors = bib[bk]
+            break
+    return {
+        "Authors": authors,
+        "ReferencesAndLinks": refs,
+        "Comments": "; ".join(descs) or None,
+        "Demographics": demo,
+        "License": (lic or {}).get("type"),
+        "_LicenseURL": (lic or {}).get("url"),
+        "_bibkeys": primary_keys,
+    }
+
+
 def gen_annotation_provenance(
     prov_dir: Optional[Path] = None,
 ) -> tuple[list[str], list[str]]:
-    """Emit ``provenance/<source>.json`` for every annotation source.
+    """Emit/refresh ``provenance/<source>.json`` for every annotation source.
 
-    Derives Name/Tags from the legacy index; stubs the judgment fields
-    (Authors/License/ReferencesAndLinks/Comments/Demographics) as the pre-M3
-    completion gate. Never clobbers a file that already exists (hand edits
-    and the pre-existing ``hypercoil.json`` win). Returns
-    ``(written, skipped)`` source lists.
+    Derives Authors/References/Demographics/Licence from the vendored
+    neuromaps metadata (``vendor/``) and Name/Tags from the legacy index —
+    nothing is hand-authored. Files the generator owns (``_status`` marked
+    ``GENERATED from neuromaps``) are refreshed in place; any hand-authored
+    file (e.g. ``hypercoil.json``, or one a maintainer has edited) is left
+    untouched. A source absent from the vendored metadata is written as a
+    field-stub (the pre-M3 completion gate). Returns ``(written, skipped)``.
     """
     prov_dir = prov_dir or common.PROVENANCE_DIR
     ann = _load_osf_annotations()
+    meta = _load_neuromaps_meta()
+    bib = _parse_bib(
+        _NEUROMAPS_BIB.read_text(encoding="utf-8")
+        if _NEUROMAPS_BIB.is_file()
+        else ""
+    )
     tags_by_source: dict[str, set[str]] = {}
     allowed: set[str] = set()  # ≥1 map on a non-restricted project
     for item in ann:
@@ -77,14 +218,33 @@ def gen_annotation_provenance(
     skipped: list[str] = []
     for src in sorted(tags_by_source):
         path = prov_dir / f"{src}.json"
+        # Preserve any hand-authored file; only refresh files we generated.
         if path.is_file():
-            skipped.append(src)
-            continue
+            cur = json.loads(path.read_text(encoding="utf-8"))
+            if _GEN_MARK not in (cur.get("_status") or ""):
+                skipped.append(src)
+                continue
+
+        entries = meta.get(src)
+        derived = (
+            _derive_source(entries, bib)
+            if entries
+            else {"Authors": [], "ReferencesAndLinks": [], "Comments": None,
+                  "Demographics": None, "License": None, "_LicenseURL": None,
+                  "_bibkeys": []}
+        )
+        status = (
+            f"{_GEN_MARK} meta.json + neuromaps.bib "
+            f"(bibkeys: {', '.join(derived['_bibkeys']) or 'none'})"
+            if entries
+            else "TEMPLATE — no neuromaps metadata; maintainer completes "
+                 "Authors / ReferencesAndLinks before M3"
+        )
         doc = {
-            "Authors": [],
-            "License": None,
+            "Authors": derived["Authors"],
+            "License": derived["License"],
             "LicenseFile": "LICENSE",
-            "ReferencesAndLinks": [],
+            "ReferencesAndLinks": derived["ReferencesAndLinks"],
             "SourceRepository": None,
             "SourceCommit": None,
             # Annotation maps are neuromaps-distributed derived group maps;
@@ -94,13 +254,11 @@ def gen_annotation_provenance(
             "DataUseTerms": None,
             "Name": src,
             "Tags": sorted(tags_by_source[src]),
-            "Comments": None,
-            "Demographics": None,
+            "Comments": derived["Comments"],
+            "Demographics": derived["Demographics"],
+            "_LicenseURL": derived["_LicenseURL"],
             "_kind": "annotation-source",
-            "_status": (
-                "TEMPLATE — maintainer completes Authors / "
-                "ReferencesAndLinks / Comments / Demographics before M3"
-            ),
+            "_status": status,
         }
         path.write_text(
             json.dumps(doc, indent=2, sort_keys=True) + "\n",

@@ -1,12 +1,29 @@
 {
-  "Authors": [],
-  "Comments": null,
+  "Authors": [
+    "Dukart, Juergen",
+    "Holiga, \u0160tefan",
+    "Chatham, Christopher",
+    "Hawkins, Peter",
+    "Forsyth, Anna",
+    "McMillan, Rebecca",
+    "Myers, Jim",
+    "Lingford-Hughes, Anne R",
+    "Nutt, David J",
+    "Merlo-Pich, Emilio",
+    "others"
+  ],
+  "Comments": "PET tracer binding (BPnd) to GABAa (gaba receptor); SPECT tracer binding (SUVR) to DAT (dopamine transporter)",
   "DataUseTerms": null,
-  "Demographics": null,
+  "Demographics": {
+    "N": 6,
+    "age": "43 +/- 4"
+  },
   "License": null,
   "LicenseFile": "LICENSE",
   "Name": "dukart2018",
-  "ReferencesAndLinks": [],
+  "ReferencesAndLinks": [
+    "Juergen Dukart, \u0160tefan Holiga, Christopher Chatham, Peter Hawkins, Anna Forsyth, Rebecca McMillan, Jim Myers, Anne R Lingford-Hughes, David J Nutt, Emilio Merlo-Pich, and others. Cerebral blood flow predicts differential neurotransmitter activity. Scientific reports, 8(1):1\u201311, 2018."
+  ],
   "RequiresAcceptance": false,
   "SourceCommit": null,
   "SourceRepository": null,
@@ -14,6 +31,7 @@
     "PET",
     "receptors"
   ],
+  "_LicenseURL": null,
   "_kind": "annotation-source",
-  "_status": "TEMPLATE \u2014 maintainer completes Authors / ReferencesAndLinks / Comments / Demographics before M3"
+  "_status": "GENERATED from neuromaps meta.json + neuromaps.bib (bibkeys: dukart2018scirep)"
 }

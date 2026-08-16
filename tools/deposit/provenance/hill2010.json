@@ -1,12 +1,24 @@
 {
-  "Authors": [],
-  "Comments": null,
+  "Authors": [
+    "Hill, Jason",
+    "Inder, Terrie",
+    "Neil, Jeffrey",
+    "Dierker, Donna",
+    "Harwell, John",
+    "Van Essen, David"
+  ],
+  "Comments": "Developmental cortical expansion; Evolutionary cortical expansion",
   "DataUseTerms": null,
-  "Demographics": null,
+  "Demographics": {
+    "N": null,
+    "age": null
+  },
   "License": null,
   "LicenseFile": "LICENSE",
   "Name": "hill2010",
-  "ReferencesAndLinks": [],
+  "ReferencesAndLinks": [
+    "Jason Hill, Terrie Inder, Jeffrey Neil, Donna Dierker, John Harwell, and David Van Essen. Similar patterns of cortical expansion during human development and evolution. Proceedings of the National Academy of Sciences, 107(29):13135\u201313140, 2010."
+  ],
   "RequiresAcceptance": false,
   "SourceCommit": null,
   "SourceRepository": null,
@@ -14,6 +26,7 @@
     "MRI",
     "structural"
   ],
+  "_LicenseURL": null,
   "_kind": "annotation-source",
-  "_status": "TEMPLATE \u2014 maintainer completes Authors / ReferencesAndLinks / Comments / Demographics before M3"
+  "_status": "GENERATED from neuromaps meta.json + neuromaps.bib (bibkeys: hill2010pnas)"
 }

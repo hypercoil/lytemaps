@@ -1,12 +1,31 @@
 {
-  "Authors": [],
-  "Comments": null,
+  "Authors": [
+    "Gallezot, Jean-Dominique",
+    "Nabulsi, Nabeel",
+    "Neumeister, Alexander",
+    "Planeta-Wilson, Beata",
+    "Williams, Wendol A",
+    "Singhal, Tarun",
+    "Kim, Sunhee",
+    "Maguire, R Paul",
+    "McCarthy, Timothy",
+    "Frost, J James",
+    "others"
+  ],
+  "Comments": "PET tracer binding (Vt) to H3 (histamine receptor)",
   "DataUseTerms": null,
-  "Demographics": null,
+  "Demographics": {
+    "N": 8,
+    "age": "31.69 +/- 8.95"
+  },
   "License": null,
   "LicenseFile": "LICENSE",
   "Name": "gallezot2017",
-  "ReferencesAndLinks": [],
+  "ReferencesAndLinks": [
+    "Jean-Dominique Gallezot, Nabeel Nabulsi, Alexander Neumeister, Beata Planeta-Wilson, Wendol A Williams, Tarun Singhal, Sunhee Kim, R Paul Maguire, Timothy McCarthy, J James Frost, and others. Kinetic modeling of the serotonin 5-ht1b receptor radioligand [11c] p943 in humans. Journal of Cerebral Blood Flow & Metabolism, 30(1):196\u2013210, 2010.",
+    "Justine Y Hansen, Golia Shafiei, Ross D Markello, Kelly Smart, Sylvia ML Cox, Martin N\u00f8rgaard, Vincent Beliveau, Yanjun Wu, Jean-Dominique Gallezot, \u00c9tienne Aumont, and others. Mapping neurotransmitter systems to the structural and functional organization of the human neocortex. Nature neuroscience, 25(11):1569\u20131581, 2022.",
+    "Sharon Ashworth, Eugenii A Rabiner, Roger N Gunn, Christophe Plisson, Alan A Wilson, Robert A Comley, Robert YK Lai, Antony D Gee, Marc Laruelle, and Vincent J Cunningham. Evaluation of 11c-gsk189254 as a novel radioligand for the h3 receptor in humans using pet. Journal of Nuclear Medicine, 51(7):1021\u20131029, 2010."
+  ],
   "RequiresAcceptance": false,
   "SourceCommit": null,
   "SourceRepository": null,
@@ -14,6 +33,7 @@
     "PET",
     "receptors"
   ],
+  "_LicenseURL": null,
   "_kind": "annotation-source",
-  "_status": "TEMPLATE \u2014 maintainer completes Authors / ReferencesAndLinks / Comments / Demographics before M3"
+  "_status": "GENERATED from neuromaps meta.json + neuromaps.bib (bibkeys: gallezot2010jcerebbloodflowmetab, hansen2022natneuro)"
 }

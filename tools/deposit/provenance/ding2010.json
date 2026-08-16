@@ -1,12 +1,33 @@
 {
-  "Authors": [],
-  "Comments": null,
+  "Authors": [
+    "Ding, Yu-Shin",
+    "Singhal, Tarun",
+    "Planeta-Wilson, Beata",
+    "Gallezot, Jean-Dominique",
+    "Nabulsi, Nabeel",
+    "Labaree, David",
+    "Ropchan, Jim",
+    "Henry, Shannan",
+    "Williams, Wendol",
+    "Carson, Richard E",
+    "others"
+  ],
+  "Comments": "PET tracer binding (BPnd) to NET (norepinephrine transporter)",
   "DataUseTerms": null,
-  "Demographics": null,
+  "Demographics": {
+    "N": 77,
+    "age": "33.4 +/- 9.17"
+  },
   "License": null,
   "LicenseFile": "LICENSE",
   "Name": "ding2010",
-  "ReferencesAndLinks": [],
+  "ReferencesAndLinks": [
+    "Yu-Shin Ding, Tarun Singhal, Beata Planeta-Wilson, Jean-Dominique Gallezot, Nabeel Nabulsi, David Labaree, Jim Ropchan, Shannan Henry, Wendol Williams, Richard E Carson, and others. Pet imaging of the effects of age and cocaine on the norepinephrine transporter in the human brain using (s, s)-[11c] o-methylreboxetine and hrrt. Synapse, 64(1):30\u201338, 2010.",
+    "Justine Y Hansen, Golia Shafiei, Ross D Markello, Kelly Smart, Sylvia ML Cox, Martin N\u00f8rgaard, Vincent Beliveau, Yanjun Wu, Jean-Dominique Gallezot, \u00c9tienne Aumont, and others. Mapping neurotransmitter systems to the structural and functional organization of the human neocortex. Nature neuroscience, 25(11):1569\u20131581, 2022.",
+    "R Li Chiang-shan, Marc N Potenza, Dianne E Lee, Beata Planeta, Jean-Dominique Gallezot, David Labaree, Shannan Henry, Nabeel Nabulsi, Rajita Sinha, Yu-Shin Ding, and others. Decreased norepinephrine transporter availability in obesity: positron emission tomography imaging with (s, s)-[11c] o-methylreboxetine. Neuroimage, 86:306\u2013310, 2014.",
+    "Elizabeth Sanchez-Rangel, Jean-Dominique Gallezot, Catherine W Yeckel, Wai Lam, Renata Belfort-DeAguiar, Ming-Kai Chen, Richard E Carson, Robert Sherwin, and Janice J Hwang. Norepinephrine transporter availability in brown fat is reduced in obesity: a human pet study with [11 c] mrb. International Journal of Obesity, 44(4):964\u2013967, 2020.",
+    "Renata Belfort-DeAguiar, Jean-Dominique Gallezot, Janice J Hwang, Ahmed Elshafie, Catherine W Yeckel, Owen Chan, Richard E Carson, Yu-Shin Ding, and Robert S Sherwin. Noradrenergic activity in the human brain: a mechanism supporting the defense against hypoglycemia. The Journal of Clinical Endocrinology & Metabolism, 103(6):2244\u20132252, 2018."
+  ],
   "RequiresAcceptance": false,
   "SourceCommit": null,
   "SourceRepository": null,
@@ -14,6 +35,7 @@
     "PET",
     "receptors"
   ],
+  "_LicenseURL": null,
   "_kind": "annotation-source",
-  "_status": "TEMPLATE \u2014 maintainer completes Authors / ReferencesAndLinks / Comments / Demographics before M3"
+  "_status": "GENERATED from neuromaps meta.json + neuromaps.bib (bibkeys: ding2010synapse, hansen2022natneuro)"
 }

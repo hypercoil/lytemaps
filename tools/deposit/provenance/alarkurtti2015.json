@@ -1,12 +1,25 @@
 {
-  "Authors": [],
-  "Comments": null,
+  "Authors": [
+    "Alakurtti, Kati",
+    "Johansson, Jarkko J",
+    "Joutsa, Juho",
+    "Laine, Matti",
+    "B\u00e4ckman, Lars",
+    "Nyberg, Lars",
+    "Rinne, Juha O"
+  ],
+  "Comments": "PET tracer binding (BPnd) to D2 (dopamine receptor)",
   "DataUseTerms": null,
-  "Demographics": null,
+  "Demographics": {
+    "N": 7,
+    "age": "24 +/- 2"
+  },
   "License": null,
   "LicenseFile": "LICENSE",
   "Name": "alarkurtti2015",
-  "ReferencesAndLinks": [],
+  "ReferencesAndLinks": [
+    "Kati Alakurtti, Jarkko J Johansson, Juho Joutsa, Matti Laine, Lars B\u00e4ckman, Lars Nyberg, and Juha O Rinne. Long-term test\u2013retest reliability of striatal and extrastriatal dopamine d2/3 receptor binding: study with [11c] raclopride and high-resolution pet. Journal of Cerebral Blood Flow & Metabolism, 35(7):1199\u20131205, 2015."
+  ],
   "RequiresAcceptance": false,
   "SourceCommit": null,
   "SourceRepository": null,
@@ -14,6 +27,7 @@
     "PET",
     "receptors"
   ],
+  "_LicenseURL": null,
   "_kind": "annotation-source",
-  "_status": "TEMPLATE \u2014 maintainer completes Authors / ReferencesAndLinks / Comments / Demographics before M3"
+  "_status": "GENERATED from neuromaps meta.json + neuromaps.bib (bibkeys: alakurtti2015jcerebbloodflowmetab)"
 }

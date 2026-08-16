@@ -1,14 +1,18 @@
 {
-  "Authors": [],
+  "Authors": [
+    "Rastko Ciric"
+  ],
   "DataUseTerms": null,
-  "License": null,
+  "License": "Apache 2.0",
   "LicenseFile": "LICENSE",
   "Name": "hypercoil",
-  "ReferencesAndLinks": [],
+  "ReferencesAndLinks": [
+    "https://github.com/hypercoil/hyve"
+  ],
   "RequiresAcceptance": false,
-  "SourceCommit": null,
-  "SourceRepository": null,
-  "_LicenseText": null,
+  "SourceCommit": "5928f87fc6808cb81d5b59ae4a69327d3e4d9c45",
+  "SourceRepository": "https://github.com/hypercoil/hyve",
+  "_LicenseText": "https://github.com/hypercoil/hyve/blob/main/LICENSE",
   "_hint": "hypercoil colormaps (OSF qpjx6). Confirm author/licence with the hypercoil project.",
   "_status": "TEMPLATE \u2014 maintainer completes stub fields before M3"
 }

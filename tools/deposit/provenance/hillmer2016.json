@@ -1,12 +1,31 @@
 {
-  "Authors": [],
-  "Comments": null,
+  "Authors": [
+    "Hillmer, Ansel T",
+    "Esterlis, I",
+    "Gallezot, Jean-Dominique",
+    "Bois, F",
+    "Zheng, Ming-Qiang",
+    "Nabulsi, Nabeel",
+    "Lin, Shu-Fei",
+    "Papke, RL",
+    "Huang, Yiyun",
+    "Sabri, Osama",
+    "others"
+  ],
+  "Comments": "PET tracer binding (Vt) to a4b2 (acetylcholine receptor)",
   "DataUseTerms": null,
-  "Demographics": null,
+  "Demographics": {
+    "N": 30,
+    "age": "33.50 +/- 10.71"
+  },
   "License": null,
   "LicenseFile": "LICENSE",
   "Name": "hillmer2016",
-  "ReferencesAndLinks": [],
+  "ReferencesAndLinks": [
+    "Ansel T Hillmer, I Esterlis, Jean-Dominique Gallezot, F Bois, Ming-Qiang Zheng, Nabeel Nabulsi, Shu-Fei Lin, RL Papke, Yiyun Huang, Osama Sabri, and others. Imaging of cerebral \u03b14\u03b22* nicotinic acetylcholine receptors with (-)-[18f] flubatine pet: implementation of bolus plus constant infusion and sensitivity to acetylcholine in human brain. Neuroimage, 141:71\u201380, 2016.",
+    "Justine Y Hansen, Golia Shafiei, Ross D Markello, Kelly Smart, Sylvia ML Cox, Martin N\u00f8rgaard, Vincent Beliveau, Yanjun Wu, Jean-Dominique Gallezot, \u00c9tienne Aumont, and others. Mapping neurotransmitter systems to the structural and functional organization of the human neocortex. Nature neuroscience, 25(11):1569\u20131581, 2022.",
+    "Stephen R Baldassarri, Ansel T Hillmer, Jon Mikael Anderson, Peter Jatlow, Nabeel Nabulsi, David Labaree, Kelly P Cosgrove, Stephanie S O\u2019Malley, Thomas Eissenberg, Suchitra Krishnan-Sarin, and others. Use of electronic cigarettes leads to significant beta2-nicotinic acetylcholine receptor occupancy: evidence from a pet imaging study. Nicotine and Tobacco Research, 20(4):425\u2013433, 2018."
+  ],
   "RequiresAcceptance": false,
   "SourceCommit": null,
   "SourceRepository": null,
@@ -14,6 +33,7 @@
     "PET",
     "receptors"
   ],
+  "_LicenseURL": null,
   "_kind": "annotation-source",
-  "_status": "TEMPLATE \u2014 maintainer completes Authors / ReferencesAndLinks / Comments / Demographics before M3"
+  "_status": "GENERATED from neuromaps meta.json + neuromaps.bib (bibkeys: hillmer2016neuroimage, hansen2022natneuro)"
 }

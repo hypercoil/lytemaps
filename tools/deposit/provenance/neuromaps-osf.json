@@ -1,14 +1,33 @@
 {
-  "Authors": [],
+  "Authors": [
+    "Markello, Ross D.",
+    "Hansen, Justine Y.",
+    "Liu, Zhen-Qi",
+    "Bazinet, Vincent",
+    "Shafiei, Golia",
+    "Suárez, Laura E.",
+    "Blostein, Nadia",
+    "Seidlitz, Jakob",
+    "Baillet, Sylvain",
+    "Satterthwaite, Theodore D.",
+    "Chakravarty, M. Mallar",
+    "Raznahan, Armin",
+    "Misic, Bratislav"
+  ],
   "DataUseTerms": null,
-  "License": null,
+  "License": "CC-BY-NC-SA-4.0",
   "LicenseFile": "LICENSE",
-  "Name": "neuromaps-osf",
-  "ReferencesAndLinks": [],
+  "Name": "neuromaps-distributed template surfaces and volumes",
+  "ReferencesAndLinks": [
+    "https://doi.org/10.1038/s41592-022-01625-w",
+    "https://github.com/netneurolab/neuromaps"
+  ],
   "RequiresAcceptance": false,
-  "SourceCommit": null,
-  "SourceRepository": null,
+  "SourceCommit": "ffcc2e0f657943ce00a1b6a968396f32250e495c",
+  "SourceRepository": "https://github.com/netneurolab/neuromaps",
   "_LicenseText": null,
-  "_hint": "neuromaps annotation corpus migrated off OSF 4mw3a. Per-annotation refs live in annotations.json (M2), not here.",
-  "_status": "TEMPLATE \u2014 maintainer completes stub fields before M3"
+  "_kind": "template",
+  "_hint": "Per-annotation refs are derived into annotations.json (M2) from the vendored neuromaps metadata; this file governs the neuromaps-OSF-sourced *template* deposits (tpl-fsaverage, tpl-fsLR, tpl-MNI152) and the annotations deposit descriptor.",
+  "_note": "These deposits redistribute upstream template geometry via the neuromaps OSF: fsaverage originates from FreeSurfer (Fischl et al.), fsLR/conte69 from Van Essen et al. (HCP), MNI152 from the MNI/ICBM. Authors credits the neuromaps redistribution and License records neuromaps' verified terms (CC-BY-NC-SA-4.0). SourceCommit is neuromaps main HEAD at pull time (neuromaps does not version the data bytes in git; the SHA records the distribution state). Open item: tpl-fsLR is acceptance-gated (HCP MSMAll bytes) but sources this ungated provenance, so its descriptor still needs DataUseTerms wired from the HCP lineage (see hcp.json).",
+  "_status": "FILLED (verified: neuromaps CC-BY-NC-SA-4.0 + citation; SourceCommit = neuromaps main HEAD). Open: wire tpl-fsLR DataUseTerms before M3."
 }

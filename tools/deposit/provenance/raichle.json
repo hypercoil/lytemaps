@@ -1,12 +1,24 @@
 {
-  "Authors": [],
-  "Comments": null,
+  "Authors": [
+    "Vaishnavi, S Neil",
+    "Vlassenko, Andrei G",
+    "Rundle, Melissa M",
+    "Snyder, Abraham Z",
+    "Mintun, Mark A",
+    "Raichle, Marcus E"
+  ],
+  "Comments": "Cerebral blood flow; Cerebral blood volume; Oxygen metabolism; Glucose metabolism",
   "DataUseTerms": null,
-  "Demographics": null,
+  "Demographics": {
+    "N": 33,
+    "age": "25.4 +/- 2.6"
+  },
   "License": null,
   "LicenseFile": "LICENSE",
   "Name": "raichle",
-  "ReferencesAndLinks": [],
+  "ReferencesAndLinks": [
+    "S Neil Vaishnavi, Andrei G Vlassenko, Melissa M Rundle, Abraham Z Snyder, Mark A Mintun, and Marcus E Raichle. Regional aerobic glycolysis in the human brain. Proceedings of the National Academy of Sciences, 107(41):17757\u201317762, 2010."
+  ],
   "RequiresAcceptance": false,
   "SourceCommit": null,
   "SourceRepository": null,
@@ -14,6 +26,7 @@
     "MRI",
     "functional"
   ],
+  "_LicenseURL": null,
   "_kind": "annotation-source",
-  "_status": "TEMPLATE \u2014 maintainer completes Authors / ReferencesAndLinks / Comments / Demographics before M3"
+  "_status": "GENERATED from neuromaps meta.json + neuromaps.bib (bibkeys: vaishnavi2010pnas)"
 }

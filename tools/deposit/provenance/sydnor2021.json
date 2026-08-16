@@ -1,16 +1,34 @@
 {
-  "Authors": [],
-  "Comments": null,
+  "Authors": [
+    "Sydnor, Valerie J",
+    "Larsen, Bart",
+    "Bassett, Danielle S",
+    "Alexander-Bloch, Aaron",
+    "Fair, Damien A",
+    "Liston, Conor",
+    "Mackey, Allyson P",
+    "Milham, Michael P",
+    "Pines, Adam",
+    "Roalf, David R",
+    "others"
+  ],
+  "Comments": "Sensory-association mean rank axis",
   "DataUseTerms": null,
-  "Demographics": null,
+  "Demographics": {
+    "N": 3,
+    "age": "66.6 +/- 0.94"
+  },
   "License": null,
   "LicenseFile": "LICENSE",
   "Name": "sydnor2021",
-  "ReferencesAndLinks": [],
+  "ReferencesAndLinks": [
+    "Valerie J Sydnor, Bart Larsen, Danielle S Bassett, Aaron Alexander-Bloch, Damien A Fair, Conor Liston, Allyson P Mackey, Michael P Milham, Adam Pines, David R Roalf, and others. Neurodevelopment of the association cortices: patterns, mechanisms, and implications for psychopathology. Neuron, 109(18):2820\u20132846, 2021."
+  ],
   "RequiresAcceptance": false,
   "SourceCommit": null,
   "SourceRepository": null,
   "Tags": [],
+  "_LicenseURL": null,
   "_kind": "annotation-source",
-  "_status": "TEMPLATE \u2014 maintainer completes Authors / ReferencesAndLinks / Comments / Demographics before M3"
+  "_status": "GENERATED from neuromaps meta.json + neuromaps.bib (bibkeys: sydnor2021neuron)"
 }

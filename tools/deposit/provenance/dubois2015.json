@@ -1,12 +1,29 @@
 {
-  "Authors": [],
-  "Comments": null,
+  "Authors": [
+    "DuBois, Jonathan M",
+    "Rousset, Olivier G",
+    "Rowley, Jared",
+    "Porras-Betancourt, Manuel",
+    "Reader, Andrew J",
+    "Labbe, Aurelie",
+    "Massarweh, Gassan",
+    "Soucy, Jean-Paul",
+    "Rosa-Neto, Pedro",
+    "Kobayashi, Eliane"
+  ],
+  "Comments": "PET tracer binding (BPnd) to mGluR5 (glutamate receptor)",
   "DataUseTerms": null,
-  "Demographics": null,
+  "Demographics": {
+    "N": 28,
+    "age": "33.1 +/- 11.2"
+  },
   "License": null,
   "LicenseFile": "LICENSE",
   "Name": "dubois2015",
-  "ReferencesAndLinks": [],
+  "ReferencesAndLinks": [
+    "Jonathan M DuBois, Olivier G Rousset, Jared Rowley, Manuel Porras-Betancourt, Andrew J Reader, Aurelie Labbe, Gassan Massarweh, Jean-Paul Soucy, Pedro Rosa-Neto, and Eliane Kobayashi. Characterization of age/sex and the regional distribution of mglur5 availability in the healthy human brain measured by high-resolution [11 c] abp688 pet. European journal of nuclear medicine and molecular imaging, 43(1):152\u2013162, 2016.",
+    "Justine Y Hansen, Golia Shafiei, Ross D Markello, Kelly Smart, Sylvia ML Cox, Martin N\u00f8rgaard, Vincent Beliveau, Yanjun Wu, Jean-Dominique Gallezot, \u00c9tienne Aumont, and others. Mapping neurotransmitter systems to the structural and functional organization of the human neocortex. Nature neuroscience, 25(11):1569\u20131581, 2022."
+  ],
   "RequiresAcceptance": false,
   "SourceCommit": null,
   "SourceRepository": null,
@@ -14,6 +31,7 @@
     "PET",
     "receptors"
   ],
+  "_LicenseURL": null,
   "_kind": "annotation-source",
-  "_status": "TEMPLATE \u2014 maintainer completes Authors / ReferencesAndLinks / Comments / Demographics before M3"
+  "_status": "GENERATED from neuromaps meta.json + neuromaps.bib (bibkeys: dubois2016eurjnuclmedmolimaging, hansen2022natneuro)"
 }

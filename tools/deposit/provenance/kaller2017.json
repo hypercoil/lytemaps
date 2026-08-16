@@ -1,12 +1,29 @@
 {
-  "Authors": [],
-  "Comments": null,
+  "Authors": [
+    "Kaller, Simon",
+    "Rullmann, Michael",
+    "Patt, Marianne",
+    "Becker, Georg-Alexander",
+    "Luthardt, Julia",
+    "Girbardt, Johanna",
+    "Meyer, Philipp M",
+    "Werner, Peter",
+    "Barthel, Henryk",
+    "Bresch, Anke",
+    "others"
+  ],
+  "Comments": "PET tracer binding (BPnd) to D1 (dopamine receptor)",
   "DataUseTerms": null,
-  "Demographics": null,
+  "Demographics": {
+    "N": 13,
+    "age": "33 +/- 13"
+  },
   "License": null,
   "LicenseFile": "LICENSE",
   "Name": "kaller2017",
-  "ReferencesAndLinks": [],
+  "ReferencesAndLinks": [
+    "Simon Kaller, Michael Rullmann, Marianne Patt, Georg-Alexander Becker, Julia Luthardt, Johanna Girbardt, Philipp M Meyer, Peter Werner, Henryk Barthel, Anke Bresch, and others. Test\u2013retest measurements of dopamine d 1-type receptors using simultaneous pet/mri imaging. European journal of nuclear medicine and molecular imaging, 44(6):1025\u20131032, 2017."
+  ],
   "RequiresAcceptance": false,
   "SourceCommit": null,
   "SourceRepository": null,
@@ -14,6 +31,7 @@
     "PET",
     "receptors"
   ],
+  "_LicenseURL": null,
   "_kind": "annotation-source",
-  "_status": "TEMPLATE \u2014 maintainer completes Authors / ReferencesAndLinks / Comments / Demographics before M3"
+  "_status": "GENERATED from neuromaps meta.json + neuromaps.bib (bibkeys: kaller2017eurjnuclmedmolimaging)"
 }

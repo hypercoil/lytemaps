@@ -1,12 +1,29 @@
 {
-  "Authors": [],
-  "Comments": null,
+  "Authors": [
+    "Hesse, Swen",
+    "Becker, Georg-Alexander",
+    "Rullmann, Michael",
+    "Bresch, Anke",
+    "Luthardt, Julia",
+    "Hankir, Mohammed K",
+    "Zientek, Franziska",
+    "Rei\u00dfig, Georg",
+    "Patt, Marianne",
+    "Arelin, Katrin",
+    "others"
+  ],
+  "Comments": "PET tracer binding (BPnd) to NET (norepinephrine transporter)",
   "DataUseTerms": null,
-  "Demographics": null,
+  "Demographics": {
+    "N": 10,
+    "age": "33.3 (mean)"
+  },
   "License": null,
   "LicenseFile": "LICENSE",
   "Name": "hesse2017",
-  "ReferencesAndLinks": [],
+  "ReferencesAndLinks": [
+    "Swen Hesse, Georg-Alexander Becker, Michael Rullmann, Anke Bresch, Julia Luthardt, Mohammed K Hankir, Franziska Zientek, Georg Rei\u00dfig, Marianne Patt, Katrin Arelin, and others. Central noradrenaline transporter availability in highly obese, non-depressed individuals. European journal of nuclear medicine and molecular imaging, 44(6):1056\u20131064, 2017."
+  ],
   "RequiresAcceptance": false,
   "SourceCommit": null,
   "SourceRepository": null,
@@ -14,6 +31,7 @@
     "PET",
     "receptors"
   ],
+  "_LicenseURL": null,
   "_kind": "annotation-source",
-  "_status": "TEMPLATE \u2014 maintainer completes Authors / ReferencesAndLinks / Comments / Demographics before M3"
+  "_status": "GENERATED from neuromaps meta.json + neuromaps.bib (bibkeys: hesse2017eurjnuclmedmolimaging)"
 }

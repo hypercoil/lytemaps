@@ -1,12 +1,24 @@
 {
-  "Authors": [],
-  "Comments": null,
+  "Authors": [
+    "Fazio, Patrik",
+    "Schain, Martin",
+    "Varn\u00e4s, Katarina",
+    "Halldin, Christer",
+    "Farde, Lars",
+    "Varrone, Andrea"
+  ],
+  "Comments": "PET tracer binding (BPnd) to 5-HTT (serotonin transporter)",
   "DataUseTerms": null,
-  "Demographics": null,
+  "Demographics": {
+    "N": 10,
+    "age": "51-67"
+  },
   "License": null,
   "LicenseFile": "LICENSE",
   "Name": "fazio2016",
-  "ReferencesAndLinks": [],
+  "ReferencesAndLinks": [
+    "Patrik Fazio, Martin Schain, Katarina Varn\u00e4s, Christer Halldin, Lars Farde, and Andrea Varrone. Mapping the distribution of serotonin transporter in the human brainstem with high-resolution pet: validation using postmortem autoradiography data. Neuroimage, 133:313\u2013320, 2016."
+  ],
   "RequiresAcceptance": false,
   "SourceCommit": null,
   "SourceRepository": null,
@@ -14,6 +26,7 @@
     "PET",
     "receptors"
   ],
+  "_LicenseURL": null,
   "_kind": "annotation-source",
-  "_status": "TEMPLATE \u2014 maintainer completes Authors / ReferencesAndLinks / Comments / Demographics before M3"
+  "_status": "GENERATED from neuromaps meta.json + neuromaps.bib (bibkeys: fazio2016neuroimage)"
 }

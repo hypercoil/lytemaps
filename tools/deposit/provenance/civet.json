@@ -1,14 +1,23 @@
 {
-  "Authors": [],
+  "Authors": [
+    "Ad-Dab'bagh, Yasser",
+    "Kim, June Sic",
+    "Evans, Alan C."
+  ],
   "DataUseTerms": null,
-  "License": null,
+  "License": "CC-BY-NC-SA-4.0",
   "LicenseFile": "LICENSE",
-  "Name": "civet",
-  "ReferencesAndLinks": [],
+  "Name": "CIVET average cortical surfaces (MNI)",
+  "ReferencesAndLinks": [
+    "https://doi.org/10.1016/j.neuroimage.2005.03.036",
+    "http://www.bic.mni.mcgill.ca/ServicesSoftware/CIVET-2-1-0-Creation-of-Surface-Template",
+    "Ad-Dab'bagh Y, et al. The CIVET image-processing environment: a fully automated comprehensive pipeline for anatomical neuroimaging research. 12th Annual Meeting of the Organization for Human Brain Mapping, 2006."
+  ],
   "RequiresAcceptance": false,
-  "SourceCommit": null,
-  "SourceRepository": null,
+  "SourceCommit": "ffcc2e0f657943ce00a1b6a968396f32250e495c",
+  "SourceRepository": "https://github.com/netneurolab/neuromaps",
   "_LicenseText": null,
-  "_hint": "CIVET surfaces (MNI). Confirm SourceRepository/License; CIVET is typically distributed under an academic licence.",
-  "_status": "TEMPLATE \u2014 maintainer completes stub fields before M3"
+  "_kind": "template",
+  "_note": "CIVET average surface template (McConnell Brain Imaging Centre, MNI/McGill). CLASP surface extraction: Kim et al. 2005 (NeuroImage; DOI above). The mirrored bytes were pulled via the neuromaps OSF distribution, so License records the neuromaps redistribution terms (CC-BY-NC-SA-4.0, verified against the neuromaps LICENSE) and SourceCommit is neuromaps main HEAD at pull time. Upstream authorship is CIVET/MNI (Ad-Dab'bagh, Kim, Evans et al.).",
+  "_status": "FILLED (verified: neuromaps redistribution = CC-BY-NC-SA-4.0; CIVET/CLASP references; SourceCommit = neuromaps main HEAD)."
 }

@@ -1,12 +1,29 @@
 {
-  "Authors": [],
-  "Comments": null,
+  "Authors": [
+    "Hansen, Justine Y",
+    "Shafiei, Golia",
+    "Markello, Ross D",
+    "Smart, Kelly",
+    "Cox, Sylvia ML",
+    "N\u00f8rgaard, Martin",
+    "Beliveau, Vincent",
+    "Wu, Yanjun",
+    "Gallezot, Jean-Dominique",
+    "Aumont, \u00c9tienne",
+    "others"
+  ],
+  "Comments": "PET tracer binding (SUVR) to VAChT (acetylcholine transporter)",
   "DataUseTerms": null,
-  "Demographics": null,
+  "Demographics": {
+    "N": 4,
+    "age": "37 +/- 10.2"
+  },
   "License": null,
   "LicenseFile": "LICENSE",
   "Name": "tuominen",
-  "ReferencesAndLinks": [],
+  "ReferencesAndLinks": [
+    "Justine Y Hansen, Golia Shafiei, Ross D Markello, Kelly Smart, Sylvia ML Cox, Martin N\u00f8rgaard, Vincent Beliveau, Yanjun Wu, Jean-Dominique Gallezot, \u00c9tienne Aumont, and others. Mapping neurotransmitter systems to the structural and functional organization of the human neocortex. Nature neuroscience, 25(11):1569\u20131581, 2022."
+  ],
   "RequiresAcceptance": false,
   "SourceCommit": null,
   "SourceRepository": null,
@@ -14,6 +31,7 @@
     "PET",
     "receptors"
   ],
+  "_LicenseURL": null,
   "_kind": "annotation-source",
-  "_status": "TEMPLATE \u2014 maintainer completes Authors / ReferencesAndLinks / Comments / Demographics before M3"
+  "_status": "GENERATED from neuromaps meta.json + neuromaps.bib (bibkeys: hansen2022natneuro)"
 }

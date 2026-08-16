@@ -1,12 +1,29 @@
 {
-  "Authors": [],
-  "Comments": null,
+  "Authors": [
+    "Laurikainen, Heikki",
+    "Tuominen, Lauri",
+    "Tikka, Maria",
+    "Merisaari, Harri",
+    "Armio, Reetta-Liina",
+    "Sormunen, Elina",
+    "Borgan, Faith",
+    "Veronese, Mattia",
+    "Howes, Oliver",
+    "Haaparanta-Solin, Merja",
+    "others"
+  ],
+  "Comments": "PET tracer binding (Vt) to CB1 (cannabinoid receptor)",
   "DataUseTerms": null,
-  "Demographics": null,
+  "Demographics": {
+    "N": 22,
+    "age": "27.5 +/- 8.05"
+  },
   "License": null,
   "LicenseFile": "LICENSE",
   "Name": "laurikainen2018",
-  "ReferencesAndLinks": [],
+  "ReferencesAndLinks": [
+    "Heikki Laurikainen, Lauri Tuominen, Maria Tikka, Harri Merisaari, Reetta-Liina Armio, Elina Sormunen, Faith Borgan, Mattia Veronese, Oliver Howes, Merja Haaparanta-Solin, and others. Sex difference in brain cb1 receptor availability in man. Neuroimage, 184:834\u2013842, 2019."
+  ],
   "RequiresAcceptance": false,
   "SourceCommit": null,
   "SourceRepository": null,
@@ -14,6 +31,7 @@
     "PET",
     "receptors"
   ],
+  "_LicenseURL": null,
   "_kind": "annotation-source",
-  "_status": "TEMPLATE \u2014 maintainer completes Authors / ReferencesAndLinks / Comments / Demographics before M3"
+  "_status": "GENERATED from neuromaps meta.json + neuromaps.bib (bibkeys: laurikainen2019neuroimage)"
 }

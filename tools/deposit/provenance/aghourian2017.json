@@ -1,12 +1,27 @@
 {
-  "Authors": [],
-  "Comments": null,
+  "Authors": [
+    "Aghourian, M",
+    "Legault-Denis, C",
+    "Soucy, JP",
+    "Rosa-Neto, P",
+    "Gauthier, S",
+    "Kostikov, A",
+    "Gravel, P",
+    "Bedard, MA"
+  ],
+  "Comments": "PET tracer binding (SUVR) to VAChT (acetylcholine transporter)",
   "DataUseTerms": null,
-  "Demographics": null,
+  "Demographics": {
+    "N": 18,
+    "age": "66.8 +/- 6.8"
+  },
   "License": null,
   "LicenseFile": "LICENSE",
   "Name": "aghourian2017",
-  "ReferencesAndLinks": [],
+  "ReferencesAndLinks": [
+    "M Aghourian, C Legault-Denis, JP Soucy, P Rosa-Neto, S Gauthier, A Kostikov, P Gravel, and MA Bedard. Quantification of brain cholinergic denervation in alzheimer\u2019s disease using pet imaging with [18 f]-feobv. Molecular psychiatry, 22(11):1531\u20131538, 2017.",
+    "Justine Y Hansen, Golia Shafiei, Ross D Markello, Kelly Smart, Sylvia ML Cox, Martin N\u00f8rgaard, Vincent Beliveau, Yanjun Wu, Jean-Dominique Gallezot, \u00c9tienne Aumont, and others. Mapping neurotransmitter systems to the structural and functional organization of the human neocortex. Nature neuroscience, 25(11):1569\u20131581, 2022."
+  ],
   "RequiresAcceptance": false,
   "SourceCommit": null,
   "SourceRepository": null,
@@ -14,6 +29,7 @@
     "PET",
     "receptors"
   ],
+  "_LicenseURL": null,
   "_kind": "annotation-source",
-  "_status": "TEMPLATE \u2014 maintainer completes Authors / ReferencesAndLinks / Comments / Demographics before M3"
+  "_status": "GENERATED from neuromaps meta.json + neuromaps.bib (bibkeys: aghourian2017molpsychiatry, hansen2022natneuro)"
 }

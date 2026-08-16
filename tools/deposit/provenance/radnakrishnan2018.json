@@ -1,12 +1,30 @@
 {
-  "Authors": [],
-  "Comments": null,
+  "Authors": [
+    "Radhakrishnan, Rajiv",
+    "Nabulsi, Nabeel",
+    "Gaiser, Edward",
+    "Gallezot, Jean-Dominique",
+    "Henry, Shannan",
+    "Planeta, Beata",
+    "Lin, Shu-fei",
+    "Ropchan, Jim",
+    "Williams, Wendol",
+    "Morris, Evan",
+    "others"
+  ],
+  "Comments": "PET tracer binding (BPnd) to 5-HT6 (serotonin receptor)",
   "DataUseTerms": null,
-  "Demographics": null,
+  "Demographics": {
+    "N": 30,
+    "age": "36.6 +/- 9.04"
+  },
   "License": null,
   "LicenseFile": "LICENSE",
   "Name": "radnakrishnan2018",
-  "ReferencesAndLinks": [],
+  "ReferencesAndLinks": [
+    "Rajiv Radhakrishnan, Nabeel Nabulsi, Edward Gaiser, Jean-Dominique Gallezot, Shannan Henry, Beata Planeta, Shu-fei Lin, Jim Ropchan, Wendol Williams, Evan Morris, and others. Age-related change in 5-ht6 receptor availability in healthy male volunteers measured with 11c-gsk215083 pet. Journal of Nuclear Medicine, 59(9):1445\u20131450, 2018.",
+    "Rajiv Radhakrishnan, David Matuskey, Nabeel Nabulsi, Edward Gaiser, Jean-Dominique Gallezot, Shannan Henry, Beata Planeta, Shu-fei Lin, Jim Ropchan, Yiyun Huang, and others. In vivo 5-ht6 and 5-ht2a receptor availability in antipsychotic treated schizophrenia patients vs. unmedicated healthy humans measured with [11c] gsk215083 pet. Psychiatry Research: Neuroimaging, 295:111007, 2020."
+  ],
   "RequiresAcceptance": false,
   "SourceCommit": null,
   "SourceRepository": null,
@@ -14,6 +32,7 @@
     "PET",
     "receptors"
   ],
+  "_LicenseURL": null,
   "_kind": "annotation-source",
-  "_status": "TEMPLATE \u2014 maintainer completes Authors / ReferencesAndLinks / Comments / Demographics before M3"
+  "_status": "GENERATED from neuromaps meta.json + neuromaps.bib (bibkeys: radhakrishnan2018jnuclmed)"
 }
