@@ -98,6 +98,7 @@ def build_descriptor(
     files: list[str],
     *,
     requires_acceptance: Optional[bool] = None,
+    data_use_terms: Optional[str] = None,
 ) -> dict:
     """Merge a provenance template with per-file entity data.
 
@@ -108,6 +109,10 @@ def build_descriptor(
     overrides the provenance value — the acceptance gate is a *dataset*
     property (§4.2): a deposit is gated iff it carries any HCP-lineage bytes,
     which the dataset spec knows and a single source template may not.
+    ``data_use_terms`` likewise overrides ``DataUseTerms`` — a gated deposit
+    whose own provenance is permissive (e.g. tpl-fsLR sourced from
+    neuromaps-osf but bundling HCP MSMAll bytes) inherits the terms from its
+    acceptance-source template.
     """
     dens: set[str] = set()
     spaces: set[str] = set()
@@ -120,6 +125,8 @@ def build_descriptor(
     descriptor = {key: provenance.get(key) for key in common.PROVENANCE_KEYS}
     if requires_acceptance is not None:
         descriptor["RequiresAcceptance"] = requires_acceptance
+    if data_use_terms is not None:
+        descriptor["DataUseTerms"] = data_use_terms
     descriptor["Identifier"] = dataset
     descriptor["Name"] = provenance.get("Name", dataset)
     descriptor["den"] = {d: {} for d in sorted(dens)}
@@ -134,11 +141,13 @@ def emit_descriptor(
     files: list[str],
     *,
     requires_acceptance: Optional[bool] = None,
+    data_use_terms: Optional[str] = None,
 ) -> list[str]:
     """Write ``template_description.json`` + ``LICENSE``; return problems."""
     descriptor = build_descriptor(
         provenance, dataset, files,
         requires_acceptance=requires_acceptance,
+        data_use_terms=data_use_terms,
     )
     problems = common.validate_descriptor(descriptor)
     (dataset_root / "template_description.json").write_text(
@@ -256,6 +265,18 @@ def run(args: argparse.Namespace) -> int:
                 f"filename self-check: {staged.relpath}: {exc}"
             )
 
+    # A gated deposit whose own provenance is permissive inherits the
+    # acceptance terms from its acceptance-source template (tpl-fsLR bundles
+    # HCP MSMAll bytes but is described by neuromaps-osf → pull the HCP terms).
+    data_use_terms = None
+    if (
+        spec.requires_acceptance
+        and spec.acceptance_provenance
+        and not provenance.get("DataUseTerms")
+    ):
+        acc = common.load_provenance(spec.acceptance_provenance)
+        data_use_terms = acc.get("DataUseTerms")
+
     # Annotations are a corpus (annotations.json), not a template — they
     # carry no per-dataset template_description.json (§3.2).
     if spec.kind != "annotation":
@@ -263,6 +284,7 @@ def run(args: argparse.Namespace) -> int:
             dataset_root, provenance, args.dataset,
             _payload_files(dataset_root),
             requires_acceptance=spec.requires_acceptance,
+            data_use_terms=data_use_terms,
         )
 
     n_new = sum(1 for s in result.staged if s.cls == "N")

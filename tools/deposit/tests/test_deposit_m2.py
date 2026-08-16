@@ -110,6 +110,25 @@ def test_build_descriptor_acceptance_override():
     assert desc["RequiresAcceptance"] is True
 
 
+def test_fslr_inherits_hcp_data_use_terms():
+    # tpl-fsLR is gated but described by permissive neuromaps-osf; it must
+    # inherit the acceptance terms from its hcp acceptance-source template so
+    # the descriptor validates.
+    assert stagers.DATASETS["tpl-fsLR"].acceptance_provenance == "hcp"
+    prov = common.load_provenance("neuromaps-osf")
+    assert not prov.get("DataUseTerms")  # own provenance is permissive
+    terms = common.load_provenance("hcp")["DataUseTerms"]
+    desc = stage.build_descriptor(
+        prov, "tpl-fsLR",
+        ["tpl-fsLR_den-32k_hemi-L_desc-MSMAll_pial.surf.gii"],
+        requires_acceptance=True,
+        data_use_terms=terms,
+    )
+    assert desc["RequiresAcceptance"] is True
+    assert desc["DataUseTerms"] == terms
+    assert common.validate_descriptor(desc) == []
+
+
 # --------------------------------------------------------------------------- #
 # corpus: annotations.json aggregation                                        #
 # --------------------------------------------------------------------------- #

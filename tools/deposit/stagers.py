@@ -523,12 +523,17 @@ class DatasetSpec:
     provenance: str        # provenance/<name>.json for the descriptor
     requires_acceptance: bool
     default_pass: str      # single-pass default for the CLI
+    # When gated but the deposit's own provenance is permissive, the
+    # DataUseTerms are inherited from this acceptance-source template.
+    acceptance_provenance: Optional[str] = None
 
 
 # The nine M2 deposits (MIGRATION_IMPLEMENTATION.md §4.1). RequiresAcceptance
 # is a *dataset* property: true iff the deposit carries any HCP-lineage bytes.
 # tpl-fsLR bundles the HCP MSMAll deltas, so the whole deposit is gated even
-# though its neuromaps/ENIGMA redundancy copies are permissive.
+# though its neuromaps/ENIGMA redundancy copies are permissive; it inherits
+# the acceptance terms from the hcp template (its own neuromaps-osf provenance
+# is permissive).
 DATASETS: dict[str, DatasetSpec] = {
     "annotations": DatasetSpec("annotation", "neuromaps-osf", False,
                                "neuromaps-osf"),
@@ -536,7 +541,7 @@ DATASETS: dict[str, DatasetSpec] = {
     "tpl-fsaverage": DatasetSpec("template", "neuromaps-osf", False,
                                  "neuromaps-osf"),
     "tpl-fsLR": DatasetSpec("template", "neuromaps-osf", True,
-                            "neuromaps-osf"),
+                            "neuromaps-osf", acceptance_provenance="hcp"),
     "tpl-MNI152": DatasetSpec("template", "neuromaps-osf", False,
                               "neuromaps-osf"),
     "xfm-regfusion": DatasetSpec("transform", "regfusion", False,
