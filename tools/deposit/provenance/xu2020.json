@@ -1,0 +1,20 @@
+{
+  "Authors": [],
+  "Comments": null,
+  "DataUseTerms": null,
+  "Demographics": null,
+  "License": null,
+  "LicenseFile": "LICENSE",
+  "Name": "xu2020",
+  "ReferencesAndLinks": [],
+  "RequiresAcceptance": false,
+  "SourceCommit": null,
+  "SourceRepository": null,
+  "Tags": [
+    "MRI",
+    "functional",
+    "structural"
+  ],
+  "_kind": "annotation-source",
+  "_status": "TEMPLATE \u2014 maintainer completes Authors / ReferencesAndLinks / Comments / Demographics before M3"
+}

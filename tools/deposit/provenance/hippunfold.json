@@ -1,0 +1,22 @@
+{
+  "Authors": [
+    "DeKraker, Jordan",
+    "Köhler, Stefan",
+    "Khan, Ali R."
+  ],
+  "DataUseTerms": null,
+  "License": "MIT",
+  "LicenseFile": "LICENSE",
+  "Name": "HippUnfold canonical hippocampal/dentate surfaces",
+  "ReferencesAndLinks": [
+    "https://doi.org/10.7554/eLife.77945",
+    "https://doi.org/10.1016/j.neuroimage.2017.11.026",
+    "https://github.com/khanlab/hippunfold"
+  ],
+  "RequiresAcceptance": false,
+  "SourceCommit": "b08974b55243060cbc1fad12c87048037446e8f7",
+  "SourceRepository": "https://github.com/MICA-MNI/ENIGMA",
+  "_LicenseText": null,
+  "_note": "Canonical hipp/dentate midthickness surfaces (already BIDS-named tpl-avg upstream) are bundled in the ENIGMA repo but originate from HippUnfold (khanlab/hippunfold, MIT). SourceRepository/SourceCommit record where the bytes were pulled (ENIGMA); the upstream project is HippUnfold.",
+  "_status": "FILLED (License=MIT per HippUnfold upstream). Maintainer: paste HippUnfold LICENSE text into _LicenseText before M3."
+}

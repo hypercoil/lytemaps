@@ -1,14 +1,22 @@
 {
-  "Authors": [],
-  "DataUseTerms": "PLACEHOLDER \u2014 HCP Open Access Data Use Terms; complete before M3",
-  "License": null,
+  "Authors": [
+    "Larivière, Sara",
+    "Paquola, Casey",
+    "Vos de Wael, Reinder",
+    "Bernhardt, Boris C."
+  ],
+  "DataUseTerms": null,
+  "License": "BSD-3-Clause",
   "LicenseFile": "LICENSE",
-  "Name": "enigma",
-  "ReferencesAndLinks": [],
-  "RequiresAcceptance": true,
-  "SourceCommit": null,
-  "SourceRepository": null,
-  "_LicenseText": null,
-  "_hint": "ENIGMA subcortex + conte69 cortical lineage. conte69 is HCP-derived -> RequiresAcceptance true, DataUseTerms = HCP terms.",
-  "_status": "TEMPLATE \u2014 maintainer completes stub fields before M3"
+  "Name": "ENIGMA subcortical + composite surfaces",
+  "ReferencesAndLinks": [
+    "https://doi.org/10.1038/s41592-021-01186-4",
+    "https://github.com/MICA-MNI/ENIGMA"
+  ],
+  "RequiresAcceptance": false,
+  "SourceCommit": "b08974b55243060cbc1fad12c87048037446e8f7",
+  "SourceRepository": "https://github.com/MICA-MNI/ENIGMA",
+  "_LicenseText": "BSD 3-Clause License\n\nCopyright (c) 2020, saratheriver\nAll rights reserved.\n\nRedistribution and use in source and binary forms, with or without\nmodification, are permitted provided that the following conditions are met:\n\n1. Redistributions of source code must retain the above copyright notice, this\n   list of conditions and the following disclaimer.\n\n2. Redistributions in binary form must reproduce the above copyright notice,\n   this list of conditions and the following disclaimer in the documentation\n   and/or other materials provided with the distribution.\n\n3. Neither the name of the copyright holder nor the names of its\n   contributors may be used to endorse or promote products derived from\n   this software without specific prior written permission.\n\nTHIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS \"AS IS\"\nAND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE\nIMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE\nDISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE\nFOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL\nDAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR\nSERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER\nCAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,\nOR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE\nOF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.\n",
+  "_note": "Net-new ENIGMA geometry (subcortex sctx + fsa5+subcortex composite) is BSD-3, ungated. The HCP-derived conte69 cortical redundancy copies stage into tpl-fsLR (already acceptance-gated via the MSMAll deltas), not here.",
+  "_status": "FILLED from repo (License/SourceCommit/_LicenseText verified); confirm author list before M3"
 }

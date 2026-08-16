@@ -160,14 +160,18 @@ def test_every_provenance_template_loads_with_required_keys():
 
 
 def test_hcp_lineage_templates_require_acceptance():
-    for src in ("hcp", "enigma"):
+    # Only the HCP mesh geometry is acceptance-gated (§6.3). ENIGMA's
+    # net-new subcortex is BSD-3 and ungated; its HCP-derived conte69
+    # redundancy stages into the already-gated tpl-fsLR (M2 correction).
+    for src in ("hcp",):
         prov = common.load_provenance(src)
         assert prov["RequiresAcceptance"] is True
         assert prov["DataUseTerms"]  # non-empty placeholder
 
 
 def test_non_hcp_templates_do_not_require_acceptance():
-    for src in ("suitpy", "civet", "neuromaps-osf", "hypercoil", "regfusion"):
+    for src in ("suitpy", "civet", "neuromaps-osf", "hypercoil",
+                "regfusion", "enigma", "hippunfold"):
         prov = common.load_provenance(src)
         assert prov["RequiresAcceptance"] is False
 

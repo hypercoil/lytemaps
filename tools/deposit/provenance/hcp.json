@@ -1,14 +1,22 @@
 {
-  "Authors": [],
-  "DataUseTerms": "PLACEHOLDER \u2014 HCP Open Access Data Use Terms; complete before M3",
-  "License": null,
+  "Authors": [
+    "Van Essen, David C.",
+    "Glasser, Matthew F.",
+    "WU-Minn HCP Consortium",
+    "Janik, Romuald A. (hcp-utils packaging)"
+  ],
+  "DataUseTerms": "HCP Open Access Data Use Terms. The fs_LR-32k S1200 group-average surfaces are derived from Human Connectome Project (WU-Minn) data (BALSA pkXDZ). Users must acknowledge the HCP and abide by the WU-Minn HCP Open Access Data Use Terms: https://www.humanconnectome.org/study/hcp-young-adult/data-use-terms",
+  "License": "HCP Open Access Data Use Terms",
   "LicenseFile": "LICENSE",
-  "Name": "hcp",
-  "ReferencesAndLinks": [],
+  "Name": "HCP fs_LR-32k S1200 MSMAll surfaces",
+  "ReferencesAndLinks": [
+    "https://doi.org/10.1016/j.neuroimage.2013.05.041",
+    "https://balsa.wustl.edu/study/show/pkXDZ",
+    "https://github.com/rmldj/hcp-utils"
+  ],
   "RequiresAcceptance": true,
-  "SourceCommit": null,
-  "SourceRepository": null,
-  "_LicenseText": null,
-  "_hint": "HCP / hcp-utils S1200 (MSMAll) + HippUnfold lineage. RequiresAcceptance true; DataUseTerms = HCP Open Access terms.",
-  "_status": "TEMPLATE \u2014 maintainer completes stub fields before M3"
+  "SourceCommit": "41a3f1567dd1fa95da09113acc0a62dad4516fb2",
+  "SourceRepository": "https://github.com/rmldj/hcp-utils",
+  "_LicenseText": "HCP Open Access Data Use Terms\n\nThe fs_LR-32k S1200 group-average surfaces redistributed here are derived from Human Connectome Project (WU-Minn HCP) data (BALSA study pkXDZ). Data were provided in part by the Human Connectome Project, WU-Minn Consortium (Principal Investigators: David Van Essen and Kamil Ugurbil; 1U54MH091657) funded by the 16 NIH Institutes and Centers that support the NIH Blueprint for Neuroscience Research; and by the McDonnell Center for Systems Neuroscience at Washington University.\n\nUse of these surfaces is subject to the WU-Minn HCP Open Access Data Use Terms:\nhttps://www.humanconnectome.org/study/hcp-young-adult/data-use-terms\n\nThe hcp-utils packaging is distributed under the MIT License (Copyright (c) 2019 by Romuald A. Janik).\n",
+  "_status": "FILLED from repo (SourceCommit verified; HCP terms summarised). Maintainer: paste the verbatim WU-Minn HCP Open Access Data Use Terms into _LicenseText before M3."
 }

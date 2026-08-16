@@ -1,0 +1,18 @@
+{
+  "Authors": [],
+  "Comments": null,
+  "DataUseTerms": null,
+  "Demographics": null,
+  "License": null,
+  "LicenseFile": "LICENSE",
+  "Name": "abagen",
+  "ReferencesAndLinks": [],
+  "RequiresAcceptance": false,
+  "SourceCommit": null,
+  "SourceRepository": null,
+  "Tags": [
+    "genetics"
+  ],
+  "_kind": "annotation-source",
+  "_status": "TEMPLATE \u2014 maintainer completes Authors / ReferencesAndLinks / Comments / Demographics before M3"
+}

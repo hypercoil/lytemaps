@@ -27,6 +27,7 @@ from . import common
 SIDECARS = {
     "registry.partial.txt",
     "mirror_index.partial.json",
+    ".stagelog.json",
 }
 
 

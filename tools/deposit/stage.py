@@ -21,11 +21,11 @@ from __future__ import annotations
 import argparse
 import json
 from pathlib import Path
-from typing import Callable
+from typing import Optional
 
 from lytemaps.entities import normalise  # the shipped parser (§3.4)
 
-from . import common
+from . import common, stagers
 
 # Filename-prefix → canonical-entity aliases the shipped ``normalise`` does
 # not carry (it maps *query* keys; these are *filename* prefixes). Kept
@@ -33,18 +33,14 @@ from . import common
 # to the shipped parser.
 FILENAME_ALIASES = {"tpl": "template"}
 
-# Best-effort dataset → provenance-source default; override with
-# ``--source-name``. Datasets that draw on more than one lineage
-# (e.g. tpl-fsLR = hcp MSMAll deltas + neuromaps-osf redundancy) stage in
-# more than one pass, one ``--source-name`` each.
-DATASET_SOURCE = {
-    "tpl-civet": "civet",
-    "tpl-SUIT": "suitpy",
-    "tpl-ENIGMA": "enigma",
-    "tpl-hippunfold": "hcp",
-    "tpl-fsLR": "hcp",
-    "xfm-regfusion": "regfusion",
-    "annotations": "neuromaps-osf",
+# Files under a dataset root that are build products, not staged payload —
+# excluded from the descriptor's den/space summary and from self-check.
+_NON_PAYLOAD = {
+    "template_description.json",
+    "LICENSE",
+    "registry.partial.txt",
+    "mirror_index.partial.json",
+    ".stagelog.json",
 }
 
 
@@ -96,13 +92,22 @@ def self_check_filename(name: str) -> None:
 # Descriptor emission (extended templateflow schema, §3.5)                    #
 # --------------------------------------------------------------------------- #
 
-def build_descriptor(provenance: dict, dataset: str, files: list[str]) -> dict:
+def build_descriptor(
+    provenance: dict,
+    dataset: str,
+    files: list[str],
+    *,
+    requires_acceptance: Optional[bool] = None,
+) -> dict:
     """Merge a provenance template with per-file entity data.
 
     Fixed fields come from ``provenance/<source>.json``; the ``den`` and
     ``space`` sub-objects summarise which densities and spaces are covered.
     New-vs-templateflow keys are always present (null where inapplicable) so
-    the shipped reader can assume them.
+    the shipped reader can assume them. ``requires_acceptance`` (when given)
+    overrides the provenance value — the acceptance gate is a *dataset*
+    property (§4.2): a deposit is gated iff it carries any HCP-lineage bytes,
+    which the dataset spec knows and a single source template may not.
     """
     dens: set[str] = set()
     spaces: set[str] = set()
@@ -113,6 +118,8 @@ def build_descriptor(provenance: dict, dataset: str, files: list[str]) -> dict:
         if "space" in ent:
             spaces.add(ent["space"])
     descriptor = {key: provenance.get(key) for key in common.PROVENANCE_KEYS}
+    if requires_acceptance is not None:
+        descriptor["RequiresAcceptance"] = requires_acceptance
     descriptor["Identifier"] = dataset
     descriptor["Name"] = provenance.get("Name", dataset)
     descriptor["den"] = {d: {} for d in sorted(dens)}
@@ -121,10 +128,18 @@ def build_descriptor(provenance: dict, dataset: str, files: list[str]) -> dict:
 
 
 def emit_descriptor(
-    dataset_root: Path, provenance: dict, dataset: str, files: list[str]
+    dataset_root: Path,
+    provenance: dict,
+    dataset: str,
+    files: list[str],
+    *,
+    requires_acceptance: Optional[bool] = None,
 ) -> list[str]:
     """Write ``template_description.json`` + ``LICENSE``; return problems."""
-    descriptor = build_descriptor(provenance, dataset, files)
+    descriptor = build_descriptor(
+        provenance, dataset, files,
+        requires_acceptance=requires_acceptance,
+    )
     problems = common.validate_descriptor(descriptor)
     (dataset_root / "template_description.json").write_text(
         json.dumps(descriptor, indent=2, sort_keys=True) + "\n",
@@ -139,26 +154,47 @@ def emit_descriptor(
 
 
 # --------------------------------------------------------------------------- #
-# Per-dataset stagers (the copy/rename transform — filled in M2)              #
+# Stage-log sidecar (fuel for DEDUP_REPORT.md)                                #
 # --------------------------------------------------------------------------- #
 
-# dataset -> callable(source: Path, dataset_root: Path) -> list[str]
-# Each returns the list of staged relpaths it produced. Registered stubs
-# keep the CLI honest: a dataset with no stager fails loudly rather than
-# silently emitting an empty tree.
-_STAGERS: dict[str, Callable[[Path, Path], list[str]]] = {}
+STAGELOG = ".stagelog.json"
 
 
-def _run_stager(dataset: str, source: Path, dataset_root: Path) -> list[str]:
-    stager = _STAGERS.get(dataset)
-    if stager is None:
-        raise NotImplementedError(
-            f"no stager registered for {dataset!r} yet — the per-dataset "
-            f"copy/rename transform (D4 labelling, §6.4 format drop) lands "
-            f"in M2 (MIGRATION_IMPLEMENTATION.md §4). The descriptor, "
-            f"checksum, and verify machinery around it is ready."
-        )
-    return stager(source, dataset_root)
+def _append_stagelog(
+    dataset_root: Path, dataset: str, pass_name: str, result
+) -> None:
+    """Merge one pass's staged/dropped decisions into ``.stagelog.json``.
+
+    Re-running a pass replaces that pass's entries (idempotent), so the
+    aggregated report never double-counts across re-runs.
+    """
+    path = dataset_root / STAGELOG
+    doc = {"dataset": dataset, "passes": {}}
+    if path.is_file():
+        doc = json.loads(path.read_text(encoding="utf-8"))
+        doc.setdefault("passes", {})
+    doc["passes"][pass_name] = {
+        "staged": [
+            {"relpath": s.relpath, "source": s.source, "class": s.cls,
+             "note": s.note}
+            for s in result.staged
+        ],
+        "dropped": [
+            {"source": d.source, "reason": d.reason} for d in result.dropped
+        ],
+    }
+    path.write_text(
+        json.dumps(doc, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+    )
+
+
+def _payload_files(dataset_root: Path) -> list[str]:
+    """Staged payload basenames (excludes build products)."""
+    return sorted(
+        f.name
+        for f in dataset_root.rglob("*")
+        if f.is_file() and f.name not in _NON_PAYLOAD
+    )
 
 
 # --------------------------------------------------------------------------- #
@@ -166,20 +202,31 @@ def _run_stager(dataset: str, source: Path, dataset_root: Path) -> list[str]:
 # --------------------------------------------------------------------------- #
 
 def run(args: argparse.Namespace) -> int:
+    spec = stagers.DATASETS.get(args.dataset)
+    if spec is None:
+        print(
+            f"error: unknown dataset {args.dataset!r}; known: "
+            f"{sorted(stagers.DATASETS)}"
+        )
+        return 1
+
+    pass_name = args.source_name or spec.default_pass
+    stager = stagers.get_stager(args.dataset, pass_name)
+    if stager is None:
+        known = sorted(p for (d, p) in stagers.STAGERS if d == args.dataset)
+        print(
+            f"error: no stager for ({args.dataset!r}, {pass_name!r}); "
+            f"passes for this dataset: {known}"
+        )
+        return 1
+
     source = Path(args.source).expanduser()
     if not args.dry_run and not source.exists():
         print(f"error: source not found: {source}")
         return 1
 
-    source_name = args.source_name or DATASET_SOURCE.get(args.dataset)
-    if source_name is None:
-        print(
-            f"error: no provenance source known for {args.dataset!r}; "
-            f"pass --source-name"
-        )
-        return 1
     try:
-        provenance = common.load_provenance(source_name)
+        provenance = common.load_provenance(spec.provenance)
     except FileNotFoundError as exc:
         print(f"error: {exc}")
         return 1
@@ -191,34 +238,45 @@ def run(args: argparse.Namespace) -> int:
     if args.dry_run:
         print(
             f"stage (dry-run) {args.dataset} <- {source} "
-            f"[provenance: {source_name}]"
+            f"[pass: {pass_name}, provenance: {spec.provenance}]"
         )
         print(f"  would write tree under {dataset_root}")
         return 0
 
     dataset_root.mkdir(parents=True, exist_ok=True)
-    try:
-        staged = _run_stager(args.dataset, source, dataset_root)
-    except NotImplementedError as exc:
-        print(f"error: {exc}")
-        return 2
+    result = stager(source, dataset_root)
+    _append_stagelog(dataset_root, args.dataset, pass_name, result)
 
     problems: list[str] = []
-    for relpath in staged:
+    for staged in result.staged:
         try:
-            self_check_filename(Path(relpath).name)
+            self_check_filename(Path(staged.relpath).name)
         except ValueError as exc:
-            problems.append(f"filename self-check: {relpath}: {exc}")
+            problems.append(
+                f"filename self-check: {staged.relpath}: {exc}"
+            )
 
-    problems += emit_descriptor(dataset_root, provenance, args.dataset, staged)
+    # Annotations are a corpus (annotations.json), not a template — they
+    # carry no per-dataset template_description.json (§3.2).
+    if spec.kind != "annotation":
+        problems += emit_descriptor(
+            dataset_root, provenance, args.dataset,
+            _payload_files(dataset_root),
+            requires_acceptance=spec.requires_acceptance,
+        )
 
+    n_new = sum(1 for s in result.staged if s.cls == "N")
+    n_red = len(result.staged) - n_new
+    print(
+        f"stage {args.dataset} [{pass_name}]: +{len(result.staged)} files "
+        f"(N={n_new} R={n_red}), {len(result.dropped)} dropped "
+        f"-> {dataset_root}"
+    )
     if problems:
-        print(f"stage {args.dataset}: {len(problems)} problem(s):")
+        print(f"  {len(problems)} descriptor/self-check problem(s):")
         for p in problems:
             print(f"  - {p}")
         return 1
-
-    print(f"stage {args.dataset}: {len(staged)} files -> {dataset_root}")
     return 0
 
 
@@ -234,7 +292,9 @@ def add_parser(p: argparse.ArgumentParser) -> None:
     p.add_argument(
         "--source-name",
         default=None,
-        help="provenance template name (default: inferred from --dataset)",
+        dest="source_name",
+        help="staging pass name (default: the dataset's single-pass "
+             "lineage); e.g. hcp / enigma / neuromaps-osf for tpl-fsLR",
     )
     p.add_argument(
         "--staging-dir",

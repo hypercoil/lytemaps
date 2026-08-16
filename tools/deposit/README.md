@@ -69,9 +69,42 @@ fails until they are completed — that is the intended gate before M3.
 
 **Scaffold status:** the machinery (CLI, descriptor emission + validation,
 `entities.normalise` self-check, checksum, DOI ledger, dry-run call plans)
-is complete and tested. The per-dataset copy/rename transforms (`_STAGERS`
-in `stage.py`) and the live REST uploads (`_execute` in the push modules)
-are wired in M2/M3 respectively.
+and the per-dataset copy/rename transforms (`stagers.py`, wired M2) are
+complete and tested. Only the live REST uploads (`_execute` in the push
+modules) remain stubbed — they land in M3.
+
+## Phase M2 — stage the corpus (`python -m tools.deposit.run_m2`)
+
+One reproducible, idempotent run rebuilds every `<staging>/<dataset>/` tree
+from the M0 snapshot **and** the neurocore repos, dual-hashes it, and emits
+the corpus-level products. No host contact.
+
+```bash
+.venv/bin/python -m tools.deposit.run_m2 \
+    --neurocore /Users/rastko/dev/neurocore
+```
+
+Nine deposits (§4.1): `annotations`, `tpl-civet`, `tpl-SUIT`, `tpl-ENIGMA`,
+`tpl-hippunfold`, `tpl-fsLR` (neuromaps redundancy + hcp MSMAll deltas +
+ENIGMA conte69), `tpl-fsaverage`, `tpl-MNI152`, `xfm-regfusion`. Each is a
+sequence of `stage` passes (multi-lineage datasets accumulate; see
+`stagers.PASSES`) then one `checksum`. The per-file transforms live in
+`stagers.py`; every kept/dropped decision is logged to `.stagelog.json`.
+
+Corpus products (written to the staging root, outside the repo):
+- **`annotations.json`** — generated aggregation of the per-source
+  provenance + the staged annotation file listing.
+- **`DEDUP_REPORT.md`** — the kept-N / kept-R / dropped audit ledger
+  ("count in == count out + dropped"), with a **Flags** section for
+  decisions needing maintainer review before M3 (e.g. surface-type
+  suffixes the source data does not encode).
+
+**Unified provenance (author decision).** Annotation *sources* now use the
+same `provenance/<source>.json` mechanism as templates — one file per source
+(refs/comments/demographics folded into the schema), generated as stubs from
+the legacy index and completed before M3. `annotations.json` is *derived*
+from them, never hand-authored. The D3-restricted `grh4d` source (`spreng`)
+is excluded automatically.
 
 ## Environment
 
@@ -88,7 +121,8 @@ are wired in M2/M3 respectively.
 
 1. Add `provenance/<source>.json` (copy an existing template; fill the
    stub fields).
-2. Register a stager in `stage.py`'s `_STAGERS` mapping the dataset id to a
-   `(source, dataset_root) -> [relpath, ...]` copy/rename function, and add
-   the dataset → source entry to `DATASET_SOURCE`.
-3. `stage` → `checksum` → `push-dataverse` → `mirror-zenodo` → `verify`.
+2. In `stagers.py`: add a `DatasetSpec` to `DATASETS`, register a
+   `(source, dataset_root) -> StageResult` stager in `STAGERS` keyed by
+   `(dataset, pass_name)`, and add the pass to `run_m2.PASSES`.
+3. `run_m2` (or `stage` → `checksum`) → `push-dataverse` → `mirror-zenodo`
+   → `verify`.

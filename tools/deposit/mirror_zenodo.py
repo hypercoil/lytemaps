@@ -24,7 +24,11 @@ from . import common
 DEFAULT_SERVER = "https://zenodo.org"
 
 # M4 build inputs, not dataset payload — never uploaded to a host.
-_NON_PAYLOAD = {"registry.partial.txt", "mirror_index.partial.json"}
+_NON_PAYLOAD = {
+    "registry.partial.txt",
+    "mirror_index.partial.json",
+    ".stagelog.json",
+}
 
 
 def _is_payload(path: Path) -> bool:
