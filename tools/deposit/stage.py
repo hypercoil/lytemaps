@@ -35,9 +35,15 @@ FILENAME_ALIASES = {"tpl": "template"}
 
 # Files under a dataset root that are build products, not staged payload —
 # excluded from the descriptor's den/space summary and from self-check.
+# (``annotations.json`` is the generated corpus index: it is *uploaded* with
+# the annotations deposit — the push/mirror modules key off their own,
+# narrower non-payload sets — but it is neither a BIDS-named source file the
+# self-check should parse nor a mesh the den/space summary should count, so it
+# lives here for the stage-side and corpus-scan passes.)
 _NON_PAYLOAD = {
     "template_description.json",
     "LICENSE",
+    "annotations.json",
     "registry.partial.txt",
     "mirror_index.partial.json",
     ".stagelog.json",
@@ -277,15 +283,18 @@ def run(args: argparse.Namespace) -> int:
         acc = common.load_provenance(spec.acceptance_provenance)
         data_use_terms = acc.get("DataUseTerms")
 
-    # Annotations are a corpus (annotations.json), not a template — they
-    # carry no per-dataset template_description.json (§3.2).
-    if spec.kind != "annotation":
-        problems += emit_descriptor(
-            dataset_root, provenance, args.dataset,
-            _payload_files(dataset_root),
-            requires_acceptance=spec.requires_acceptance,
-            data_use_terms=data_use_terms,
-        )
+    # Every deposit — templates, transforms, and the annotation corpus —
+    # carries a dataset-level template_description.json so the auth-gated
+    # push/mirror path (which keys off that file) can upload it. For the
+    # annotation corpus the descriptor is the *umbrella* (neuromaps-osf
+    # provenance: CC-BY-NC-SA-4.0); per-source attribution and licensing
+    # travel in annotations.json, which ships alongside inside the deposit.
+    problems += emit_descriptor(
+        dataset_root, provenance, args.dataset,
+        _payload_files(dataset_root),
+        requires_acceptance=spec.requires_acceptance,
+        data_use_terms=data_use_terms,
+    )
 
     n_new = sum(1 for s in result.staged if s.cls == "N")
     n_red = len(result.staged) - n_new

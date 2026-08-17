@@ -16,7 +16,14 @@ from __future__ import annotations
 
 import json
 
-from tools.deposit import common, corpus, stage, stagers
+from tools.deposit import (
+    common,
+    corpus,
+    mirror_zenodo,
+    push_dataverse,
+    stage,
+    stagers,
+)
 
 
 def _touch(path, data=b"x"):
@@ -127,6 +134,50 @@ def test_fslr_inherits_hcp_data_use_terms():
     assert desc["RequiresAcceptance"] is True
     assert desc["DataUseTerms"] == terms
     assert common.validate_descriptor(desc) == []
+
+
+# --------------------------------------------------------------------------- #
+# annotations deposit: descriptor + upload shape                              #
+# --------------------------------------------------------------------------- #
+
+def test_annotations_deposit_carries_descriptor():
+    # The annotation corpus is a real deposit: it must emit a dataset-level
+    # descriptor (umbrella metadata from its neuromaps-osf provenance) so the
+    # auth-gated push/mirror path — which keys off template_description.json —
+    # can upload it. Per-source detail travels in annotations.json alongside.
+    spec = stagers.DATASETS["annotations"]
+    assert spec.kind == "annotation"
+    prov = common.load_provenance(spec.provenance)  # neuromaps-osf
+    desc = stage.build_descriptor(
+        prov, "annotations",
+        ["source-abagen_desc-genepc1_space-fsaverage_den-10k_hemi-L_"
+         "feature.func.gii"],
+        requires_acceptance=spec.requires_acceptance,
+    )
+    assert desc["RequiresAcceptance"] is False
+    assert common.validate_descriptor(desc) == []
+
+
+def test_annotations_json_ships_but_is_not_a_source_file():
+    # annotations.json must be uploaded with the deposit (absent from the
+    # push/mirror non-payload sets) yet never treated as a BIDS source file by
+    # the stage self-check or corpus scan (it is in stage._NON_PAYLOAD).
+    assert "annotations.json" in stage._NON_PAYLOAD
+    assert "annotations.json" not in push_dataverse._NON_PAYLOAD
+    assert "annotations.json" not in mirror_zenodo._NON_PAYLOAD
+
+
+def test_build_annotations_json_ignores_its_own_output(tmp_path):
+    # A prior run's annotations.json sitting in the dataset dir must not be
+    # parsed as a source file (it has no BIDS entities) — the scan skips it.
+    ann = tmp_path / "staging" / "annotations"
+    ann.mkdir(parents=True)
+    f1 = ("source-abagen_desc-genepc1_space-fsaverage_den-10k_hemi-L_"
+          "feature.func.gii")
+    _touch(ann / f1)
+    _touch(ann / "annotations.json", b"{}")  # would crash a BIDS parse
+    doc = corpus.build_annotations_json(tmp_path / "staging")
+    assert set(doc["sources"]) == {"abagen"}
 
 
 # --------------------------------------------------------------------------- #

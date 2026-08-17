@@ -7,7 +7,7 @@ every ``<staging>/<dataset>/`` tree from the M0 snapshot + the neurocore
 repos, dual-hash it, then generate the corpus-level artefacts:
 
     provenance/<source>.json   one stub per annotation source (unified model)
-    <staging>/annotations.json the generated corpus provenance index
+    <staging>/annotations/annotations.json  the corpus index (ships in-deposit)
     <staging>/DEDUP_REPORT.md  the kept-N / kept-R / dropped audit ledger
 
 Pure-local; no host contact, no credentials. Auth-gated deposit (M3) is a
@@ -103,9 +103,18 @@ def run(args: argparse.Namespace) -> int:
         rc |= checksum.run(ns)
 
     # 4. Corpus products.
-    ann_out = staging / "annotations.json"
+    #    annotations.json is the per-source index consumers read; it ships
+    #    *inside* the annotations deposit. Write it into the dataset dir (its
+    #    per-file sha256 comes from the mirror index just built in step 3),
+    #    then re-checksum that one dataset so annotations.json itself enters
+    #    the registry like every other uploaded payload file.
+    ann_dir = common.dataset_dir("annotations", staging=staging)
+    ann_out = ann_dir / "annotations.json"
     n_ann = corpus.write_annotations_json(staging, ann_out)
     print(f"annotations.json: {n_ann} files -> {ann_out}")
+    rc |= checksum.run(SimpleNamespace(
+        dataset="annotations", staging_dir=str(staging), verbose=False,
+    ))
 
     report_out = staging / "DEDUP_REPORT.md"
     corpus.write_dedup_report(staging, report_out)
