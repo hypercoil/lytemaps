@@ -138,26 +138,44 @@ def run(args: argparse.Namespace) -> int:
 # --------------------------------------------------------------------------- #
 
 def _api(method: str, url: str, token: str, **kw):
-    """One authenticated Dataverse call; raise with the body on failure."""
+    """One authenticated Dataverse call; raise with full context on failure.
+
+    Mutating API calls should never redirect or return an empty body; both
+    are surfaced (a redirect usually means a wrong ``DATAVERSE_SERVER`` scheme
+    or a login/proxy interception that strips the POST, which is what turns a
+    genuine create into an opaque empty 200). Redirects are not followed so
+    the ``Location`` is reported rather than silently chased into a GET.
+    """
     import requests
 
+    kw.setdefault("allow_redirects", False)
     r = requests.request(
         method, url, headers={"X-Dataverse-key": token},
         timeout=_HTTP_TIMEOUT, **kw
     )
-    if not r.ok:
+    ct = r.headers.get("Content-Type", "?")
+    where = f"{method} {url} -> {r.status_code} [{ct}]"
+    if r.is_redirect or 300 <= r.status_code < 400:
+        loc = r.headers.get("Location", "?")
         raise RuntimeError(
-            f"Dataverse {method} {url} -> {r.status_code}: {r.text[:500]}"
+            f"Dataverse {where}: redirect to {loc}. Check DATAVERSE_SERVER "
+            f"(host/scheme) and that the token has API access to the parent."
         )
+    if not r.ok:
+        raise RuntimeError(f"Dataverse {where}: {r.text[:500]}")
     if not r.content:
-        return {}
+        loc = r.headers.get("Location")
+        extra = f" Location: {loc}." if loc else ""
+        raise RuntimeError(
+            f"Dataverse {where}: empty body, expected JSON.{extra} Likely an "
+            f"auth/proxy interception or wrong endpoint; if a dataset was "
+            f"nonetheless created, delete the draft before retrying."
+        )
     try:
         return r.json()
     except ValueError:
-        raise RuntimeError(
-            f"Dataverse {method} {url} -> {r.status_code}: "
-            f"non-JSON response: {r.text[:500]}"
-        )
+        raise RuntimeError(f"Dataverse {where}: non-JSON response: "
+                           f"{r.text[:500]}")
 
 
 def _data(resp: dict, ctx: str):

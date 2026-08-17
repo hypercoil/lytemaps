@@ -180,10 +180,13 @@ def test_non_hcp_templates_do_not_require_acceptance():
 # DOI ledger                                                                  #
 # --------------------------------------------------------------------------- #
 
-def test_committed_ledger_is_empty_but_well_formed():
+def test_committed_ledger_is_well_formed():
+    # Starts empty (scaffold) and gains real entries as M3 deposits publish —
+    # assert the shape, not emptiness (the ledger is committed on purpose:
+    # DOIs are public identifiers that ship with the package).
     doc = json.loads(common.DOIS_PATH.read_text())
-    assert doc["datasets"] == {}
     assert "_schema" in doc
+    assert isinstance(doc.get("datasets"), dict)
 
 
 def test_record_doi_round_trips(tmp_path, monkeypatch):
