@@ -149,7 +149,35 @@ def _api(method: str, url: str, token: str, **kw):
         raise RuntimeError(
             f"Dataverse {method} {url} -> {r.status_code}: {r.text[:500]}"
         )
-    return r.json() if r.content else {}
+    if not r.content:
+        return {}
+    try:
+        return r.json()
+    except ValueError:
+        raise RuntimeError(
+            f"Dataverse {method} {url} -> {r.status_code}: "
+            f"non-JSON response: {r.text[:500]}"
+        )
+
+
+def _data(resp: dict, ctx: str):
+    """Unwrap Dataverse's ``{status, data}`` envelope with a real message.
+
+    Dataverse reports some failures as HTTP 200 with
+    ``{"status":"ERROR","message":...}`` (no ``data`` key), which ``_api``
+    does not treat as a transport failure — surface the message instead of a
+    bare ``KeyError: 'data'``.
+    """
+    if isinstance(resp, dict) and resp.get("status") == "ERROR":
+        raise RuntimeError(
+            f"Dataverse {ctx} rejected: {resp.get('message', resp)}"
+        )
+    if not isinstance(resp, dict) or "data" not in resp:
+        raise RuntimeError(
+            f"Dataverse {ctx}: unexpected response "
+            f"(no 'data'): {json.dumps(resp)[:500]}"
+        )
+    return resp["data"]
 
 
 def _field(name: str, value, klass: str = "primitive", multiple: bool = False):
@@ -271,10 +299,14 @@ def _execute(
 
     doi = existing.get("dataverse_doi")
     if doi:
-        dataset = _api(
-            "GET",
-            f"{server}/api/datasets/:persistentId?persistentId={doi}", token,
-        )["data"]
+        dataset = _data(
+            _api(
+                "GET",
+                f"{server}/api/datasets/:persistentId?persistentId={doi}",
+                token,
+            ),
+            f"lookup {doi}",
+        )
         host = _host_files(dataset)
         _api(
             "PUT",
@@ -283,11 +315,16 @@ def _execute(
             json=_dataset_version(descriptor, contact),
         )
     else:
-        created = _api(
-            "POST", f"{server}/api/dataverses/{parent}/datasets", token,
-            json={"datasetVersion": _dataset_version(descriptor, contact)},
+        created = _data(
+            _api(
+                "POST", f"{server}/api/dataverses/{parent}/datasets", token,
+                json={
+                    "datasetVersion": _dataset_version(descriptor, contact)
+                },
+            ),
+            f"create under {parent}",
         )
-        doi = created["data"]["persistentId"]
+        doi = created["persistentId"]
         host = {}
 
     payload = [p for p in sorted(dataset_root.rglob("*")) if _is_payload(p)]
