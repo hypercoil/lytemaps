@@ -1,0 +1,2578 @@
+{
+  "_generated_from": "provenance/<source>.json + staged annotations/",
+  "_schema": "sources -> {Authors, License, ReferencesAndLinks, Tags, Comments, Demographics, RequiresAcceptance, files:[{relpath, desc, space, den, hemi, format, sha256}]}",
+  "sources": {
+    "abagen": {
+      "Authors": [
+        "Hawrylycz, Michael J",
+        "Lein, Ed S",
+        "Guillozet-Bongaarts, Angela L",
+        "Shen, Elaine H",
+        "Ng, Lydia",
+        "Miller, Jeremy A",
+        "Van De Lagemaat, Louie N",
+        "Smith, Kimberly A",
+        "Ebbert, Amanda",
+        "Riley, Zackery L",
+        "others"
+      ],
+      "Comments": "PC1 of genes in the Allen Human Brain Atlas",
+      "DataUseTerms": null,
+      "Demographics": {
+        "N": 6,
+        "age": "24-55"
+      },
+      "License": null,
+      "LicenseFile": "LICENSE",
+      "Name": "abagen",
+      "ReferencesAndLinks": [
+        "Michael J Hawrylycz, Ed S Lein, Angela L Guillozet-Bongaarts, Elaine H Shen, Lydia Ng, Jeremy A Miller, Louie N Van De Lagemaat, Kimberly A Smith, Amanda Ebbert, Zackery L Riley, and others. An anatomically comprehensive atlas of the adult human brain transcriptome. Nature, 489(7416):391, 2012.",
+        "Ross D Markello, Aurina Arnatkeviciute, Jean-Baptiste Poline, Ben D Fulcher, Alex Fornito, and Bratislav Misic. Standardizing workflows in imaging transcriptomics with the abagen toolbox. eLife, 10:e72129, 2021."
+      ],
+      "RequiresAcceptance": false,
+      "SourceCommit": null,
+      "SourceRepository": null,
+      "Tags": [
+        "genetics"
+      ],
+      "files": [
+        {
+          "den": "10k",
+          "desc": "genepc1",
+          "format": "surface",
+          "hemi": "L",
+          "relpath": "source-abagen_desc-genepc1_space-fsaverage_den-10k_hemi-L_feature.func.gii",
+          "sha256": "0a2051f8011cdcf3b4c42aace4df1dfd8a308e2229e9084fb92340a990c203c6",
+          "space": "fsaverage"
+        },
+        {
+          "den": "10k",
+          "desc": "genepc1",
+          "format": "surface",
+          "hemi": "R",
+          "relpath": "source-abagen_desc-genepc1_space-fsaverage_den-10k_hemi-R_feature.func.gii",
+          "sha256": "9453c4d6f0c692f6d1f76ac4f0fb15a25819b6aefa3a2dbd673681666ca37e09",
+          "space": "fsaverage"
+        }
+      ]
+    },
+    "aghourian2017": {
+      "Authors": [
+        "Aghourian, M",
+        "Legault-Denis, C",
+        "Soucy, JP",
+        "Rosa-Neto, P",
+        "Gauthier, S",
+        "Kostikov, A",
+        "Gravel, P",
+        "Bedard, MA"
+      ],
+      "Comments": "PET tracer binding (SUVR) to VAChT (acetylcholine transporter)",
+      "DataUseTerms": null,
+      "Demographics": {
+        "N": 18,
+        "age": "66.8 +/- 6.8"
+      },
+      "License": null,
+      "LicenseFile": "LICENSE",
+      "Name": "aghourian2017",
+      "ReferencesAndLinks": [
+        "M Aghourian, C Legault-Denis, JP Soucy, P Rosa-Neto, S Gauthier, A Kostikov, P Gravel, and MA Bedard. Quantification of brain cholinergic denervation in alzheimer\u2019s disease using pet imaging with [18 f]-feobv. Molecular psychiatry, 22(11):1531\u20131538, 2017.",
+        "Justine Y Hansen, Golia Shafiei, Ross D Markello, Kelly Smart, Sylvia ML Cox, Martin N\u00f8rgaard, Vincent Beliveau, Yanjun Wu, Jean-Dominique Gallezot, \u00c9tienne Aumont, and others. Mapping neurotransmitter systems to the structural and functional organization of the human neocortex. Nature neuroscience, 25(11):1569\u20131581, 2022."
+      ],
+      "RequiresAcceptance": false,
+      "SourceCommit": null,
+      "SourceRepository": null,
+      "Tags": [
+        "PET",
+        "receptors"
+      ],
+      "files": [
+        {
+          "den": null,
+          "desc": "feobv",
+          "format": "volume",
+          "hemi": null,
+          "relpath": "source-aghourian2017_desc-feobv_space-MNI152_res-1mm_feature.nii.gz",
+          "sha256": "4b679c318f6ace89f23814879dfa4304c90838991bc4f4144456bd277f998ac8",
+          "space": "MNI152"
+        }
+      ]
+    },
+    "alarkurtti2015": {
+      "Authors": [
+        "Alakurtti, Kati",
+        "Johansson, Jarkko J",
+        "Joutsa, Juho",
+        "Laine, Matti",
+        "B\u00e4ckman, Lars",
+        "Nyberg, Lars",
+        "Rinne, Juha O"
+      ],
+      "Comments": "PET tracer binding (BPnd) to D2 (dopamine receptor)",
+      "DataUseTerms": null,
+      "Demographics": {
+        "N": 7,
+        "age": "24 +/- 2"
+      },
+      "License": null,
+      "LicenseFile": "LICENSE",
+      "Name": "alarkurtti2015",
+      "ReferencesAndLinks": [
+        "Kati Alakurtti, Jarkko J Johansson, Juho Joutsa, Matti Laine, Lars B\u00e4ckman, Lars Nyberg, and Juha O Rinne. Long-term test\u2013retest reliability of striatal and extrastriatal dopamine d2/3 receptor binding: study with [11c] raclopride and high-resolution pet. Journal of Cerebral Blood Flow & Metabolism, 35(7):1199\u20131205, 2015."
+      ],
+      "RequiresAcceptance": false,
+      "SourceCommit": null,
+      "SourceRepository": null,
+      "Tags": [
+        "PET",
+        "receptors"
+      ],
+      "files": [
+        {
+          "den": null,
+          "desc": "raclopride",
+          "format": "volume",
+          "hemi": null,
+          "relpath": "source-alarkurtti2015_desc-raclopride_space-MNI152_res-3mm_feature.nii.gz",
+          "sha256": "f41712bd4924763aa425d5c4880d6c4440a64348719a068715f5a59b4ca69b09",
+          "space": "MNI152"
+        }
+      ]
+    },
+    "bedard2019": {
+      "Authors": [
+        "Bedard, Marc-Andre",
+        "Aghourian, Meghmik",
+        "Legault-Denis, Camille",
+        "Postuma, Ronald B",
+        "Soucy, Jean-Paul",
+        "Gagnon, Jean-Fran\u00e7ois",
+        "Pelletier, Am\u00e9lie",
+        "Montplaisir, Jacques"
+      ],
+      "Comments": "PET tracer binding (SUVR) to VAChT (acetylcholine transporter)",
+      "DataUseTerms": null,
+      "Demographics": {
+        "N": 5,
+        "age": "68.3 +/- 3.1"
+      },
+      "License": null,
+      "LicenseFile": "LICENSE",
+      "Name": "bedard2019",
+      "ReferencesAndLinks": [
+        "Marc-Andre Bedard, Meghmik Aghourian, Camille Legault-Denis, Ronald B Postuma, Jean-Paul Soucy, Jean-Fran\u00e7ois Gagnon, Am\u00e9lie Pelletier, and Jacques Montplaisir. Brain cholinergic alterations in idiopathic rem sleep behaviour disorder: a pet imaging study with 18f-feobv. Sleep medicine, 58:35\u201341, 2019.",
+        "Justine Y Hansen, Golia Shafiei, Ross D Markello, Kelly Smart, Sylvia ML Cox, Martin N\u00f8rgaard, Vincent Beliveau, Yanjun Wu, Jean-Dominique Gallezot, \u00c9tienne Aumont, and others. Mapping neurotransmitter systems to the structural and functional organization of the human neocortex. Nature neuroscience, 25(11):1569\u20131581, 2022."
+      ],
+      "RequiresAcceptance": false,
+      "SourceCommit": null,
+      "SourceRepository": null,
+      "Tags": [
+        "PET",
+        "receptors"
+      ],
+      "files": [
+        {
+          "den": null,
+          "desc": "feobv",
+          "format": "volume",
+          "hemi": null,
+          "relpath": "source-bedard2019_desc-feobv_space-MNI152_res-1mm_feature.nii.gz",
+          "sha256": "4778db4fd2b6ad93ac4d1585495ddab18e553a83ad403d6fc8829f9e1df33d3d",
+          "space": "MNI152"
+        }
+      ]
+    },
+    "beliveau2017": {
+      "Authors": [
+        "Beliveau, Vincent",
+        "Ganz, Melanie",
+        "Feng, Ling",
+        "Ozenne, Brice",
+        "H\u00f8jgaard, Liselotte",
+        "Fisher, Patrick M",
+        "Svarer, Claus",
+        "Greve, Douglas N",
+        "Knudsen, Gitte M"
+      ],
+      "Comments": "PET tracer binding (Bmax) to 5-HT1b (serotonin receptor); PET tracer binding (Bmax) to 5-HT2a (serotonin receptor); PET tracer binding (Bmax) to 5-HT1a (serotonin receptor); PET tracer binding (Bmax) to 5-HTT (serotonin transporter); PET tracer binding (Bmax) to 5-HT4 (serotonin receptor)",
+      "DataUseTerms": null,
+      "Demographics": {
+        "N": 36,
+        "age": "27.8 +/- 6.9"
+      },
+      "License": "CC BY-NC-SA 4.0",
+      "LicenseFile": "LICENSE",
+      "Name": "beliveau2017",
+      "ReferencesAndLinks": [
+        "Vincent Beliveau, Melanie Ganz, Ling Feng, Brice Ozenne, Liselotte H\u00f8jgaard, Patrick M Fisher, Claus Svarer, Douglas N Greve, and Gitte M Knudsen. A high-resolution in vivo atlas of the human brain's serotonin system. Journal of Neuroscience, 37(1):120\u2013128, 2017."
+      ],
+      "RequiresAcceptance": false,
+      "SourceCommit": null,
+      "SourceRepository": null,
+      "Tags": [
+        "PET",
+        "receptors"
+      ],
+      "files": [
+        {
+          "den": null,
+          "desc": "az10419369",
+          "format": "volume",
+          "hemi": null,
+          "relpath": "source-beliveau2017_desc-az10419369_space-MNI152_res-1mm_feature.nii.gz",
+          "sha256": "95811f3ec3a82afbff4fd0de16cde6de55c50bd3a5a08688f9ecfc585263e914",
+          "space": "MNI152"
+        },
+        {
+          "den": "164k",
+          "desc": "az10419369",
+          "format": "surface",
+          "hemi": "L",
+          "relpath": "source-beliveau2017_desc-az10419369_space-fsaverage_den-164k_hemi-L_feature.func.gii",
+          "sha256": "89b1592aa061d2bac14a95ba736507e8e7ff8e8cc2f14fbac86a84908902b69c",
+          "space": "fsaverage"
+        },
+        {
+          "den": "164k",
+          "desc": "az10419369",
+          "format": "surface",
+          "hemi": "R",
+          "relpath": "source-beliveau2017_desc-az10419369_space-fsaverage_den-164k_hemi-R_feature.func.gii",
+          "sha256": "ee61e2035a5f64b6f459978040aa0cbf159b8c8c74b43953d48dda53967709d5",
+          "space": "fsaverage"
+        },
+        {
+          "den": null,
+          "desc": "cimbi36",
+          "format": "volume",
+          "hemi": null,
+          "relpath": "source-beliveau2017_desc-cimbi36_space-MNI152_res-1mm_feature.nii.gz",
+          "sha256": "0ed9800bf9555fa2f98c01635ed62f54928104d1495ddbe716ffad5588abc85b",
+          "space": "MNI152"
+        },
+        {
+          "den": "164k",
+          "desc": "cimbi36",
+          "format": "surface",
+          "hemi": "L",
+          "relpath": "source-beliveau2017_desc-cimbi36_space-fsaverage_den-164k_hemi-L_feature.func.gii",
+          "sha256": "a9877a7b8ce2cfcc665bba7b41026daefa62d279683d4b80ae85f960cf4bbf8a",
+          "space": "fsaverage"
+        },
+        {
+          "den": "164k",
+          "desc": "cimbi36",
+          "format": "surface",
+          "hemi": "R",
+          "relpath": "source-beliveau2017_desc-cimbi36_space-fsaverage_den-164k_hemi-R_feature.func.gii",
+          "sha256": "878711d664d43113f77c2d3b0ea9ad9772cd11d3753255045f78a934b6dba4f9",
+          "space": "fsaverage"
+        },
+        {
+          "den": null,
+          "desc": "cumi101",
+          "format": "volume",
+          "hemi": null,
+          "relpath": "source-beliveau2017_desc-cumi101_space-MNI152_res-1mm_feature.nii.gz",
+          "sha256": "36e88d58893ee528d386ed528d5da9a4d7b996f4a179565045c612c73f9596d3",
+          "space": "MNI152"
+        },
+        {
+          "den": "164k",
+          "desc": "cumi101",
+          "format": "surface",
+          "hemi": "L",
+          "relpath": "source-beliveau2017_desc-cumi101_space-fsaverage_den-164k_hemi-L_feature.func.gii",
+          "sha256": "17cf937fa4bad98674c597796d850310465d80876afe909b7db3ed86bc8fe26a",
+          "space": "fsaverage"
+        },
+        {
+          "den": "164k",
+          "desc": "cumi101",
+          "format": "surface",
+          "hemi": "R",
+          "relpath": "source-beliveau2017_desc-cumi101_space-fsaverage_den-164k_hemi-R_feature.func.gii",
+          "sha256": "8a54428c6d7ef95cc2fab52e9b09241bb52581ba2986a154594b8df0afe532fd",
+          "space": "fsaverage"
+        },
+        {
+          "den": null,
+          "desc": "dasb",
+          "format": "volume",
+          "hemi": null,
+          "relpath": "source-beliveau2017_desc-dasb_space-MNI152_res-1mm_feature.nii.gz",
+          "sha256": "f9d65eb2b32b63fe19f5424c66da91ba4729354c0d4b1a2abee47c8b02bcac9a",
+          "space": "MNI152"
+        },
+        {
+          "den": "164k",
+          "desc": "dasb",
+          "format": "surface",
+          "hemi": "L",
+          "relpath": "source-beliveau2017_desc-dasb_space-fsaverage_den-164k_hemi-L_feature.func.gii",
+          "sha256": "8bd65093d77f73453c7d1d9a082c7e73ffb655ac70882d904ba60f6947d3a392",
+          "space": "fsaverage"
+        },
+        {
+          "den": "164k",
+          "desc": "dasb",
+          "format": "surface",
+          "hemi": "R",
+          "relpath": "source-beliveau2017_desc-dasb_space-fsaverage_den-164k_hemi-R_feature.func.gii",
+          "sha256": "46dbcf80585c27b10d32c0d6e8d4d2eb5a2e010f4f5f3d8b702855d0cf70ea1b",
+          "space": "fsaverage"
+        },
+        {
+          "den": null,
+          "desc": "sb207145",
+          "format": "volume",
+          "hemi": null,
+          "relpath": "source-beliveau2017_desc-sb207145_space-MNI152_res-1mm_feature.nii.gz",
+          "sha256": "0949f9ddcea57ce894d3f22342dbc7d5c05703f8be75c6fed80fe50fcb1b9295",
+          "space": "MNI152"
+        },
+        {
+          "den": "164k",
+          "desc": "sb207145",
+          "format": "surface",
+          "hemi": "L",
+          "relpath": "source-beliveau2017_desc-sb207145_space-fsaverage_den-164k_hemi-L_feature.func.gii",
+          "sha256": "1265a7006e6c7edca802eb68d098478034e5c61b4469f4220939e933937cf8f4",
+          "space": "fsaverage"
+        },
+        {
+          "den": "164k",
+          "desc": "sb207145",
+          "format": "surface",
+          "hemi": "R",
+          "relpath": "source-beliveau2017_desc-sb207145_space-fsaverage_den-164k_hemi-R_feature.func.gii",
+          "sha256": "d7b882a11e4fe85a94b4ac2734012c3dd52f625328732861187b5bd746a97660",
+          "space": "fsaverage"
+        }
+      ]
+    },
+    "ding2010": {
+      "Authors": [
+        "Ding, Yu-Shin",
+        "Singhal, Tarun",
+        "Planeta-Wilson, Beata",
+        "Gallezot, Jean-Dominique",
+        "Nabulsi, Nabeel",
+        "Labaree, David",
+        "Ropchan, Jim",
+        "Henry, Shannan",
+        "Williams, Wendol",
+        "Carson, Richard E",
+        "others"
+      ],
+      "Comments": "PET tracer binding (BPnd) to NET (norepinephrine transporter)",
+      "DataUseTerms": null,
+      "Demographics": {
+        "N": 77,
+        "age": "33.4 +/- 9.17"
+      },
+      "License": null,
+      "LicenseFile": "LICENSE",
+      "Name": "ding2010",
+      "ReferencesAndLinks": [
+        "Yu-Shin Ding, Tarun Singhal, Beata Planeta-Wilson, Jean-Dominique Gallezot, Nabeel Nabulsi, David Labaree, Jim Ropchan, Shannan Henry, Wendol Williams, Richard E Carson, and others. Pet imaging of the effects of age and cocaine on the norepinephrine transporter in the human brain using (s, s)-[11c] o-methylreboxetine and hrrt. Synapse, 64(1):30\u201338, 2010.",
+        "Justine Y Hansen, Golia Shafiei, Ross D Markello, Kelly Smart, Sylvia ML Cox, Martin N\u00f8rgaard, Vincent Beliveau, Yanjun Wu, Jean-Dominique Gallezot, \u00c9tienne Aumont, and others. Mapping neurotransmitter systems to the structural and functional organization of the human neocortex. Nature neuroscience, 25(11):1569\u20131581, 2022.",
+        "R Li Chiang-shan, Marc N Potenza, Dianne E Lee, Beata Planeta, Jean-Dominique Gallezot, David Labaree, Shannan Henry, Nabeel Nabulsi, Rajita Sinha, Yu-Shin Ding, and others. Decreased norepinephrine transporter availability in obesity: positron emission tomography imaging with (s, s)-[11c] o-methylreboxetine. Neuroimage, 86:306\u2013310, 2014.",
+        "Elizabeth Sanchez-Rangel, Jean-Dominique Gallezot, Catherine W Yeckel, Wai Lam, Renata Belfort-DeAguiar, Ming-Kai Chen, Richard E Carson, Robert Sherwin, and Janice J Hwang. Norepinephrine transporter availability in brown fat is reduced in obesity: a human pet study with [11 c] mrb. International Journal of Obesity, 44(4):964\u2013967, 2020.",
+        "Renata Belfort-DeAguiar, Jean-Dominique Gallezot, Janice J Hwang, Ahmed Elshafie, Catherine W Yeckel, Owen Chan, Richard E Carson, Yu-Shin Ding, and Robert S Sherwin. Noradrenergic activity in the human brain: a mechanism supporting the defense against hypoglycemia. The Journal of Clinical Endocrinology & Metabolism, 103(6):2244\u20132252, 2018."
+      ],
+      "RequiresAcceptance": false,
+      "SourceCommit": null,
+      "SourceRepository": null,
+      "Tags": [
+        "PET",
+        "receptors"
+      ],
+      "files": [
+        {
+          "den": null,
+          "desc": "mrb",
+          "format": "volume",
+          "hemi": null,
+          "relpath": "source-ding2010_desc-mrb_space-MNI152_res-1mm_feature.nii.gz",
+          "sha256": "9ca256ee2c9122940d921fa8200db921b9a41a0293d14645242c90d9b297ccfd",
+          "space": "MNI152"
+        }
+      ]
+    },
+    "dubois2015": {
+      "Authors": [
+        "DuBois, Jonathan M",
+        "Rousset, Olivier G",
+        "Rowley, Jared",
+        "Porras-Betancourt, Manuel",
+        "Reader, Andrew J",
+        "Labbe, Aurelie",
+        "Massarweh, Gassan",
+        "Soucy, Jean-Paul",
+        "Rosa-Neto, Pedro",
+        "Kobayashi, Eliane"
+      ],
+      "Comments": "PET tracer binding (BPnd) to mGluR5 (glutamate receptor)",
+      "DataUseTerms": null,
+      "Demographics": {
+        "N": 28,
+        "age": "33.1 +/- 11.2"
+      },
+      "License": null,
+      "LicenseFile": "LICENSE",
+      "Name": "dubois2015",
+      "ReferencesAndLinks": [
+        "Jonathan M DuBois, Olivier G Rousset, Jared Rowley, Manuel Porras-Betancourt, Andrew J Reader, Aurelie Labbe, Gassan Massarweh, Jean-Paul Soucy, Pedro Rosa-Neto, and Eliane Kobayashi. Characterization of age/sex and the regional distribution of mglur5 availability in the healthy human brain measured by high-resolution [11 c] abp688 pet. European journal of nuclear medicine and molecular imaging, 43(1):152\u2013162, 2016.",
+        "Justine Y Hansen, Golia Shafiei, Ross D Markello, Kelly Smart, Sylvia ML Cox, Martin N\u00f8rgaard, Vincent Beliveau, Yanjun Wu, Jean-Dominique Gallezot, \u00c9tienne Aumont, and others. Mapping neurotransmitter systems to the structural and functional organization of the human neocortex. Nature neuroscience, 25(11):1569\u20131581, 2022."
+      ],
+      "RequiresAcceptance": false,
+      "SourceCommit": null,
+      "SourceRepository": null,
+      "Tags": [
+        "PET",
+        "receptors"
+      ],
+      "files": [
+        {
+          "den": null,
+          "desc": "abp688",
+          "format": "volume",
+          "hemi": null,
+          "relpath": "source-dubois2015_desc-abp688_space-MNI152_res-1mm_feature.nii.gz",
+          "sha256": "cd06ca211d9ac63a0d6f3701fa13fc7e06de5493cf7afb97f83b8054026f1e27",
+          "space": "MNI152"
+        }
+      ]
+    },
+    "dukart2018": {
+      "Authors": [
+        "Dukart, Juergen",
+        "Holiga, \u0160tefan",
+        "Chatham, Christopher",
+        "Hawkins, Peter",
+        "Forsyth, Anna",
+        "McMillan, Rebecca",
+        "Myers, Jim",
+        "Lingford-Hughes, Anne R",
+        "Nutt, David J",
+        "Merlo-Pich, Emilio",
+        "others"
+      ],
+      "Comments": "PET tracer binding (BPnd) to GABAa (gaba receptor); SPECT tracer binding (SUVR) to DAT (dopamine transporter)",
+      "DataUseTerms": null,
+      "Demographics": {
+        "N": 6,
+        "age": "43 +/- 4"
+      },
+      "License": null,
+      "LicenseFile": "LICENSE",
+      "Name": "dukart2018",
+      "ReferencesAndLinks": [
+        "Juergen Dukart, \u0160tefan Holiga, Christopher Chatham, Peter Hawkins, Anna Forsyth, Rebecca McMillan, Jim Myers, Anne R Lingford-Hughes, David J Nutt, Emilio Merlo-Pich, and others. Cerebral blood flow predicts differential neurotransmitter activity. Scientific reports, 8(1):1\u201311, 2018."
+      ],
+      "RequiresAcceptance": false,
+      "SourceCommit": null,
+      "SourceRepository": null,
+      "Tags": [
+        "PET",
+        "receptors"
+      ],
+      "files": [
+        {
+          "den": null,
+          "desc": "flumazenil",
+          "format": "volume",
+          "hemi": null,
+          "relpath": "source-dukart2018_desc-flumazenil_space-MNI152_res-3mm_feature.nii.gz",
+          "sha256": "7dfaf29888689ec9363dfe3bf0e6351ecf6546665115a9d1a4757a3984440413",
+          "space": "MNI152"
+        },
+        {
+          "den": null,
+          "desc": "fpcit",
+          "format": "volume",
+          "hemi": null,
+          "relpath": "source-dukart2018_desc-fpcit_space-MNI152_res-3mm_feature.nii.gz",
+          "sha256": "8e15f109683ffe57d83c7e05aacd59ff38c5a5442193650f4142eae9aae71301",
+          "space": "MNI152"
+        }
+      ]
+    },
+    "fazio2016": {
+      "Authors": [
+        "Fazio, Patrik",
+        "Schain, Martin",
+        "Varn\u00e4s, Katarina",
+        "Halldin, Christer",
+        "Farde, Lars",
+        "Varrone, Andrea"
+      ],
+      "Comments": "PET tracer binding (BPnd) to 5-HTT (serotonin transporter)",
+      "DataUseTerms": null,
+      "Demographics": {
+        "N": 10,
+        "age": "51-67"
+      },
+      "License": null,
+      "LicenseFile": "LICENSE",
+      "Name": "fazio2016",
+      "ReferencesAndLinks": [
+        "Patrik Fazio, Martin Schain, Katarina Varn\u00e4s, Christer Halldin, Lars Farde, and Andrea Varrone. Mapping the distribution of serotonin transporter in the human brainstem with high-resolution pet: validation using postmortem autoradiography data. Neuroimage, 133:313\u2013320, 2016."
+      ],
+      "RequiresAcceptance": false,
+      "SourceCommit": null,
+      "SourceRepository": null,
+      "Tags": [
+        "PET",
+        "receptors"
+      ],
+      "files": [
+        {
+          "den": null,
+          "desc": "madam",
+          "format": "volume",
+          "hemi": null,
+          "relpath": "source-fazio2016_desc-madam_space-MNI152_res-3mm_feature.nii.gz",
+          "sha256": "ea1987e80ccc285d619686400d7fb9a811622d1fe40ea8f3a6b12df56bed3dd6",
+          "space": "MNI152"
+        }
+      ]
+    },
+    "finnema2016": {
+      "Authors": [
+        "Finnema, Sjoerd J",
+        "Nabulsi, Nabeel B",
+        "Mercier, Jo\u00ebl",
+        "Lin, Shu-fei",
+        "Chen, Ming-Kai",
+        "Matuskey, David",
+        "Gallezot, Jean-Dominique",
+        "Henry, Shannan",
+        "Hannestad, Jonas",
+        "Huang, Yiyun",
+        "others"
+      ],
+      "Comments": "PET tracer binding (BPnd) to SV2A (synaptic vesicle glycoprotein 2A, a synapse marker)",
+      "DataUseTerms": null,
+      "Demographics": {
+        "N": 76,
+        "age": "48.9 +/- 18.4"
+      },
+      "License": null,
+      "LicenseFile": "LICENSE",
+      "Name": "finnema2016",
+      "ReferencesAndLinks": [
+        "Sjoerd J Finnema, Nabeel B Nabulsi, Jo\u00ebl Mercier, Shu-fei Lin, Ming-Kai Chen, David Matuskey, Jean-Dominique Gallezot, Shannan Henry, Jonas Hannestad, Yiyun Huang, and others. Kinetic evaluation and test\u2013retest reproducibility of [11c] ucb-j, a novel radioligand for positron emission tomography imaging of synaptic vesicle glycoprotein 2a in humans. Journal of Cerebral Blood Flow & Metabolism, 38(11):2041\u20132052, 2018.",
+        "Mika Naganawa, Nabeel Nabulsi, Shannan Henry, David Matuskey, Shu-Fei Lin, Lawrence Slieker, Adam J Schwarz, Nancy Kant, Cynthia Jesudason, Kevin Ruley, and others. First-in-human assessment of 11c-lsn3172176, an m1 muscarinic acetylcholine receptor pet radiotracer. Journal of Nuclear Medicine, 62(4):553\u2013560, 2021.",
+        "Justine Y Hansen, Golia Shafiei, Jacob W Vogel, Kelly Smart, Carrie E Bearden, Martine Hoogman, Barbara Franke, Daan Van Rooij, Jan Buitelaar, Carrie R McDonald, and others. Local molecular and global connectomic contributions to cross-disorder cortical abnormalities. Nature communications, 13(1):1\u201317, 2022.",
+        "Ming-Kai Chen, Adam P Mecca, Mika Naganawa, Jean-Dominique Gallezot, Takuya Toyonaga, Jayanta Mondal, Sjoerd J Finnema, Shu-fei Lin, Ryan S O\u2019Dell, Julia W McDonald, and others. Comparison of [11c] ucb-j and [18f] fdg pet in alzheimer\u2019s disease: a tracer kinetic modeling study. Journal of Cerebral Blood Flow & Metabolism, pages 0271678X211004312, 2021.",
+        "Ryan S O\u2019Dell, Adam P Mecca, Ming-Kai Chen, Mika Naganawa, Takuya Toyonaga, Yihuan Lu, Tyler A Godek, Joanna E Harris, Hugh H Bartlett, Emmie R Banks, and others. Association of a\u03b2 deposition and regional synaptic density in early alzheimer\u2019s disease: a pet imaging study with [11 c] ucb-j. Alzheimer's Research & Therapy, 13(1):1\u201312, 2021.",
+        "Kelly Smart, Heather Liu, David Matuskey, Ming-Kai Chen, Kristen Torres, Nabeel Nabulsi, David Labaree, Jim Ropchan, Ansel T Hillmer, Yiyun Huang, and others. Binding of the synaptic vesicle radiotracer [11c] ucb-j is unchanged during functional brain activation using a visual stimulation task. Journal of Cerebral Blood Flow & Metabolism, 41(5):1067\u20131079, 2021.",
+        "Julian J Weiss, Rachela Calvi, Mika Naganawa, Takuya Toyonaga, Shelli F Farhadian, Michelle Chintanaphol, Jennifer Chiarelle, Ming-Qiang Zheng, Jim Ropchan, Yiyun Huang, Robert H Pietrzak, Richard E Carson, and Serena Spudich. Preliminary in vivo evidence of reduced synaptic density in human immunodeficiency virus (hiv) despite antiretroviral therapy. Clinical Infectious Diseases, 73(8):1404\u20131411, 2021.",
+        "Rajiv Radhakrishnan, Patrick D Skosnik, Mohini Ranganathan, Mika Naganawa, Takuya Toyonaga, Sjoerd Finnema, Ansel T Hillmer, Irina Esterlis, Yiyun Huang, Nabeel Nabulsi, and others. In vivo evidence of lower synaptic vesicle density in schizophrenia. Molecular Psychiatry, pages 1\u20139, 2021.",
+        "Deepak Cyril D\u2019Souza, Jose A Cortes-Briones, Mohini Ranganathan, Halle Thurnauer, Gina Creatura, Toral Surti, Beata Planeta, Alexander Neumeister, Brian Pittman, Marc D Normandin, and others. Rapid changes in cannabinoid 1 receptor availability in cannabis-dependent male subjects after abstinence from cannabis. Biological psychiatry: cognitive neuroscience and neuroimaging, 1(1):60\u201367, 2016.",
+        "Sjoerd J Finnema, Takuya Toyonaga, Kamil Detyniecki, Ming-Kai Chen, Mark Dias, Qianyu Wang, Shu-Fei Lin, Mika Naganawa, Jean-Dominique Gallezot, Yihuan Lu, and others. Reduced synaptic vesicle protein 2a binding in temporal lobe epilepsy: a [11c] ucb-j positron emission tomography study. Epilepsia, 61(10):2183\u20132193, 2020.",
+        "Jason Bini, Daniel Holden, Kathryn Fontaine, Tim Mulnix, Yihuan Lu, David Matuskey, Jim Ropchan, Nabeel Nabulsi, Yiyun Huang, and Richard E Carson. Human adult and adolescent biodistribution and dosimetry of the synaptic vesicle glycoprotein 2a radioligand 11 c-ucb-j. EJNMMI research, 10(1):1\u20138, 2020.",
+        "Adam P Mecca, Ming-Kai Chen, Ryan S O'Dell, Mika Naganawa, Takuya Toyonaga, Tyler A Godek, Joanna E Harris, Hugh H Bartlett, Wenzhen Zhao, Nabeel B Nabulsi, and others. In vivo measurement of widespread synaptic loss in alzheimer's disease with sv2a pet. Alzheimer's & Dementia, 16(7):974\u2013982, 2020.",
+        "Sjoerd J Finnema, Samantha Rossano, Mika Naganawa, Shannan Henry, Hong Gao, Richard Pracitto, Ralph P Maguire, Jo\u00ebl Mercier, Sophie Kervyn, Jean-Marie Nicolas, and others. A single-center, open-label positron emission tomography study to evaluate brivaracetam and levetiracetam synaptic vesicle glycoprotein 2a binding in healthy volunteers. Epilepsia, 60(5):958\u2013967, 2019.",
+        "Sophie E Holmes, Dustin Scheinost, Sjoerd J Finnema, Mika Naganawa, Margaret T Davis, Nicole DellaGioia, Nabeel Nabulsi, David Matuskey, Gustavo A Angarita, Robert H Pietrzak, and others. Lower synaptic density is associated with depression severity and network alterations. Nature communications, 10(1):1\u201310, 2019.",
+        "Ming-Kai Chen, Adam P Mecca, Mika Naganawa, Sjoerd J Finnema, Takuya Toyonaga, Shu-fei Lin, Soheila Najafzadeh, Jim Ropchan, Yihuan Lu, Julia W McDonald, and others. Assessing synaptic density in alzheimer disease with synaptic vesicle glycoprotein 2a positron emission tomographic imaging. JAMA neurology, 75(10):1215\u20131224, 2018."
+      ],
+      "RequiresAcceptance": false,
+      "SourceCommit": null,
+      "SourceRepository": null,
+      "Tags": [
+        "PET"
+      ],
+      "files": [
+        {
+          "den": null,
+          "desc": "ucbj",
+          "format": "volume",
+          "hemi": null,
+          "relpath": "source-finnema2016_desc-ucbj_space-MNI152_res-1mm_feature.nii.gz",
+          "sha256": "478db28b0b55b23c408e7908a397944f50aaa2ae04a39452700c1c97167db75a",
+          "space": "MNI152"
+        }
+      ]
+    },
+    "gallezot2010": {
+      "Authors": [
+        "Gallezot, Jean-Dominique",
+        "Nabulsi, Nabeel",
+        "Neumeister, Alexander",
+        "Planeta-Wilson, Beata",
+        "Williams, Wendol A",
+        "Singhal, Tarun",
+        "Kim, Sunhee",
+        "Maguire, R Paul",
+        "McCarthy, Timothy",
+        "Frost, J James",
+        "others"
+      ],
+      "Comments": "PET tracer binding (BPnd) to 5-HT1b (serotonin receptor)",
+      "DataUseTerms": null,
+      "Demographics": {
+        "N": 23,
+        "age": "28.7 +/- 7"
+      },
+      "License": null,
+      "LicenseFile": "LICENSE",
+      "Name": "gallezot2010",
+      "ReferencesAndLinks": [
+        "Jean-Dominique Gallezot, Nabeel Nabulsi, Alexander Neumeister, Beata Planeta-Wilson, Wendol A Williams, Tarun Singhal, Sunhee Kim, R Paul Maguire, Timothy McCarthy, J James Frost, and others. Kinetic modeling of the serotonin 5-ht1b receptor radioligand [11c] p943 in humans. Journal of Cerebral Blood Flow & Metabolism, 30(1):196\u2013210, 2010.",
+        "Justine Y Hansen, Golia Shafiei, Ross D Markello, Kelly Smart, Sylvia ML Cox, Martin N\u00f8rgaard, Vincent Beliveau, Yanjun Wu, Jean-Dominique Gallezot, \u00c9tienne Aumont, and others. Mapping neurotransmitter systems to the structural and functional organization of the human neocortex. Nature neuroscience, 25(11):1569\u20131581, 2022.",
+        "James W Murrough, Shannan Henry, Jian Hu, Jean-Dominique Gallezot, Beata Planeta-Wilson, John F Neumaier, and Alexander Neumeister. Reduced ventral striatal/ventral pallidal serotonin 1b receptor binding potential in major depressive disorder. Psychopharmacology, 213(2):547\u2013553, 2011.",
+        "James W Murrough, Christoph Czermak, Shannan Henry, Nabeel Nabulsi, Jean-Dominique Gallezot, Ralitza Gueorguieva, Beata Planeta-Wilson, John H Krystal, John F Neumaier, Yiyun Huang, and others. The effect of early trauma exposure on serotonin type 1b receptor expression revealed by reduced selective radioligand binding. Archives of general psychiatry, 68(9):892\u2013900, 2011.",
+        "David Matuskey, Zubin Bhagwagar, Beata Planeta, Brian Pittman, Jean-Dominique Gallezot, Jason Chen, Jane Wanyiri, Soheila Najafzadeh, Jim Ropchan, Paul Geha, and others. Reductions in brain 5-ht1b receptor availability in primarily cocaine-dependent humans. Biological psychiatry, 76(10):816\u2013822, 2014.",
+        "Christopher Pittenger, Thomas G Adams Jr, Jean-Dominique Gallezot, Michael J Crowley, Nabeel Nabulsi, James Ropchan, Hong Gao, Stephen A Kichuk, Ryan Simpson, Eileen Billingslea, and others. Ocd is associated with an altered association between sensorimotor gating and cortical and subcortical 5-ht1b receptor binding. Journal of affective disorders, 196:87\u201396, 2016.",
+        "Aybala Saricicek, Jason Chen, Beata Planeta, Barbara Ruf, Kalyani Subramanyam, Kathleen Maloney, David Matuskey, David Labaree, Lorenz Deserno, Alexander Neumeister, and others. Test\u2013retest reliability of the novel 5-ht 1b receptor pet radioligand [11 c] p943. European journal of nuclear medicine and molecular imaging, 42(3):468\u2013477, 2015.",
+        "Stephen R Baldassarri, Eunkyung Park, Sjoerd J Finnema, Beata Planeta, Nabeel Nabulsi, Soheila Najafzadeh, Jim Ropchan, Yiyun Huang, Jonas Hannestad, Kathleen Maloney, and others. Inverse changes in raphe and cortical 5-ht1b receptor availability after acute tryptophan depletion in healthy human subjects. Synapse, 74(10):e22159, 2020."
+      ],
+      "RequiresAcceptance": false,
+      "SourceCommit": null,
+      "SourceRepository": null,
+      "Tags": [
+        "PET",
+        "receptors"
+      ],
+      "files": [
+        {
+          "den": null,
+          "desc": "p943",
+          "format": "volume",
+          "hemi": null,
+          "relpath": "source-gallezot2010_desc-p943_space-MNI152_res-1mm_feature.nii.gz",
+          "sha256": "a2578c95909ee01f50c54d46600ce5b4e5ce562072a866f3d118cea962773430",
+          "space": "MNI152"
+        }
+      ]
+    },
+    "gallezot2017": {
+      "Authors": [
+        "Gallezot, Jean-Dominique",
+        "Nabulsi, Nabeel",
+        "Neumeister, Alexander",
+        "Planeta-Wilson, Beata",
+        "Williams, Wendol A",
+        "Singhal, Tarun",
+        "Kim, Sunhee",
+        "Maguire, R Paul",
+        "McCarthy, Timothy",
+        "Frost, J James",
+        "others"
+      ],
+      "Comments": "PET tracer binding (Vt) to H3 (histamine receptor)",
+      "DataUseTerms": null,
+      "Demographics": {
+        "N": 8,
+        "age": "31.69 +/- 8.95"
+      },
+      "License": null,
+      "LicenseFile": "LICENSE",
+      "Name": "gallezot2017",
+      "ReferencesAndLinks": [
+        "Jean-Dominique Gallezot, Nabeel Nabulsi, Alexander Neumeister, Beata Planeta-Wilson, Wendol A Williams, Tarun Singhal, Sunhee Kim, R Paul Maguire, Timothy McCarthy, J James Frost, and others. Kinetic modeling of the serotonin 5-ht1b receptor radioligand [11c] p943 in humans. Journal of Cerebral Blood Flow & Metabolism, 30(1):196\u2013210, 2010.",
+        "Justine Y Hansen, Golia Shafiei, Ross D Markello, Kelly Smart, Sylvia ML Cox, Martin N\u00f8rgaard, Vincent Beliveau, Yanjun Wu, Jean-Dominique Gallezot, \u00c9tienne Aumont, and others. Mapping neurotransmitter systems to the structural and functional organization of the human neocortex. Nature neuroscience, 25(11):1569\u20131581, 2022.",
+        "Sharon Ashworth, Eugenii A Rabiner, Roger N Gunn, Christophe Plisson, Alan A Wilson, Robert A Comley, Robert YK Lai, Antony D Gee, Marc Laruelle, and Vincent J Cunningham. Evaluation of 11c-gsk189254 as a novel radioligand for the h3 receptor in humans using pet. Journal of Nuclear Medicine, 51(7):1021\u20131029, 2010."
+      ],
+      "RequiresAcceptance": false,
+      "SourceCommit": null,
+      "SourceRepository": null,
+      "Tags": [
+        "PET",
+        "receptors"
+      ],
+      "files": [
+        {
+          "den": null,
+          "desc": "gsk189254",
+          "format": "volume",
+          "hemi": null,
+          "relpath": "source-gallezot2017_desc-gsk189254_space-MNI152_res-1mm_feature.nii.gz",
+          "sha256": "b85f57bd1f6b85ee6c59917d9d28e46e4536c19ea7047617ad7eea85afda85f0",
+          "space": "MNI152"
+        }
+      ]
+    },
+    "hcps1200": {
+      "Authors": [
+        "Van Essen, David C",
+        "Smith, Stephen M",
+        "Barch, Deanna M",
+        "Behrens, Timothy EJ",
+        "Yacoub, Essa",
+        "Ugurbil, Kamil",
+        "Wu-Minn HCP Consortium",
+        "others"
+      ],
+      "Comments": "MEG alpha (8-12 Hz) power distribution from the Human Connectome Project S1200 release; MEG beta (15-29 Hz) power distribution from the Human Connectome Project S1200 release; MEG delta (2-4 Hz) power distribution from the Human Connectome Project S1200 release; MEG low gamma (30-59 Hz) power distribution from the Human Connectome Project S1200 release; MEG high gamma (60-90 Hz) power distribution from the Human Connectome Project S1200 release; MEG theta (5-7 Hz) power distribution from the Human Connectome Project S1200 release; MEG intrinsic timescale from the Human Connectome Project S1200 release; MRI T1w/T2w ratio from the Human Connectome Project S1200 release; MRI cortical thickness from the Human Connectome Project S1200 release",
+      "DataUseTerms": null,
+      "Demographics": {
+        "N": 33,
+        "age": "22-35"
+      },
+      "License": null,
+      "LicenseFile": "LICENSE",
+      "Name": "hcps1200",
+      "ReferencesAndLinks": [
+        "David C Van Essen, Stephen M Smith, Deanna M Barch, Timothy EJ Behrens, Essa Yacoub, Kamil Ugurbil, Wu-Minn HCP Consortium, and others. The wu-minn human connectome project: an overview. Neuroimage, 80:62\u201379, 2013.",
+        "Golia Shafiei, Sylvain Baillet, and Bratislav Misic. Human electromagnetic and haemodynamic networks systematically converge in unimodal cortex and diverge in transmodal cortex. PLoS biology, 20(8):e3001735, 2022.",
+        "Matthew F Glasser, Timothy S Coalson, Emma C Robinson, Carl D Hacker, John Harwell, Essa Yacoub, Kamil Ugurbil, Jesper Andersson, Christian F Beckmann, Mark Jenkinson, and others. A multi-modal parcellation of human cerebral cortex. Nature, 536(7615):171\u2013178, 2016."
+      ],
+      "RequiresAcceptance": false,
+      "SourceCommit": null,
+      "SourceRepository": null,
+      "Tags": [
+        "MEG",
+        "MRI",
+        "functional",
+        "structural"
+      ],
+      "files": [
+        {
+          "den": "4k",
+          "desc": "megalpha",
+          "format": "surface",
+          "hemi": "L",
+          "relpath": "source-hcps1200_desc-megalpha_space-fsLR_den-4k_hemi-L_feature.func.gii",
+          "sha256": "637680180b56a67203149d084c1553f785557a9b9ab2f67b1fb8bf01bfb12699",
+          "space": "fsLR"
+        },
+        {
+          "den": "4k",
+          "desc": "megalpha",
+          "format": "surface",
+          "hemi": "R",
+          "relpath": "source-hcps1200_desc-megalpha_space-fsLR_den-4k_hemi-R_feature.func.gii",
+          "sha256": "3b9ec73a306cff94f65b657fddb37f111698df0c991df80d1a96353971d24e51",
+          "space": "fsLR"
+        },
+        {
+          "den": "4k",
+          "desc": "megbeta",
+          "format": "surface",
+          "hemi": "L",
+          "relpath": "source-hcps1200_desc-megbeta_space-fsLR_den-4k_hemi-L_feature.func.gii",
+          "sha256": "fd069a373ab247b847575de832217ad716d104e46499b24f6d25291ef9c13df8",
+          "space": "fsLR"
+        },
+        {
+          "den": "4k",
+          "desc": "megbeta",
+          "format": "surface",
+          "hemi": "R",
+          "relpath": "source-hcps1200_desc-megbeta_space-fsLR_den-4k_hemi-R_feature.func.gii",
+          "sha256": "81fc0db952d9107fa387015ef1b754bca1c13e8339e95e0e5453d6858827e9b4",
+          "space": "fsLR"
+        },
+        {
+          "den": "4k",
+          "desc": "megdelta",
+          "format": "surface",
+          "hemi": "L",
+          "relpath": "source-hcps1200_desc-megdelta_space-fsLR_den-4k_hemi-L_feature.func.gii",
+          "sha256": "5e964ee31722ae53d6e10f912c1e3939b50d3317f618ba826dee3e80d7bf3b47",
+          "space": "fsLR"
+        },
+        {
+          "den": "4k",
+          "desc": "megdelta",
+          "format": "surface",
+          "hemi": "R",
+          "relpath": "source-hcps1200_desc-megdelta_space-fsLR_den-4k_hemi-R_feature.func.gii",
+          "sha256": "9e7b22e6a7e940af192abca431bd59fdbceef49b31ed867910328de4640e6c6d",
+          "space": "fsLR"
+        },
+        {
+          "den": "4k",
+          "desc": "meggamma1",
+          "format": "surface",
+          "hemi": "L",
+          "relpath": "source-hcps1200_desc-meggamma1_space-fsLR_den-4k_hemi-L_feature.func.gii",
+          "sha256": "34881dfe0206d63011f0c0d3debbaa7820afaf3f2602cc4ea79595526c8249e5",
+          "space": "fsLR"
+        },
+        {
+          "den": "4k",
+          "desc": "meggamma1",
+          "format": "surface",
+          "hemi": "R",
+          "relpath": "source-hcps1200_desc-meggamma1_space-fsLR_den-4k_hemi-R_feature.func.gii",
+          "sha256": "b6e922d963e751e4c9509b6cfe545b9e5a181c8c90e5892b0063d23b6d1d4c24",
+          "space": "fsLR"
+        },
+        {
+          "den": "4k",
+          "desc": "meggamma2",
+          "format": "surface",
+          "hemi": "L",
+          "relpath": "source-hcps1200_desc-meggamma2_space-fsLR_den-4k_hemi-L_feature.func.gii",
+          "sha256": "d0780681c4e6e46930039ce2b0528ff812dfbbdd838e96ef65697d8b08a520c8",
+          "space": "fsLR"
+        },
+        {
+          "den": "4k",
+          "desc": "meggamma2",
+          "format": "surface",
+          "hemi": "R",
+          "relpath": "source-hcps1200_desc-meggamma2_space-fsLR_den-4k_hemi-R_feature.func.gii",
+          "sha256": "aa13cc76753f46bdb7bf3ee0c1c46942f10154c7220520da8df52e97d7562713",
+          "space": "fsLR"
+        },
+        {
+          "den": "4k",
+          "desc": "megtheta",
+          "format": "surface",
+          "hemi": "L",
+          "relpath": "source-hcps1200_desc-megtheta_space-fsLR_den-4k_hemi-L_feature.func.gii",
+          "sha256": "44df28ab6ebc6bce5a90089ba52bc763099efea90a378de52b26a160c4dfa9b8",
+          "space": "fsLR"
+        },
+        {
+          "den": "4k",
+          "desc": "megtheta",
+          "format": "surface",
+          "hemi": "R",
+          "relpath": "source-hcps1200_desc-megtheta_space-fsLR_den-4k_hemi-R_feature.func.gii",
+          "sha256": "4feff2a0446d1d2b2f3d874bae6ea067d35622bf3e33ffe42f7b7498edc6766c",
+          "space": "fsLR"
+        },
+        {
+          "den": "4k",
+          "desc": "megtimescale",
+          "format": "surface",
+          "hemi": "L",
+          "relpath": "source-hcps1200_desc-megtimescale_space-fsLR_den-4k_hemi-L_feature.func.gii",
+          "sha256": "e467a4495d41ea52766326fa10b5c109d560c753da5d6911dfb06e141c3f4504",
+          "space": "fsLR"
+        },
+        {
+          "den": "4k",
+          "desc": "megtimescale",
+          "format": "surface",
+          "hemi": "R",
+          "relpath": "source-hcps1200_desc-megtimescale_space-fsLR_den-4k_hemi-R_feature.func.gii",
+          "sha256": "b2fe87558a841e7fe4c4a2571bac5bdf6ab35721f620f4f2420d09df1ab54a72",
+          "space": "fsLR"
+        },
+        {
+          "den": "32k",
+          "desc": "myelinmap",
+          "format": "surface",
+          "hemi": "L",
+          "relpath": "source-hcps1200_desc-myelinmap_space-fsLR_den-32k_hemi-L_feature.func.gii",
+          "sha256": "841fb4085b9030d399ebe56170ab694e1c2b45ae19881eea42c15e80e9cf3e72",
+          "space": "fsLR"
+        },
+        {
+          "den": "32k",
+          "desc": "myelinmap",
+          "format": "surface",
+          "hemi": "R",
+          "relpath": "source-hcps1200_desc-myelinmap_space-fsLR_den-32k_hemi-R_feature.func.gii",
+          "sha256": "4d50792111e5131931f0c7dcff072f111923d0fe02de993f441e513c98fe25b2",
+          "space": "fsLR"
+        },
+        {
+          "den": "32k",
+          "desc": "thickness",
+          "format": "surface",
+          "hemi": "L",
+          "relpath": "source-hcps1200_desc-thickness_space-fsLR_den-32k_hemi-L_feature.func.gii",
+          "sha256": "6857a149467aac81ca49023eabec78888c0e8ff743944b8172d70d73e3d74fce",
+          "space": "fsLR"
+        },
+        {
+          "den": "32k",
+          "desc": "thickness",
+          "format": "surface",
+          "hemi": "R",
+          "relpath": "source-hcps1200_desc-thickness_space-fsLR_den-32k_hemi-R_feature.func.gii",
+          "sha256": "cc2c9189458161229cfbd9b3b86404c59625b7a7aa73b4c6b43cf85d6cde5871",
+          "space": "fsLR"
+        }
+      ]
+    },
+    "hesse2017": {
+      "Authors": [
+        "Hesse, Swen",
+        "Becker, Georg-Alexander",
+        "Rullmann, Michael",
+        "Bresch, Anke",
+        "Luthardt, Julia",
+        "Hankir, Mohammed K",
+        "Zientek, Franziska",
+        "Rei\u00dfig, Georg",
+        "Patt, Marianne",
+        "Arelin, Katrin",
+        "others"
+      ],
+      "Comments": "PET tracer binding (BPnd) to NET (norepinephrine transporter)",
+      "DataUseTerms": null,
+      "Demographics": {
+        "N": 10,
+        "age": "33.3 (mean)"
+      },
+      "License": null,
+      "LicenseFile": "LICENSE",
+      "Name": "hesse2017",
+      "ReferencesAndLinks": [
+        "Swen Hesse, Georg-Alexander Becker, Michael Rullmann, Anke Bresch, Julia Luthardt, Mohammed K Hankir, Franziska Zientek, Georg Rei\u00dfig, Marianne Patt, Katrin Arelin, and others. Central noradrenaline transporter availability in highly obese, non-depressed individuals. European journal of nuclear medicine and molecular imaging, 44(6):1056\u20131064, 2017."
+      ],
+      "RequiresAcceptance": false,
+      "SourceCommit": null,
+      "SourceRepository": null,
+      "Tags": [
+        "PET",
+        "receptors"
+      ],
+      "files": [
+        {
+          "den": null,
+          "desc": "methylreboxetine",
+          "format": "volume",
+          "hemi": null,
+          "relpath": "source-hesse2017_desc-methylreboxetine_space-MNI152_res-3mm_feature.nii.gz",
+          "sha256": "31b54ad208cd93c574aa5c6df4155399c552812ef6a74a2320577a1906a03aa6",
+          "space": "MNI152"
+        }
+      ]
+    },
+    "hill2010": {
+      "Authors": [
+        "Hill, Jason",
+        "Inder, Terrie",
+        "Neil, Jeffrey",
+        "Dierker, Donna",
+        "Harwell, John",
+        "Van Essen, David"
+      ],
+      "Comments": "Developmental cortical expansion; Evolutionary cortical expansion",
+      "DataUseTerms": null,
+      "Demographics": {
+        "N": null,
+        "age": null
+      },
+      "License": null,
+      "LicenseFile": "LICENSE",
+      "Name": "hill2010",
+      "ReferencesAndLinks": [
+        "Jason Hill, Terrie Inder, Jeffrey Neil, Donna Dierker, John Harwell, and David Van Essen. Similar patterns of cortical expansion during human development and evolution. Proceedings of the National Academy of Sciences, 107(29):13135\u201313140, 2010."
+      ],
+      "RequiresAcceptance": false,
+      "SourceCommit": null,
+      "SourceRepository": null,
+      "Tags": [
+        "MRI",
+        "structural"
+      ],
+      "files": [
+        {
+          "den": "164k",
+          "desc": "devexp",
+          "format": "surface",
+          "hemi": "R",
+          "relpath": "source-hill2010_desc-devexp_space-fsLR_den-164k_hemi-R_feature.func.gii",
+          "sha256": "1e79f0532bec2af247b9a2021dcc68aceb163230689297196c355f99d93a643c",
+          "space": "fsLR"
+        },
+        {
+          "den": "164k",
+          "desc": "evoexp",
+          "format": "surface",
+          "hemi": "R",
+          "relpath": "source-hill2010_desc-evoexp_space-fsLR_den-164k_hemi-R_feature.func.gii",
+          "sha256": "cf4f953e4a4e1a22878fa6d066664e763b2a1e7d3ec3ccdd92f6b4f9bf21377c",
+          "space": "fsLR"
+        }
+      ]
+    },
+    "hillmer2016": {
+      "Authors": [
+        "Hillmer, Ansel T",
+        "Esterlis, I",
+        "Gallezot, Jean-Dominique",
+        "Bois, F",
+        "Zheng, Ming-Qiang",
+        "Nabulsi, Nabeel",
+        "Lin, Shu-Fei",
+        "Papke, RL",
+        "Huang, Yiyun",
+        "Sabri, Osama",
+        "others"
+      ],
+      "Comments": "PET tracer binding (Vt) to a4b2 (acetylcholine receptor)",
+      "DataUseTerms": null,
+      "Demographics": {
+        "N": 30,
+        "age": "33.50 +/- 10.71"
+      },
+      "License": null,
+      "LicenseFile": "LICENSE",
+      "Name": "hillmer2016",
+      "ReferencesAndLinks": [
+        "Ansel T Hillmer, I Esterlis, Jean-Dominique Gallezot, F Bois, Ming-Qiang Zheng, Nabeel Nabulsi, Shu-Fei Lin, RL Papke, Yiyun Huang, Osama Sabri, and others. Imaging of cerebral \u03b14\u03b22* nicotinic acetylcholine receptors with (-)-[18f] flubatine pet: implementation of bolus plus constant infusion and sensitivity to acetylcholine in human brain. Neuroimage, 141:71\u201380, 2016.",
+        "Justine Y Hansen, Golia Shafiei, Ross D Markello, Kelly Smart, Sylvia ML Cox, Martin N\u00f8rgaard, Vincent Beliveau, Yanjun Wu, Jean-Dominique Gallezot, \u00c9tienne Aumont, and others. Mapping neurotransmitter systems to the structural and functional organization of the human neocortex. Nature neuroscience, 25(11):1569\u20131581, 2022.",
+        "Stephen R Baldassarri, Ansel T Hillmer, Jon Mikael Anderson, Peter Jatlow, Nabeel Nabulsi, David Labaree, Kelly P Cosgrove, Stephanie S O\u2019Malley, Thomas Eissenberg, Suchitra Krishnan-Sarin, and others. Use of electronic cigarettes leads to significant beta2-nicotinic acetylcholine receptor occupancy: evidence from a pet imaging study. Nicotine and Tobacco Research, 20(4):425\u2013433, 2018."
+      ],
+      "RequiresAcceptance": false,
+      "SourceCommit": null,
+      "SourceRepository": null,
+      "Tags": [
+        "PET",
+        "receptors"
+      ],
+      "files": [
+        {
+          "den": null,
+          "desc": "flubatine",
+          "format": "volume",
+          "hemi": null,
+          "relpath": "source-hillmer2016_desc-flubatine_space-MNI152_res-1mm_feature.nii.gz",
+          "sha256": "68bf7a2539069a96a1afa26139d1af2b82d5838744733a3fcc8e7d5c77c63af1",
+          "space": "MNI152"
+        }
+      ]
+    },
+    "hypercoil": {
+      "Authors": [
+        "Rastko Ciric"
+      ],
+      "Comments": null,
+      "DataUseTerms": null,
+      "Demographics": null,
+      "License": "Apache 2.0",
+      "LicenseFile": "LICENSE",
+      "Name": "hypercoil",
+      "ReferencesAndLinks": [
+        "https://github.com/hypercoil/hyve"
+      ],
+      "RequiresAcceptance": false,
+      "SourceCommit": "5928f87fc6808cb81d5b59ae4a69327d3e4d9c45",
+      "SourceRepository": "https://github.com/hypercoil/hyve",
+      "Tags": null,
+      "files": [
+        {
+          "den": "32k",
+          "desc": "modal",
+          "format": "surface",
+          "hemi": "L",
+          "relpath": "source-hypercoil_desc-modal_space-fsLR_den-32k_hemi-L_rgba.gii",
+          "sha256": "ac9b6503985116b8737903e49a71f138a4a9d435cfe9c3d6e705751f952c6284",
+          "space": "fsLR"
+        },
+        {
+          "den": "32k",
+          "desc": "modal",
+          "format": "surface",
+          "hemi": "R",
+          "relpath": "source-hypercoil_desc-modal_space-fsLR_den-32k_hemi-R_rgba.gii",
+          "sha256": "f6ce702de9267438c56ba9dcf704654a933ffa63de8d575b1910e60e862109ae",
+          "space": "fsLR"
+        },
+        {
+          "den": "41k",
+          "desc": "modal",
+          "format": "surface",
+          "hemi": "L",
+          "relpath": "source-hypercoil_desc-modal_space-fsaverage_den-41k_hemi-L_rgba.gii",
+          "sha256": "59c74ad7213b7911941d174d1758b675ed841e20eaaaa79d1ccb534b9a1182d1",
+          "space": "fsaverage"
+        },
+        {
+          "den": "41k",
+          "desc": "modal",
+          "format": "surface",
+          "hemi": "R",
+          "relpath": "source-hypercoil_desc-modal_space-fsaverage_den-41k_hemi-R_rgba.gii",
+          "sha256": "87985558b41c7d94d728fdb3c7aa795ac3fcee02c9d2114f5c496259e0afd341",
+          "space": "fsaverage"
+        },
+        {
+          "den": "32k",
+          "desc": "network",
+          "format": "surface",
+          "hemi": "L",
+          "relpath": "source-hypercoil_desc-network_space-fsLR_den-32k_hemi-L_rgba.gii",
+          "sha256": "bb63f7357f7ee87a0e4d3be2ee179db1dde330bf845c4a9c9bb3d88d72c2f344",
+          "space": "fsLR"
+        },
+        {
+          "den": "32k",
+          "desc": "network",
+          "format": "surface",
+          "hemi": "R",
+          "relpath": "source-hypercoil_desc-network_space-fsLR_den-32k_hemi-R_rgba.gii",
+          "sha256": "7eb8e8aa24ba36f8aece303954c696e562653be47b60aeb1d8f954d619cdc590",
+          "space": "fsLR"
+        },
+        {
+          "den": "41k",
+          "desc": "network",
+          "format": "surface",
+          "hemi": "L",
+          "relpath": "source-hypercoil_desc-network_space-fsaverage_den-41k_hemi-L_rgba.gii",
+          "sha256": "6da6e83e114adb8ebf6c13b5bb97a3163c328a73263dc1e3d39090a6d8f7e381",
+          "space": "fsaverage"
+        },
+        {
+          "den": "41k",
+          "desc": "network",
+          "format": "surface",
+          "hemi": "R",
+          "relpath": "source-hypercoil_desc-network_space-fsaverage_den-41k_hemi-R_rgba.gii",
+          "sha256": "2b4ef5488cfbbe9199c4883ddb565a906e1a70b65e740e6cf8bfa16de6009c32",
+          "space": "fsaverage"
+        }
+      ]
+    },
+    "jaworska2020": {
+      "Authors": [
+        "Jaworska, Natalia",
+        "Cox, Sylvia ML",
+        "Tippler, Maria",
+        "Castellanos-Ryan, Natalie",
+        "Benkelfat, Chawki",
+        "Parent, Sophie",
+        "Dagher, Alain",
+        "Vitaro, Frank",
+        "Boivin, Michel",
+        "Pihl, Robert O",
+        "others"
+      ],
+      "Comments": "PET tracer binding (BPnd) to D2 (dopamine receptor)",
+      "DataUseTerms": null,
+      "Demographics": {
+        "N": 49,
+        "age": "18.41 +/- 0.57"
+      },
+      "License": null,
+      "LicenseFile": "LICENSE",
+      "Name": "jaworska2020",
+      "ReferencesAndLinks": [
+        "Natalia Jaworska, Sylvia ML Cox, Maria Tippler, Natalie Castellanos-Ryan, Chawki Benkelfat, Sophie Parent, Alain Dagher, Frank Vitaro, Michel Boivin, Robert O Pihl, and others. Extra-striatal d 2/3 receptor availability in youth at risk for addiction. Neuropsychopharmacology, 45(9):1498\u20131505, 2020.",
+        "Justine Y Hansen, Golia Shafiei, Ross D Markello, Kelly Smart, Sylvia ML Cox, Martin N\u00f8rgaard, Vincent Beliveau, Yanjun Wu, Jean-Dominique Gallezot, \u00c9tienne Aumont, and others. Mapping neurotransmitter systems to the structural and functional organization of the human neocortex. Nature neuroscience, 25(11):1569\u20131581, 2022."
+      ],
+      "RequiresAcceptance": false,
+      "SourceCommit": null,
+      "SourceRepository": null,
+      "Tags": [
+        "PET",
+        "receptors"
+      ],
+      "files": [
+        {
+          "den": null,
+          "desc": "fallypride",
+          "format": "volume",
+          "hemi": null,
+          "relpath": "source-jaworska2020_desc-fallypride_space-MNI152_res-1mm_feature.nii.gz",
+          "sha256": "3777c9924af8c549395b3f339fc6008c5a8cd8509e2c31b779746137057d9da7",
+          "space": "MNI152"
+        }
+      ]
+    },
+    "kaller2017": {
+      "Authors": [
+        "Kaller, Simon",
+        "Rullmann, Michael",
+        "Patt, Marianne",
+        "Becker, Georg-Alexander",
+        "Luthardt, Julia",
+        "Girbardt, Johanna",
+        "Meyer, Philipp M",
+        "Werner, Peter",
+        "Barthel, Henryk",
+        "Bresch, Anke",
+        "others"
+      ],
+      "Comments": "PET tracer binding (BPnd) to D1 (dopamine receptor)",
+      "DataUseTerms": null,
+      "Demographics": {
+        "N": 13,
+        "age": "33 +/- 13"
+      },
+      "License": null,
+      "LicenseFile": "LICENSE",
+      "Name": "kaller2017",
+      "ReferencesAndLinks": [
+        "Simon Kaller, Michael Rullmann, Marianne Patt, Georg-Alexander Becker, Julia Luthardt, Johanna Girbardt, Philipp M Meyer, Peter Werner, Henryk Barthel, Anke Bresch, and others. Test\u2013retest measurements of dopamine d 1-type receptors using simultaneous pet/mri imaging. European journal of nuclear medicine and molecular imaging, 44(6):1025\u20131032, 2017."
+      ],
+      "RequiresAcceptance": false,
+      "SourceCommit": null,
+      "SourceRepository": null,
+      "Tags": [
+        "PET",
+        "receptors"
+      ],
+      "files": [
+        {
+          "den": null,
+          "desc": "sch23390",
+          "format": "volume",
+          "hemi": null,
+          "relpath": "source-kaller2017_desc-sch23390_space-MNI152_res-3mm_feature.nii.gz",
+          "sha256": "fe069a4be688a91ad0799b784f3cf358f658d2b92ace105f1daeac5c7c169737",
+          "space": "MNI152"
+        }
+      ]
+    },
+    "kantonen2020": {
+      "Authors": [
+        "Kantonen, Tatu",
+        "Karjalainen, Tomi",
+        "Isoj\u00e4rvi, Janne",
+        "Nuutila, Pirjo",
+        "Tuisku, Jouni",
+        "Rinne, Juha",
+        "Hietala, Jarmo",
+        "Kaasinen, Valtteri",
+        "Kalliokoski, Kari",
+        "Scheinin, Harry",
+        "others"
+      ],
+      "Comments": "PET tracer binding (BPnd) to MOR (mu-opioid receptor)",
+      "DataUseTerms": null,
+      "Demographics": {
+        "N": 204,
+        "age": "32.3 +/- 10.8"
+      },
+      "License": null,
+      "LicenseFile": "LICENSE",
+      "Name": "kantonen2020",
+      "ReferencesAndLinks": [
+        "Tatu Kantonen, Tomi Karjalainen, Janne Isoj\u00e4rvi, Pirjo Nuutila, Jouni Tuisku, Juha Rinne, Jarmo Hietala, Valtteri Kaasinen, Kari Kalliokoski, Harry Scheinin, and others. Interindividual variability and lateralization of \u00b5-opioid receptors in the human brain. NeuroImage, 217:116922, 2020."
+      ],
+      "RequiresAcceptance": false,
+      "SourceCommit": null,
+      "SourceRepository": null,
+      "Tags": [
+        "PET",
+        "receptors"
+      ],
+      "files": [
+        {
+          "den": null,
+          "desc": "carfentanil",
+          "format": "volume",
+          "hemi": null,
+          "relpath": "source-kantonen2020_desc-carfentanil_space-MNI152_res-3mm_feature.nii.gz",
+          "sha256": "3cc7e704beba2812cdd7362cff62352770fb3d87d7a7339cb9f8f24ccea2f485",
+          "space": "MNI152"
+        }
+      ]
+    },
+    "laurikainen2018": {
+      "Authors": [
+        "Laurikainen, Heikki",
+        "Tuominen, Lauri",
+        "Tikka, Maria",
+        "Merisaari, Harri",
+        "Armio, Reetta-Liina",
+        "Sormunen, Elina",
+        "Borgan, Faith",
+        "Veronese, Mattia",
+        "Howes, Oliver",
+        "Haaparanta-Solin, Merja",
+        "others"
+      ],
+      "Comments": "PET tracer binding (Vt) to CB1 (cannabinoid receptor)",
+      "DataUseTerms": null,
+      "Demographics": {
+        "N": 22,
+        "age": "27.5 +/- 8.05"
+      },
+      "License": null,
+      "LicenseFile": "LICENSE",
+      "Name": "laurikainen2018",
+      "ReferencesAndLinks": [
+        "Heikki Laurikainen, Lauri Tuominen, Maria Tikka, Harri Merisaari, Reetta-Liina Armio, Elina Sormunen, Faith Borgan, Mattia Veronese, Oliver Howes, Merja Haaparanta-Solin, and others. Sex difference in brain cb1 receptor availability in man. Neuroimage, 184:834\u2013842, 2019."
+      ],
+      "RequiresAcceptance": false,
+      "SourceCommit": null,
+      "SourceRepository": null,
+      "Tags": [
+        "PET",
+        "receptors"
+      ],
+      "files": [
+        {
+          "den": null,
+          "desc": "fmpepd2",
+          "format": "volume",
+          "hemi": null,
+          "relpath": "source-laurikainen2018_desc-fmpepd2_space-MNI152_res-1mm_feature.nii.gz",
+          "sha256": "39a70a39eca869ab081219dc442d6fb0f1c4eff3ebbe500f18f2d42dc41d6aad",
+          "space": "MNI152"
+        }
+      ]
+    },
+    "margulies2016": {
+      "Authors": [
+        "Margulies, Daniel S",
+        "Ghosh, Satrajit S",
+        "Goulas, Alexandros",
+        "Falkiewicz, Marcel",
+        "Huntenburg, Julia M",
+        "Langs, Georg",
+        "Bezgin, Gleb",
+        "Eickhoff, Simon B",
+        "Castellanos, F Xavier",
+        "Petrides, Michael",
+        "others"
+      ],
+      "Comments": "Diffusion map embedding gradient 1 of group-averaged functional connectivity; Diffusion map embedding gradient 2 of group-averaged functional connectivity; Diffusion map embedding gradient 3 of group-averaged functional connectivity; Diffusion map embedding gradient 4 of group-averaged functional connectivity; Diffusion map embedding gradient 5 of group-averaged functional connectivity; Diffusion map embedding gradient 6 of group-averaged functional connectivity; Diffusion map embedding gradient 7 of group-averaged functional connectivity; Diffusion map embedding gradient 8 of group-averaged functional connectivity; Diffusion map embedding gradient 9 of group-averaged functional connectivity; Diffusion map embedding gradient 10 of group-averaged functional connectivity",
+      "DataUseTerms": null,
+      "Demographics": {
+        "N": 820,
+        "age": null
+      },
+      "License": null,
+      "LicenseFile": "LICENSE",
+      "Name": "margulies2016",
+      "ReferencesAndLinks": [
+        "Daniel S Margulies, Satrajit S Ghosh, Alexandros Goulas, Marcel Falkiewicz, Julia M Huntenburg, Georg Langs, Gleb Bezgin, Simon B Eickhoff, F Xavier Castellanos, Michael Petrides, and others. Situating the default-mode network along a principal gradient of macroscale cortical organization. Proc Natl Acad Sci USA, 113(44):12574\u201312579, 2016."
+      ],
+      "RequiresAcceptance": false,
+      "SourceCommit": null,
+      "SourceRepository": null,
+      "Tags": [
+        "MRI",
+        "fMRI",
+        "functional"
+      ],
+      "files": [
+        {
+          "den": "32k",
+          "desc": "fcgradient01",
+          "format": "surface",
+          "hemi": "L",
+          "relpath": "source-margulies2016_desc-fcgradient01_space-fsLR_den-32k_hemi-L_feature.func.gii",
+          "sha256": "0874d25a73db8845c780f89549b758c8dd8d4956acc68be5878a5a659e477c9a",
+          "space": "fsLR"
+        },
+        {
+          "den": "32k",
+          "desc": "fcgradient01",
+          "format": "surface",
+          "hemi": "R",
+          "relpath": "source-margulies2016_desc-fcgradient01_space-fsLR_den-32k_hemi-R_feature.func.gii",
+          "sha256": "b229aecd63235f26e5f7ca23115399f096c645f6abb525a213d4582f6856173c",
+          "space": "fsLR"
+        },
+        {
+          "den": "32k",
+          "desc": "fcgradient02",
+          "format": "surface",
+          "hemi": "L",
+          "relpath": "source-margulies2016_desc-fcgradient02_space-fsLR_den-32k_hemi-L_feature.func.gii",
+          "sha256": "87075d95f2a8c3f700d8f69a226892d520f6a3d37056a456fe3574fa29a1f3d8",
+          "space": "fsLR"
+        },
+        {
+          "den": "32k",
+          "desc": "fcgradient02",
+          "format": "surface",
+          "hemi": "R",
+          "relpath": "source-margulies2016_desc-fcgradient02_space-fsLR_den-32k_hemi-R_feature.func.gii",
+          "sha256": "a6b9320cc2e7baa107e5808e95512f3a69d25cb4b3e3444a09cce7670ba86945",
+          "space": "fsLR"
+        },
+        {
+          "den": "32k",
+          "desc": "fcgradient03",
+          "format": "surface",
+          "hemi": "L",
+          "relpath": "source-margulies2016_desc-fcgradient03_space-fsLR_den-32k_hemi-L_feature.func.gii",
+          "sha256": "1e136080c177a5b4f8d5908e1a15056f359ec1528668822f5a857245206db681",
+          "space": "fsLR"
+        },
+        {
+          "den": "32k",
+          "desc": "fcgradient03",
+          "format": "surface",
+          "hemi": "R",
+          "relpath": "source-margulies2016_desc-fcgradient03_space-fsLR_den-32k_hemi-R_feature.func.gii",
+          "sha256": "9b48155a714d9f544b8b5536bb40d542b679dd698ac6441414f866cdeb3cacd2",
+          "space": "fsLR"
+        },
+        {
+          "den": "32k",
+          "desc": "fcgradient04",
+          "format": "surface",
+          "hemi": "L",
+          "relpath": "source-margulies2016_desc-fcgradient04_space-fsLR_den-32k_hemi-L_feature.func.gii",
+          "sha256": "65dc77f2c551aec5319d7fb8696f782f55c97c2bad849e272585fcbfd1c17162",
+          "space": "fsLR"
+        },
+        {
+          "den": "32k",
+          "desc": "fcgradient04",
+          "format": "surface",
+          "hemi": "R",
+          "relpath": "source-margulies2016_desc-fcgradient04_space-fsLR_den-32k_hemi-R_feature.func.gii",
+          "sha256": "5413c40b9c5febdf1be398b64fcac9c0fcd4b4a4745aa098fa513c9f71cfea08",
+          "space": "fsLR"
+        },
+        {
+          "den": "32k",
+          "desc": "fcgradient05",
+          "format": "surface",
+          "hemi": "L",
+          "relpath": "source-margulies2016_desc-fcgradient05_space-fsLR_den-32k_hemi-L_feature.func.gii",
+          "sha256": "d0fa8a2546140279600f2c0a9de7e4a2c60941d0f16dc10734b44c9e097376f7",
+          "space": "fsLR"
+        },
+        {
+          "den": "32k",
+          "desc": "fcgradient05",
+          "format": "surface",
+          "hemi": "R",
+          "relpath": "source-margulies2016_desc-fcgradient05_space-fsLR_den-32k_hemi-R_feature.func.gii",
+          "sha256": "a7ea5ebfe84d4b56b709297ac67d69462a08e7d2cc0b6cc061a3a66172b3f24e",
+          "space": "fsLR"
+        },
+        {
+          "den": "32k",
+          "desc": "fcgradient06",
+          "format": "surface",
+          "hemi": "L",
+          "relpath": "source-margulies2016_desc-fcgradient06_space-fsLR_den-32k_hemi-L_feature.func.gii",
+          "sha256": "1b3b2b29942022417abf22dfd538a9340d0dac263142444087aeec20b98ab531",
+          "space": "fsLR"
+        },
+        {
+          "den": "32k",
+          "desc": "fcgradient06",
+          "format": "surface",
+          "hemi": "R",
+          "relpath": "source-margulies2016_desc-fcgradient06_space-fsLR_den-32k_hemi-R_feature.func.gii",
+          "sha256": "0f0a9a69719a74751b202f626be39848cc6b8f10fab6fb4ab68127014b665fd2",
+          "space": "fsLR"
+        },
+        {
+          "den": "32k",
+          "desc": "fcgradient07",
+          "format": "surface",
+          "hemi": "L",
+          "relpath": "source-margulies2016_desc-fcgradient07_space-fsLR_den-32k_hemi-L_feature.func.gii",
+          "sha256": "933fdd3d63774b4ec9480db6532abb9e12eefbb639b0e84e024e1e9ea349465e",
+          "space": "fsLR"
+        },
+        {
+          "den": "32k",
+          "desc": "fcgradient07",
+          "format": "surface",
+          "hemi": "R",
+          "relpath": "source-margulies2016_desc-fcgradient07_space-fsLR_den-32k_hemi-R_feature.func.gii",
+          "sha256": "22bc02e70bd804eee3f93e33354e13eceba27e1dd2dc7154d2539558e0696329",
+          "space": "fsLR"
+        },
+        {
+          "den": "32k",
+          "desc": "fcgradient08",
+          "format": "surface",
+          "hemi": "L",
+          "relpath": "source-margulies2016_desc-fcgradient08_space-fsLR_den-32k_hemi-L_feature.func.gii",
+          "sha256": "a68f27ad81689e68d8057e7ca9cb5b55e6dbbf6cec0772c4c4c8fd81fbfeaffc",
+          "space": "fsLR"
+        },
+        {
+          "den": "32k",
+          "desc": "fcgradient08",
+          "format": "surface",
+          "hemi": "R",
+          "relpath": "source-margulies2016_desc-fcgradient08_space-fsLR_den-32k_hemi-R_feature.func.gii",
+          "sha256": "a92250098516d001945ea1e115e3543852b5e4255722513205b9ab013b5bb35e",
+          "space": "fsLR"
+        },
+        {
+          "den": "32k",
+          "desc": "fcgradient09",
+          "format": "surface",
+          "hemi": "L",
+          "relpath": "source-margulies2016_desc-fcgradient09_space-fsLR_den-32k_hemi-L_feature.func.gii",
+          "sha256": "85f6cd8d21125cca51a377ec58833646bff8161b2526cff6f2c6979d763edeaf",
+          "space": "fsLR"
+        },
+        {
+          "den": "32k",
+          "desc": "fcgradient09",
+          "format": "surface",
+          "hemi": "R",
+          "relpath": "source-margulies2016_desc-fcgradient09_space-fsLR_den-32k_hemi-R_feature.func.gii",
+          "sha256": "d79988a2b1dd50bb0277da65c865b44de18da5b92cc1602b1e7904658ef84399",
+          "space": "fsLR"
+        },
+        {
+          "den": "32k",
+          "desc": "fcgradient10",
+          "format": "surface",
+          "hemi": "L",
+          "relpath": "source-margulies2016_desc-fcgradient10_space-fsLR_den-32k_hemi-L_feature.func.gii",
+          "sha256": "2c76e4d957f5e6e49258fe54ce82060dc5ab2a0b8fc800eff4afd4c48511316f",
+          "space": "fsLR"
+        },
+        {
+          "den": "32k",
+          "desc": "fcgradient10",
+          "format": "surface",
+          "hemi": "R",
+          "relpath": "source-margulies2016_desc-fcgradient10_space-fsLR_den-32k_hemi-R_feature.func.gii",
+          "sha256": "9b8d609acd162374805d54ba6cfd2ff01f31b3eaeab449c12e18823a288b34a9",
+          "space": "fsLR"
+        }
+      ]
+    },
+    "mueller2013": {
+      "Authors": [
+        "Mueller, Sophia",
+        "Wang, Danhong",
+        "Fox, Michael D",
+        "Yeo, BT Thomas",
+        "Sepulcre, Jorge",
+        "Sabuncu, Mert R",
+        "Shafee, Rebecca",
+        "Lu, Jie",
+        "Liu, Hesheng"
+      ],
+      "Comments": "Intersubject variability of resting-state functional connectivity.",
+      "DataUseTerms": null,
+      "Demographics": {
+        "N": 25,
+        "age": "51.8 +/- 6.99"
+      },
+      "License": null,
+      "LicenseFile": "LICENSE",
+      "Name": "mueller2013",
+      "ReferencesAndLinks": [
+        "Sophia Mueller, Danhong Wang, Michael D Fox, BT Thomas Yeo, Jorge Sepulcre, Mert R Sabuncu, Rebecca Shafee, Jie Lu, and Hesheng Liu. Individual variability in functional connectivity architecture of the human brain. Neuron, 77(3):586\u2013595, 2013."
+      ],
+      "RequiresAcceptance": false,
+      "SourceCommit": null,
+      "SourceRepository": null,
+      "Tags": [
+        "MRI",
+        "fMRI",
+        "functional"
+      ],
+      "files": [
+        {
+          "den": "164k",
+          "desc": "intersubjvar",
+          "format": "surface",
+          "hemi": "L",
+          "relpath": "source-mueller2013_desc-intersubjvar_space-fsLR_den-164k_hemi-L_feature.func.gii",
+          "sha256": "87b61dddcfeda92b60c6d90ce2d70e4d9fde3ac1d0eabe6fa9c7025b1bf71898",
+          "space": "fsLR"
+        },
+        {
+          "den": "164k",
+          "desc": "intersubjvar",
+          "format": "surface",
+          "hemi": "R",
+          "relpath": "source-mueller2013_desc-intersubjvar_space-fsLR_den-164k_hemi-R_feature.func.gii",
+          "sha256": "d9cffc5801029de2a8de6d14c342abe43e8a29db7d5de390f63f2d32402d506c",
+          "space": "fsLR"
+        }
+      ]
+    },
+    "naganawa2020": {
+      "Authors": [
+        "Naganawa, Mika",
+        "Nabulsi, Nabeel",
+        "Henry, Shannan",
+        "Matuskey, David",
+        "Lin, Shu-Fei",
+        "Slieker, Lawrence",
+        "Schwarz, Adam J",
+        "Kant, Nancy",
+        "Jesudason, Cynthia",
+        "Ruley, Kevin",
+        "others"
+      ],
+      "Comments": "PET tracer binding (BPnd) to M1 (acetylcholine receptor)",
+      "DataUseTerms": null,
+      "Demographics": {
+        "N": 24,
+        "age": "40.45 +/- 11.71"
+      },
+      "License": null,
+      "LicenseFile": "LICENSE",
+      "Name": "naganawa2020",
+      "ReferencesAndLinks": [
+        "Mika Naganawa, Nabeel Nabulsi, Shannan Henry, David Matuskey, Shu-Fei Lin, Lawrence Slieker, Adam J Schwarz, Nancy Kant, Cynthia Jesudason, Kevin Ruley, and others. First-in-human assessment of 11c-lsn3172176, an m1 muscarinic acetylcholine receptor pet radiotracer. Journal of Nuclear Medicine, 62(4):553\u2013560, 2021.",
+        "Justine Y Hansen, Golia Shafiei, Ross D Markello, Kelly Smart, Sylvia ML Cox, Martin N\u00f8rgaard, Vincent Beliveau, Yanjun Wu, Jean-Dominique Gallezot, \u00c9tienne Aumont, and others. Mapping neurotransmitter systems to the structural and functional organization of the human neocortex. Nature neuroscience, 25(11):1569\u20131581, 2022."
+      ],
+      "RequiresAcceptance": false,
+      "SourceCommit": null,
+      "SourceRepository": null,
+      "Tags": [
+        "PET",
+        "receptors"
+      ],
+      "files": [
+        {
+          "den": null,
+          "desc": "lsn3172176",
+          "format": "volume",
+          "hemi": null,
+          "relpath": "source-naganawa2020_desc-lsn3172176_space-MNI152_res-1mm_feature.nii.gz",
+          "sha256": "969efae18ef1d85be00c2d031f504cb99c76a13f333527196dc9cbc4dbd500f2",
+          "space": "MNI152"
+        }
+      ]
+    },
+    "neurosynth": {
+      "Authors": [
+        "Yarkoni, Tal",
+        "Poldrack, Russell A",
+        "Nichols, Thomas E",
+        "Van Essen, David C",
+        "Wager, Tor D"
+      ],
+      "Comments": "PC1 of Neurosynth terms in the Cognitive Atlas (123 terms total)",
+      "DataUseTerms": null,
+      "Demographics": {
+        "N": null,
+        "age": null
+      },
+      "License": null,
+      "LicenseFile": "LICENSE",
+      "Name": "neurosynth",
+      "ReferencesAndLinks": [
+        "Tal Yarkoni, Russell A Poldrack, Thomas E Nichols, David C Van Essen, and Tor D Wager. Large-scale automated synthesis of human functional neuroimaging data. Nature Methods, 8(8):665, 2011.",
+        "Russell A Poldrack, Aniket Kittur, Donald Kalar, Eric Miller, Christian Seppa, Yolanda Gil, D Stott Parker, Fred W Sabb, and Robert M Bilder. The cognitive atlas: toward a knowledge foundation for cognitive neuroscience. Frontiers Neuroinform, 5:17, 2011."
+      ],
+      "RequiresAcceptance": false,
+      "SourceCommit": null,
+      "SourceRepository": null,
+      "Tags": [
+        "MRI",
+        "fMRI",
+        "functional",
+        "meta-analysis",
+        "structural"
+      ],
+      "files": [
+        {
+          "den": null,
+          "desc": "cogpc1",
+          "format": "volume",
+          "hemi": null,
+          "relpath": "source-neurosynth_desc-cogpc1_space-MNI152_res-2mm_feature.nii.gz",
+          "sha256": "22402a4b4412c3d29ecb6aeac8e3a3d0d07f98054fb49cd969e3a7fa38f2e20e",
+          "space": "MNI152"
+        }
+      ]
+    },
+    "norgaard2021": {
+      "Authors": [
+        "N\u00f8rgaard, Martin",
+        "Beliveau, Vincent",
+        "Ganz, Melanie",
+        "Svarer, Claus",
+        "Pinborg, Lars H",
+        "Keller, Sune H",
+        "Jensen, Peter S",
+        "Greve, Douglas N",
+        "Knudsen, Gitte M"
+      ],
+      "Comments": "PET and autoradiography informed GABAa benzodiazepine binding-site density (Bmax; gaba receptor)",
+      "DataUseTerms": null,
+      "Demographics": {
+        "N": 16,
+        "age": "26.6 +/- 8"
+      },
+      "License": "CC BY-NC-SA 4.0",
+      "LicenseFile": "LICENSE",
+      "Name": "norgaard2021",
+      "ReferencesAndLinks": [
+        "Martin N\u00f8rgaard, Vincent Beliveau, Melanie Ganz, Claus Svarer, Lars H Pinborg, Sune H Keller, Peter S Jensen, Douglas N Greve, and Gitte M Knudsen. A high-resolution in vivo atlas of the human brain's benzodiazepine binding site of gabaa receptors. NeuroImage, 232:117878, 2021."
+      ],
+      "RequiresAcceptance": false,
+      "SourceCommit": null,
+      "SourceRepository": null,
+      "Tags": [
+        "PET",
+        "receptors"
+      ],
+      "files": [
+        {
+          "den": null,
+          "desc": "flumazenil",
+          "format": "volume",
+          "hemi": null,
+          "relpath": "source-norgaard2021_desc-flumazenil_space-MNI152_res-1mm_feature.nii.gz",
+          "sha256": "2d77c91a725d1884f2d808bbd3a104a609d58a7e810c584f2956b731fc6f7708",
+          "space": "MNI152"
+        },
+        {
+          "den": "164k",
+          "desc": "flumazenil",
+          "format": "surface",
+          "hemi": "L",
+          "relpath": "source-norgaard2021_desc-flumazenil_space-fsaverage_den-164k_hemi-L_feature.func.gii",
+          "sha256": "7a12476c396290e30dacc8b2980519a9b70e76126d2dabf59da277d698226c3b",
+          "space": "fsaverage"
+        },
+        {
+          "den": "164k",
+          "desc": "flumazenil",
+          "format": "surface",
+          "hemi": "R",
+          "relpath": "source-norgaard2021_desc-flumazenil_space-fsaverage_den-164k_hemi-R_feature.func.gii",
+          "sha256": "d13e0bb6c61c7def7ec728d9b1e30b995b8c7361347b3ffd7f59003411ed13df",
+          "space": "fsaverage"
+        }
+      ]
+    },
+    "normandin2015": {
+      "Authors": [
+        "Normandin, Marc D",
+        "Zheng, Ming-Qiang",
+        "Lin, Kuo-Shyan",
+        "Mason, N Scott",
+        "Lin, Shu-Fei",
+        "Ropchan, Jim",
+        "Labaree, David",
+        "Henry, Shannan",
+        "Williams, Wendol A",
+        "Carson, Richard E",
+        "others"
+      ],
+      "Comments": "PET tracer binding (Vt) to CB1 (cannabinoid receptor)",
+      "DataUseTerms": null,
+      "Demographics": {
+        "N": 77,
+        "age": "30.01 +/- 8.87"
+      },
+      "License": null,
+      "LicenseFile": "LICENSE",
+      "Name": "normandin2015",
+      "ReferencesAndLinks": [
+        "Marc D Normandin, Ming-Qiang Zheng, Kuo-Shyan Lin, N Scott Mason, Shu-Fei Lin, Jim Ropchan, David Labaree, Shannan Henry, Wendol A Williams, Richard E Carson, and others. Imaging the cannabinoid cb1 receptor in humans with [11c] omar: assessment of kinetic analysis methods, test\u2013retest reproducibility, and gender differences. Journal of Cerebral Blood Flow & Metabolism, 35(8):1313\u20131322, 2015.",
+        "Deepak Cyril D\u2019Souza, Jose A Cortes-Briones, Mohini Ranganathan, Halle Thurnauer, Gina Creatura, Toral Surti, Beata Planeta, Alexander Neumeister, Brian Pittman, Marc D Normandin, and others. Rapid changes in cannabinoid 1 receptor availability in cannabis-dependent male subjects after abstinence from cannabis. Biological psychiatry: cognitive neuroscience and neuroimaging, 1(1):60\u201367, 2016.",
+        "Mohini Ranganathan, Jose Cortes-Briones, Rajiv Radhakrishnan, Halle Thurnauer, Beata Planeta, Patrick Skosnik, Hong Gao, David Labaree, Alexander Neumeister, Brian Pittman, and others. Reduced brain cannabinoid receptor availability in schizophrenia. Biological psychiatry, 79(12):997\u20131005, 2016.",
+        "Alexander Neumeister, Marc D Normandin, James W Murrough, Shannan Henry, Christopher R Bailey, David A Luckenbaugh, Keri Tuit, Ming-Qiang Zheng, Isaac R Galatzer-Levy, Rajita Sinha, and others. Positron emission tomography shows elevated cannabinoid cb 1 receptor binding in men with alcohol dependence. Alcoholism: Clinical and Experimental Research, 36(12):2104\u20132109, 2012."
+      ],
+      "RequiresAcceptance": false,
+      "SourceCommit": null,
+      "SourceRepository": null,
+      "Tags": [
+        "PET",
+        "receptors"
+      ],
+      "files": [
+        {
+          "den": null,
+          "desc": "omar",
+          "format": "volume",
+          "hemi": null,
+          "relpath": "source-normandin2015_desc-omar_space-MNI152_res-1mm_feature.nii.gz",
+          "sha256": "6074b066eb3c223826064fe7cdbf1a4dcdec6810a3e569713267dca7c4865903",
+          "space": "MNI152"
+        }
+      ]
+    },
+    "radnakrishnan2018": {
+      "Authors": [
+        "Radhakrishnan, Rajiv",
+        "Nabulsi, Nabeel",
+        "Gaiser, Edward",
+        "Gallezot, Jean-Dominique",
+        "Henry, Shannan",
+        "Planeta, Beata",
+        "Lin, Shu-fei",
+        "Ropchan, Jim",
+        "Williams, Wendol",
+        "Morris, Evan",
+        "others"
+      ],
+      "Comments": "PET tracer binding (BPnd) to 5-HT6 (serotonin receptor)",
+      "DataUseTerms": null,
+      "Demographics": {
+        "N": 30,
+        "age": "36.6 +/- 9.04"
+      },
+      "License": null,
+      "LicenseFile": "LICENSE",
+      "Name": "radnakrishnan2018",
+      "ReferencesAndLinks": [
+        "Rajiv Radhakrishnan, Nabeel Nabulsi, Edward Gaiser, Jean-Dominique Gallezot, Shannan Henry, Beata Planeta, Shu-fei Lin, Jim Ropchan, Wendol Williams, Evan Morris, and others. Age-related change in 5-ht6 receptor availability in healthy male volunteers measured with 11c-gsk215083 pet. Journal of Nuclear Medicine, 59(9):1445\u20131450, 2018.",
+        "Rajiv Radhakrishnan, David Matuskey, Nabeel Nabulsi, Edward Gaiser, Jean-Dominique Gallezot, Shannan Henry, Beata Planeta, Shu-fei Lin, Jim Ropchan, Yiyun Huang, and others. In vivo 5-ht6 and 5-ht2a receptor availability in antipsychotic treated schizophrenia patients vs. unmedicated healthy humans measured with [11c] gsk215083 pet. Psychiatry Research: Neuroimaging, 295:111007, 2020."
+      ],
+      "RequiresAcceptance": false,
+      "SourceCommit": null,
+      "SourceRepository": null,
+      "Tags": [
+        "PET",
+        "receptors"
+      ],
+      "files": [
+        {
+          "den": null,
+          "desc": "gsk215083",
+          "format": "volume",
+          "hemi": null,
+          "relpath": "source-radnakrishnan2018_desc-gsk215083_space-MNI152_res-1mm_feature.nii.gz",
+          "sha256": "ce36fa31b4ab735f5d2eb99479a85fb339f87fdc13131bc09098c66d38145032",
+          "space": "MNI152"
+        }
+      ]
+    },
+    "raichle": {
+      "Authors": [
+        "Vaishnavi, S Neil",
+        "Vlassenko, Andrei G",
+        "Rundle, Melissa M",
+        "Snyder, Abraham Z",
+        "Mintun, Mark A",
+        "Raichle, Marcus E"
+      ],
+      "Comments": "Cerebral blood flow; Cerebral blood volume; Oxygen metabolism; Glucose metabolism",
+      "DataUseTerms": null,
+      "Demographics": {
+        "N": 33,
+        "age": "25.4 +/- 2.6"
+      },
+      "License": null,
+      "LicenseFile": "LICENSE",
+      "Name": "raichle",
+      "ReferencesAndLinks": [
+        "S Neil Vaishnavi, Andrei G Vlassenko, Melissa M Rundle, Abraham Z Snyder, Mark A Mintun, and Marcus E Raichle. Regional aerobic glycolysis in the human brain. Proceedings of the National Academy of Sciences, 107(41):17757\u201317762, 2010."
+      ],
+      "RequiresAcceptance": false,
+      "SourceCommit": null,
+      "SourceRepository": null,
+      "Tags": [
+        "MRI",
+        "functional"
+      ],
+      "files": [
+        {
+          "den": "164k",
+          "desc": "cbf",
+          "format": "surface",
+          "hemi": "L",
+          "relpath": "source-raichle_desc-cbf_space-fsLR_den-164k_hemi-L_feature.func.gii",
+          "sha256": "0874314bc4ba0642ad38fbef16b95be1074276b60f6d1d5203ccc332f7d51529",
+          "space": "fsLR"
+        },
+        {
+          "den": "164k",
+          "desc": "cbf",
+          "format": "surface",
+          "hemi": "R",
+          "relpath": "source-raichle_desc-cbf_space-fsLR_den-164k_hemi-R_feature.func.gii",
+          "sha256": "55afe79ad968ab39ec5ee5ba400ab725bdd1dffa05688278b6ba8a14c7264f42",
+          "space": "fsLR"
+        },
+        {
+          "den": "164k",
+          "desc": "cbv",
+          "format": "surface",
+          "hemi": "L",
+          "relpath": "source-raichle_desc-cbv_space-fsLR_den-164k_hemi-L_feature.func.gii",
+          "sha256": "a8aaa188d46ca0d4acf876f555d0fc143b84b395a7f58afbfdfa60ef8659a090",
+          "space": "fsLR"
+        },
+        {
+          "den": "164k",
+          "desc": "cbv",
+          "format": "surface",
+          "hemi": "R",
+          "relpath": "source-raichle_desc-cbv_space-fsLR_den-164k_hemi-R_feature.func.gii",
+          "sha256": "1feeda25beaaf6ffb1d6aa4b37c883d6b43e5467fc5e331fc7127a047154307e",
+          "space": "fsLR"
+        },
+        {
+          "den": "164k",
+          "desc": "cmr02",
+          "format": "surface",
+          "hemi": "L",
+          "relpath": "source-raichle_desc-cmr02_space-fsLR_den-164k_hemi-L_feature.func.gii",
+          "sha256": "9923d16fbde2a06945097808ecb22b24ca74eff5266013dbb31b9d7233e8b445",
+          "space": "fsLR"
+        },
+        {
+          "den": "164k",
+          "desc": "cmr02",
+          "format": "surface",
+          "hemi": "R",
+          "relpath": "source-raichle_desc-cmr02_space-fsLR_den-164k_hemi-R_feature.func.gii",
+          "sha256": "33d5a7ced94ef2f3f03d413e206d854568a217e303ef92aba791dd7d1a3fd654",
+          "space": "fsLR"
+        },
+        {
+          "den": "164k",
+          "desc": "cmruglu",
+          "format": "surface",
+          "hemi": "L",
+          "relpath": "source-raichle_desc-cmruglu_space-fsLR_den-164k_hemi-L_feature.func.gii",
+          "sha256": "c36b6feb7ee6da127925e8cda44b55af888c05eb1ad1f131781347cc3e207a63",
+          "space": "fsLR"
+        },
+        {
+          "den": "164k",
+          "desc": "cmruglu",
+          "format": "surface",
+          "hemi": "R",
+          "relpath": "source-raichle_desc-cmruglu_space-fsLR_den-164k_hemi-R_feature.func.gii",
+          "sha256": "af3ea29bc19f159c2273e36723e97c82e4ebdfc70ed02f6600c44b7c7ef4dfdc",
+          "space": "fsLR"
+        }
+      ]
+    },
+    "reardon2018": {
+      "Authors": [
+        "Reardon, PK",
+        "Seidlitz, Jakob",
+        "Vandekar, Simon",
+        "Liu, Siyuan",
+        "Patel, Raihaan",
+        "Park, Min Tae M",
+        "Alexander-Bloch, Aaron",
+        "Clasen, Liv S",
+        "Blumenthal, Jonathan D",
+        "Lalonde, Francois M",
+        "others"
+      ],
+      "Comments": "Cortical areal scaling during development from the HCP dataset (S1200 release); Cortical areal scaling during development from the NIH dataset; Cortical areal scaling during development from the PNC dataset",
+      "DataUseTerms": null,
+      "Demographics": {
+        "N": 1113,
+        "age": null
+      },
+      "License": null,
+      "LicenseFile": "LICENSE",
+      "Name": "reardon2018",
+      "ReferencesAndLinks": [
+        "PK Reardon, Jakob Seidlitz, Simon Vandekar, Siyuan Liu, Raihaan Patel, Min Tae M Park, Aaron Alexander-Bloch, Liv S Clasen, Jonathan D Blumenthal, Francois M Lalonde, and others. Normative brain size variation and brain shape diversity in humans. Science, 360(6394):1222\u20131227, 2018."
+      ],
+      "RequiresAcceptance": false,
+      "SourceCommit": null,
+      "SourceRepository": null,
+      "Tags": [
+        "MRI",
+        "structural"
+      ],
+      "files": [
+        {
+          "den": "41k",
+          "desc": "scalinghcp",
+          "format": "surface",
+          "hemi": "L",
+          "relpath": "source-reardon2018_desc-scalinghcp_space-civet_den-41k_hemi-L_feature.func.gii",
+          "sha256": "870e857c5bc40d289eef7d5821470eaa0a6729c8a8e243e3e8e201513cbced8e",
+          "space": "civet"
+        },
+        {
+          "den": "41k",
+          "desc": "scalinghcp",
+          "format": "surface",
+          "hemi": "R",
+          "relpath": "source-reardon2018_desc-scalinghcp_space-civet_den-41k_hemi-R_feature.func.gii",
+          "sha256": "d80d2f535e39a3b6095cadac2f9cd6164bebd8024735def5ceb3150b84a86c05",
+          "space": "civet"
+        },
+        {
+          "den": "41k",
+          "desc": "scalingnih",
+          "format": "surface",
+          "hemi": "L",
+          "relpath": "source-reardon2018_desc-scalingnih_space-civet_den-41k_hemi-L_feature.func.gii",
+          "sha256": "97ad0e659457ac90d92f60511dc6e9fb2e2040a5ecf34f53d997677ba8fc8fa8",
+          "space": "civet"
+        },
+        {
+          "den": "41k",
+          "desc": "scalingnih",
+          "format": "surface",
+          "hemi": "R",
+          "relpath": "source-reardon2018_desc-scalingnih_space-civet_den-41k_hemi-R_feature.func.gii",
+          "sha256": "586cfa3ce1427b33b67700628c92e512b7ae4395ffc7c3deedb295b066b872d3",
+          "space": "civet"
+        },
+        {
+          "den": "41k",
+          "desc": "scalingpnc",
+          "format": "surface",
+          "hemi": "L",
+          "relpath": "source-reardon2018_desc-scalingpnc_space-civet_den-41k_hemi-L_feature.func.gii",
+          "sha256": "8960b736ff7ff01d53b4d071ff4e6b8acf81b3abfea7e50a5335593cae3f7f29",
+          "space": "civet"
+        },
+        {
+          "den": "41k",
+          "desc": "scalingpnc",
+          "format": "surface",
+          "hemi": "R",
+          "relpath": "source-reardon2018_desc-scalingpnc_space-civet_den-41k_hemi-R_feature.func.gii",
+          "sha256": "1dd069307b0594828456a0ca2af87b8692339adddecfdf36683f5e6dfa1e2b03",
+          "space": "civet"
+        }
+      ]
+    },
+    "rosaneto": {
+      "Authors": [
+        "Hansen, Justine Y",
+        "Shafiei, Golia",
+        "Markello, Ross D",
+        "Smart, Kelly",
+        "Cox, Sylvia ML",
+        "N\u00f8rgaard, Martin",
+        "Beliveau, Vincent",
+        "Wu, Yanjun",
+        "Gallezot, Jean-Dominique",
+        "Aumont, \u00c9tienne",
+        "others"
+      ],
+      "Comments": "PET tracer binding (BPnd) to mGluR5 (glutamate receptor)",
+      "DataUseTerms": null,
+      "Demographics": {
+        "N": 22,
+        "age": "67.9 +/- 9.6"
+      },
+      "License": null,
+      "LicenseFile": "LICENSE",
+      "Name": "rosaneto",
+      "ReferencesAndLinks": [
+        "Justine Y Hansen, Golia Shafiei, Ross D Markello, Kelly Smart, Sylvia ML Cox, Martin N\u00f8rgaard, Vincent Beliveau, Yanjun Wu, Jean-Dominique Gallezot, \u00c9tienne Aumont, and others. Mapping neurotransmitter systems to the structural and functional organization of the human neocortex. Nature neuroscience, 25(11):1569\u20131581, 2022."
+      ],
+      "RequiresAcceptance": false,
+      "SourceCommit": null,
+      "SourceRepository": null,
+      "Tags": [
+        "PET",
+        "receptors"
+      ],
+      "files": [
+        {
+          "den": null,
+          "desc": "abp688",
+          "format": "volume",
+          "hemi": null,
+          "relpath": "source-rosaneto_desc-abp688_space-MNI152_res-1mm_feature.nii.gz",
+          "sha256": "59db70df314af9a2485430fc1664015d85fb9f1bb6e255b84e7368221d56fee1",
+          "space": "MNI152"
+        }
+      ]
+    },
+    "sandiego2015": {
+      "Authors": [
+        "Sandiego, Christine M",
+        "Gallezot, Jean-Dominique",
+        "Lim, Keunpoong",
+        "Ropchan, Jim",
+        "Lin, Shu-fei",
+        "Gao, Hong",
+        "Morris, Evan D",
+        "Cosgrove, Kelly P"
+      ],
+      "Comments": "PET tracer binding (BPnd) to D2 (dopamine receptor)",
+      "DataUseTerms": null,
+      "Demographics": {
+        "N": 55,
+        "age": "32.45 +/- 9.69"
+      },
+      "License": null,
+      "LicenseFile": "LICENSE",
+      "Name": "sandiego2015",
+      "ReferencesAndLinks": [
+        "Christine M Sandiego, Jean-Dominique Gallezot, Keunpoong Lim, Jim Ropchan, Shu-fei Lin, Hong Gao, Evan D Morris, and Kelly P Cosgrove. Reference region modeling approaches for amphetamine challenge studies with [11c] flb 457 and pet. Journal of Cerebral Blood Flow & Metabolism, 35(4):623\u2013629, 2015.",
+        "Justine Y Hansen, Golia Shafiei, Ross D Markello, Kelly Smart, Sylvia ML Cox, Martin N\u00f8rgaard, Vincent Beliveau, Yanjun Wu, Jean-Dominique Gallezot, \u00c9tienne Aumont, and others. Mapping neurotransmitter systems to the structural and functional organization of the human neocortex. Nature neuroscience, 25(11):1569\u20131581, 2022.",
+        "Christopher T Smith, Jennifer L Crawford, Linh C Dang, Kendra L Seaman, M Danica San Juan, Aishwarya Vijay, Daniel T Katz, David Matuskey, Ronald L Cowan, Evan D Morris, and others. Partial-volume correction increases estimated dopamine d2-like receptor binding potential and reduces adult age differences. Journal of Cerebral Blood Flow & Metabolism, 39(5):822\u2013833, 2019.",
+        "Yasmin Zakiniaeiz, Ansel T Hillmer, David Matuskey, Nabeel Nabulsi, Jim Ropchan, Carolyn M Mazure, Marina R Picciotto, Yiyun Huang, Sherry A McKee, Evan D Morris, and others. Sex differences in amphetamine-induced dopamine release in the dorsolateral prefrontal cortex of tobacco smokers. Neuropsychopharmacology, 44(13):2205\u20132211, 2019.",
+        "Mark Slifstein, Elsmarieke Van De Giessen, Jared Van Snellenberg, Judy L Thompson, Rajesh Narendran, Roberto Gil, Elizabeth Hackett, Ragy Girgis, Najate Ojeil, Holly Moore, and others. Deficits in prefrontal cortical and extrastriatal dopamine release in schizophrenia: a positron emission tomographic functional magnetic resonance imaging study. JAMA psychiatry, 72(4):316\u2013324, 2015.",
+        "Christine M Sandiego, David Matuskey, Meaghan Lavery, Erin McGovern, Yiyun Huang, Nabeel Nabulsi, Jim Ropchan, Marina R Picciotto, Evan D Morris, Sherry A McKee, and others. The effect of treatment with guanfacine, an alpha2 adrenergic agonist, on dopaminergic tone in tobacco smokers: an [11 c] flb457 pet study. Neuropsychopharmacology, 43(5):1052\u20131058, 2018."
+      ],
+      "RequiresAcceptance": false,
+      "SourceCommit": null,
+      "SourceRepository": null,
+      "Tags": [
+        "PET",
+        "receptors"
+      ],
+      "files": [
+        {
+          "den": null,
+          "desc": "flb457",
+          "format": "volume",
+          "hemi": null,
+          "relpath": "source-sandiego2015_desc-flb457_space-MNI152_res-1mm_feature.nii.gz",
+          "sha256": "57e11c656cfba19271f86e8a60de711807ab5b04448477fb67c7aa5c0418760f",
+          "space": "MNI152"
+        }
+      ]
+    },
+    "sasaki2012": {
+      "Authors": [
+        "Sasaki, Takeshi",
+        "Ito, Hiroshi",
+        "Kimura, Yasuyuki",
+        "Arakawa, Ryosuke",
+        "Takano, Harumasa",
+        "Seki, Chie",
+        "Kodaka, Fumitoshi",
+        "Fujie, Saori",
+        "Takahata, Keisuke",
+        "Nogami, Tsuyoshi",
+        "others"
+      ],
+      "Comments": "PET tracer binding (BPnd) to DAT (dopamine transporter)",
+      "DataUseTerms": null,
+      "Demographics": {
+        "N": 6,
+        "age": "31.06 +/- 7.7"
+      },
+      "License": null,
+      "LicenseFile": "LICENSE",
+      "Name": "sasaki2012",
+      "ReferencesAndLinks": [
+        "Takeshi Sasaki, Hiroshi Ito, Yasuyuki Kimura, Ryosuke Arakawa, Harumasa Takano, Chie Seki, Fumitoshi Kodaka, Saori Fujie, Keisuke Takahata, Tsuyoshi Nogami, and others. Quantification of dopamine transporter in human brain using pet with 18f-fe-pe2i. Journal of Nuclear Medicine, 53(7):1065\u20131073, 2012."
+      ],
+      "RequiresAcceptance": false,
+      "SourceCommit": null,
+      "SourceRepository": null,
+      "Tags": [
+        "PET",
+        "receptors"
+      ],
+      "files": [
+        {
+          "den": null,
+          "desc": "fepe2i",
+          "format": "volume",
+          "hemi": null,
+          "relpath": "source-sasaki2012_desc-fepe2i_space-MNI152_res-1mm_feature.nii.gz",
+          "sha256": "4676ed48ede23c7edd0b6a4b2ff16db5bc933a87fe1e4d93b5b2ab19458bcdf9",
+          "space": "MNI152"
+        }
+      ]
+    },
+    "satterthwaite2014": {
+      "Authors": [
+        "Satterthwaite, Theodore D",
+        "Shinohara, Russell T",
+        "Wolf, Daniel H",
+        "Hopson, Ryan D",
+        "Elliott, Mark A",
+        "Vandekar, Simon N",
+        "Ruparel, Kosha",
+        "Calkins, Monica E",
+        "Roalf, David R",
+        "Gennatas, Efstathios D",
+        "others"
+      ],
+      "Comments": "Cerebral blood flow",
+      "DataUseTerms": null,
+      "Demographics": {
+        "N": 922,
+        "age": " 8-22"
+      },
+      "License": null,
+      "LicenseFile": "LICENSE",
+      "Name": "satterthwaite2014",
+      "ReferencesAndLinks": [
+        "Theodore D Satterthwaite, Russell T Shinohara, Daniel H Wolf, Ryan D Hopson, Mark A Elliott, Simon N Vandekar, Kosha Ruparel, Monica E Calkins, David R Roalf, Efstathios D Gennatas, and others. Impact of puberty on the evolution of cerebral perfusion during adolescence. Proceedings of the National Academy of Sciences, 111(23):8643\u20138648, 2014."
+      ],
+      "RequiresAcceptance": false,
+      "SourceCommit": null,
+      "SourceRepository": null,
+      "Tags": [
+        "ASL",
+        "functional"
+      ],
+      "files": [
+        {
+          "den": null,
+          "desc": "meancbf",
+          "format": "volume",
+          "hemi": null,
+          "relpath": "source-satterthwaite2014_desc-meancbf_space-MNI152_res-1mm_feature.nii.gz",
+          "sha256": "275534fbc478520a45085b4f965eb0b2bacfc948f1c0f179f32bec91c682e154",
+          "space": "MNI152"
+        }
+      ]
+    },
+    "savli2012": {
+      "Authors": [
+        "Savli, Markus",
+        "Bauer, Andreas",
+        "Mitterhauser, Markus",
+        "Ding, Yu-Shin",
+        "Hahn, Andreas",
+        "Kroll, Tina",
+        "Neumeister, Alexander",
+        "Haeusler, Daniela",
+        "Ungersboeck, Johanna",
+        "Henry, Shannan",
+        "others"
+      ],
+      "Comments": "PET tracer binding (BPnd) to 5-HT2a (serotonin receptor); PET tracer binding (BPnd) to 5-HTT (serotonin transporter); PET tracer binding (BPnd) to 5-HT1b (serotonin receptor); PET tracer binding (BPnd) to 5-HT1a (serotonin receptor)",
+      "DataUseTerms": null,
+      "Demographics": {
+        "N": 19,
+        "age": "28.2 +/- 5.7"
+      },
+      "License": null,
+      "LicenseFile": "LICENSE",
+      "Name": "savli2012",
+      "ReferencesAndLinks": [
+        "Markus Savli, Andreas Bauer, Markus Mitterhauser, Yu-Shin Ding, Andreas Hahn, Tina Kroll, Alexander Neumeister, Daniela Haeusler, Johanna Ungersboeck, Shannan Henry, and others. Normative database of the serotonergic system in healthy subjects using multi-tracer pet. Neuroimage, 63(1):447\u2013459, 2012."
+      ],
+      "RequiresAcceptance": false,
+      "SourceCommit": null,
+      "SourceRepository": null,
+      "Tags": [
+        "PET",
+        "receptors"
+      ],
+      "files": [
+        {
+          "den": null,
+          "desc": "altanserin",
+          "format": "volume",
+          "hemi": null,
+          "relpath": "source-savli2012_desc-altanserin_space-MNI152_res-3mm_feature.nii.gz",
+          "sha256": "c938e3234a566908f476cf2d10847f59fab0ef14f5f90e554e2d5c9d921031a5",
+          "space": "MNI152"
+        },
+        {
+          "den": null,
+          "desc": "dasb",
+          "format": "volume",
+          "hemi": null,
+          "relpath": "source-savli2012_desc-dasb_space-MNI152_res-3mm_feature.nii.gz",
+          "sha256": "5cca8eb46e855235d9126deb1a1ad4c30d2fe72b8868b7cd4dd323b6077c901f",
+          "space": "MNI152"
+        },
+        {
+          "den": null,
+          "desc": "p943",
+          "format": "volume",
+          "hemi": null,
+          "relpath": "source-savli2012_desc-p943_space-MNI152_res-3mm_feature.nii.gz",
+          "sha256": "73885047cd03eac2227eaf12fc6d6986b6b58a15db2ca512322680fd47a0a9c8",
+          "space": "MNI152"
+        },
+        {
+          "den": null,
+          "desc": "way100635",
+          "format": "volume",
+          "hemi": null,
+          "relpath": "source-savli2012_desc-way100635_space-MNI152_res-3mm_feature.nii.gz",
+          "sha256": "7385b5570046fc350d069b6115aef4b0a534a4b19db28349340b2520e279dbea",
+          "space": "MNI152"
+        }
+      ]
+    },
+    "smart2019": {
+      "Authors": [
+        "Smart, Kelly",
+        "Cox, Sylvia ML",
+        "Scala, Stephanie G",
+        "Tippler, Maria",
+        "Jaworska, Natalia",
+        "Boivin, Michel",
+        "S\u00e9guin, Jean R",
+        "Benkelfat, Chawki",
+        "Leyton, Marco"
+      ],
+      "Comments": "PET tracer binding (BPnd) to mGluR5 (glutamate receptor)",
+      "DataUseTerms": null,
+      "Demographics": {
+        "N": 73,
+        "age": "19.9 +/- 3.04"
+      },
+      "License": null,
+      "LicenseFile": "LICENSE",
+      "Name": "smart2019",
+      "ReferencesAndLinks": [
+        "Kelly Smart, Sylvia ML Cox, Stephanie G Scala, Maria Tippler, Natalia Jaworska, Michel Boivin, Jean R S\u00e9guin, Chawki Benkelfat, and Marco Leyton. Sex differences in [11 c] abp688 binding: a positron emission tomography study of mglu5 receptors. European journal of nuclear medicine and molecular imaging, 46(5):1179\u20131183, 2019.",
+        "Justine Y Hansen, Golia Shafiei, Ross D Markello, Kelly Smart, Sylvia ML Cox, Martin N\u00f8rgaard, Vincent Beliveau, Yanjun Wu, Jean-Dominique Gallezot, \u00c9tienne Aumont, and others. Mapping neurotransmitter systems to the structural and functional organization of the human neocortex. Nature neuroscience, 25(11):1569\u20131581, 2022."
+      ],
+      "RequiresAcceptance": false,
+      "SourceCommit": null,
+      "SourceRepository": null,
+      "Tags": [
+        "PET",
+        "receptors"
+      ],
+      "files": [
+        {
+          "den": null,
+          "desc": "abp688",
+          "format": "volume",
+          "hemi": null,
+          "relpath": "source-smart2019_desc-abp688_space-MNI152_res-1mm_feature.nii.gz",
+          "sha256": "f612c99d473f15fbb68fde10ff4b4a0eef9f2e82a4988e9fdfdb7deed043b01f",
+          "space": "MNI152"
+        }
+      ]
+    },
+    "smith2017": {
+      "Authors": [
+        "Smith, Christopher T",
+        "Crawford, Jennifer L",
+        "Dang, Linh C",
+        "Seaman, Kendra L",
+        "San Juan, M Danica",
+        "Vijay, Aishwarya",
+        "Katz, Daniel T",
+        "Matuskey, David",
+        "Cowan, Ronald L",
+        "Morris, Evan D",
+        "others"
+      ],
+      "Comments": "PET tracer binding (BPnd) to D2 (dopamine receptor)",
+      "DataUseTerms": null,
+      "Demographics": {
+        "N": 37,
+        "age": "48.36 +/- 16.93"
+      },
+      "License": null,
+      "LicenseFile": "LICENSE",
+      "Name": "smith2017",
+      "ReferencesAndLinks": [
+        "Christopher T Smith, Jennifer L Crawford, Linh C Dang, Kendra L Seaman, M Danica San Juan, Aishwarya Vijay, Daniel T Katz, David Matuskey, Ronald L Cowan, Evan D Morris, and others. Partial-volume correction increases estimated dopamine d2-like receptor binding potential and reduces adult age differences. Journal of Cerebral Blood Flow & Metabolism, 39(5):822\u2013833, 2019."
+      ],
+      "RequiresAcceptance": false,
+      "SourceCommit": null,
+      "SourceRepository": null,
+      "Tags": [
+        "PET",
+        "receptors"
+      ],
+      "files": [
+        {
+          "den": null,
+          "desc": "flb457",
+          "format": "volume",
+          "hemi": null,
+          "relpath": "source-smith2017_desc-flb457_space-MNI152_res-1mm_feature.nii.gz",
+          "sha256": "c115692acfdf5fe2ae28c0e82e85cd346b76d9ac3e75ef9666ac818e5eb3201a",
+          "space": "MNI152"
+        }
+      ]
+    },
+    "sydnor2021": {
+      "Authors": [
+        "Sydnor, Valerie J",
+        "Larsen, Bart",
+        "Bassett, Danielle S",
+        "Alexander-Bloch, Aaron",
+        "Fair, Damien A",
+        "Liston, Conor",
+        "Mackey, Allyson P",
+        "Milham, Michael P",
+        "Pines, Adam",
+        "Roalf, David R",
+        "others"
+      ],
+      "Comments": "Sensory-association mean rank axis",
+      "DataUseTerms": null,
+      "Demographics": {
+        "N": 3,
+        "age": "66.6 +/- 0.94"
+      },
+      "License": null,
+      "LicenseFile": "LICENSE",
+      "Name": "sydnor2021",
+      "ReferencesAndLinks": [
+        "Valerie J Sydnor, Bart Larsen, Danielle S Bassett, Aaron Alexander-Bloch, Damien A Fair, Conor Liston, Allyson P Mackey, Michael P Milham, Adam Pines, David R Roalf, and others. Neurodevelopment of the association cortices: patterns, mechanisms, and implications for psychopathology. Neuron, 109(18):2820\u20132846, 2021."
+      ],
+      "RequiresAcceptance": false,
+      "SourceCommit": null,
+      "SourceRepository": null,
+      "Tags": [],
+      "files": [
+        {
+          "den": "32k",
+          "desc": "SAaxis",
+          "format": "surface",
+          "hemi": "L",
+          "relpath": "source-sydnor2021_desc-SAaxis_space-fsLR_den-32k_hemi-L_feature.func.gii",
+          "sha256": "4644875e6f4e4e5a63394d65bc76717a8039a2a4fc4bd09cc6165248ffd94df0",
+          "space": "fsLR"
+        },
+        {
+          "den": "32k",
+          "desc": "SAaxis",
+          "format": "surface",
+          "hemi": "R",
+          "relpath": "source-sydnor2021_desc-SAaxis_space-fsLR_den-32k_hemi-R_feature.func.gii",
+          "sha256": "92bac1ac8d44dc03ded85225a68e5efdf607ea07910d619accd205779103c040",
+          "space": "fsLR"
+        }
+      ]
+    },
+    "tuominen": {
+      "Authors": [
+        "Hansen, Justine Y",
+        "Shafiei, Golia",
+        "Markello, Ross D",
+        "Smart, Kelly",
+        "Cox, Sylvia ML",
+        "N\u00f8rgaard, Martin",
+        "Beliveau, Vincent",
+        "Wu, Yanjun",
+        "Gallezot, Jean-Dominique",
+        "Aumont, \u00c9tienne",
+        "others"
+      ],
+      "Comments": "PET tracer binding (SUVR) to VAChT (acetylcholine transporter)",
+      "DataUseTerms": null,
+      "Demographics": {
+        "N": 4,
+        "age": "37 +/- 10.2"
+      },
+      "License": null,
+      "LicenseFile": "LICENSE",
+      "Name": "tuominen",
+      "ReferencesAndLinks": [
+        "Justine Y Hansen, Golia Shafiei, Ross D Markello, Kelly Smart, Sylvia ML Cox, Martin N\u00f8rgaard, Vincent Beliveau, Yanjun Wu, Jean-Dominique Gallezot, \u00c9tienne Aumont, and others. Mapping neurotransmitter systems to the structural and functional organization of the human neocortex. Nature neuroscience, 25(11):1569\u20131581, 2022."
+      ],
+      "RequiresAcceptance": false,
+      "SourceCommit": null,
+      "SourceRepository": null,
+      "Tags": [
+        "PET",
+        "receptors"
+      ],
+      "files": [
+        {
+          "den": null,
+          "desc": "feobv",
+          "format": "volume",
+          "hemi": null,
+          "relpath": "source-tuominen_desc-feobv_space-MNI152_res-2mm_feature.nii.gz",
+          "sha256": "ed90346348b64fc4bcba7aa3b6044a9a15194103e8792ad7dbd7ccbc927ea9e5",
+          "space": "MNI152"
+        }
+      ]
+    },
+    "turtonen2020": {
+      "Authors": [
+        "Turtonen, Otto",
+        "Saarinen, Aino",
+        "Nummenmaa, Lauri",
+        "Tuominen, Lauri",
+        "Tikka, Maria",
+        "Armio, Reetta-Liina",
+        "Hautam\u00e4ki, Airi",
+        "Laurikainen, Heikki",
+        "Raitakari, Olli",
+        "Keltikangas-J\u00e4rvinen, Liisa",
+        "others"
+      ],
+      "Comments": "PET tracer binding (BPnd) to MOR (mu-opioid receptor)",
+      "DataUseTerms": null,
+      "Demographics": {
+        "N": 39,
+        "age": "39.38 +/- 5.05"
+      },
+      "License": null,
+      "LicenseFile": "LICENSE",
+      "Name": "turtonen2020",
+      "ReferencesAndLinks": [
+        "Otto Turtonen, Aino Saarinen, Lauri Nummenmaa, Lauri Tuominen, Maria Tikka, Reetta-Liina Armio, Airi Hautam\u00e4ki, Heikki Laurikainen, Olli Raitakari, Liisa Keltikangas-J\u00e4rvinen, and others. Adult attachment system links with brain mu opioid receptor availability in vivo. Biological Psychiatry: Cognitive Neuroscience and Neuroimaging, 6(3):360\u2013369, 2021."
+      ],
+      "RequiresAcceptance": false,
+      "SourceCommit": null,
+      "SourceRepository": null,
+      "Tags": [
+        "PET",
+        "receptors"
+      ],
+      "files": [
+        {
+          "den": null,
+          "desc": "carfentanil",
+          "format": "volume",
+          "hemi": null,
+          "relpath": "source-turtonen2020_desc-carfentanil_space-MNI152_res-1mm_feature.nii.gz",
+          "sha256": "ccb3c9df4c322085da4aba1ea0c32d51756f28626707e85f707dbde750052a61",
+          "space": "MNI152"
+        }
+      ]
+    },
+    "xu2020": {
+      "Authors": [
+        "Xu, Ting",
+        "Nenning, Karl-Heinz",
+        "Schwartz, Ernst",
+        "Hong, Seok-Jun",
+        "Vogelstein, Joshua T",
+        "Goulas, Alexandros",
+        "Fair, Damien A",
+        "Schroeder, Charles E",
+        "Margulies, Daniel S",
+        "Smallwood, Jonny",
+        "others"
+      ],
+      "Comments": "Cross-species functional homology; Evolutionary cortical expansion",
+      "DataUseTerms": null,
+      "Demographics": {
+        "N": null,
+        "age": null
+      },
+      "License": null,
+      "LicenseFile": "LICENSE",
+      "Name": "xu2020",
+      "ReferencesAndLinks": [
+        "Ting Xu, Karl-Heinz Nenning, Ernst Schwartz, Seok-Jun Hong, Joshua T Vogelstein, Alexandros Goulas, Damien A Fair, Charles E Schroeder, Daniel S Margulies, Jonny Smallwood, and others. Cross-species functional alignment reveals evolutionary hierarchy within the connectome. Neuroimage, 223:117346, 2020."
+      ],
+      "RequiresAcceptance": false,
+      "SourceCommit": null,
+      "SourceRepository": null,
+      "Tags": [
+        "MRI",
+        "functional",
+        "structural"
+      ],
+      "files": [
+        {
+          "den": "32k",
+          "desc": "FChomology",
+          "format": "surface",
+          "hemi": "L",
+          "relpath": "source-xu2020_desc-FChomology_space-fsLR_den-32k_hemi-L_feature.func.gii",
+          "sha256": "c6a906aca8b0a4c127806be8e7a347857075fa1eb93986f770c728d092bf7670",
+          "space": "fsLR"
+        },
+        {
+          "den": "32k",
+          "desc": "FChomology",
+          "format": "surface",
+          "hemi": "R",
+          "relpath": "source-xu2020_desc-FChomology_space-fsLR_den-32k_hemi-R_feature.func.gii",
+          "sha256": "5322cc83ad9fbba0100daea74c11ae02d7a28c61115d049b9d6bfde4a2e0c003",
+          "space": "fsLR"
+        },
+        {
+          "den": "32k",
+          "desc": "evoexp",
+          "format": "surface",
+          "hemi": "L",
+          "relpath": "source-xu2020_desc-evoexp_space-fsLR_den-32k_hemi-L_feature.func.gii",
+          "sha256": "727366f6af082f076948ad88cb7f51577d6386ee168da7167dd109c134c5ab35",
+          "space": "fsLR"
+        },
+        {
+          "den": "32k",
+          "desc": "evoexp",
+          "format": "surface",
+          "hemi": "R",
+          "relpath": "source-xu2020_desc-evoexp_space-fsLR_den-32k_hemi-R_feature.func.gii",
+          "sha256": "0d4d8ee18cd555380586bd668059137efc1fb71f9852a94371f14b111a7e7fa2",
+          "space": "fsLR"
+        }
+      ]
+    }
+  }
+}

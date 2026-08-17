@@ -1,0 +1,5380 @@
+{
+  "_schema": "files:[{dataset, relpath, entities:{canonical->value}, suffix, extension, bytes, md5, sha256}]; try_match filters by canonical entities, resolves the DOI via hosts.json[dataset]",
+  "datasets": {
+    "annotations": {
+      "n_files": 125
+    },
+    "tpl-ENIGMA": {
+      "n_files": 4
+    },
+    "tpl-MNI152": {
+      "n_files": 26
+    },
+    "tpl-SUIT": {
+      "n_files": 11
+    },
+    "tpl-civet": {
+      "n_files": 41
+    },
+    "tpl-fsLR": {
+      "n_files": 79
+    },
+    "tpl-fsaverage": {
+      "n_files": 59
+    },
+    "tpl-hippunfold": {
+      "n_files": 4
+    },
+    "xfm-regfusion": {
+      "n_files": 15
+    }
+  },
+  "files": [
+    {
+      "bytes": 107350,
+      "dataset": "annotations",
+      "entities": {},
+      "extension": null,
+      "md5": "1bb2920d071dead0f2c45a9730adf61c",
+      "relpath": "annotations.json",
+      "sha256": "7fab4a5abd9e003220173673f02c6e3fe9beadee39fd869eee390d604ba3a90d",
+      "suffix": null
+    },
+    {
+      "bytes": 47025,
+      "dataset": "annotations",
+      "entities": {
+        "density": "10k",
+        "desc": "genepc1",
+        "hemi": "L",
+        "source": "abagen",
+        "space": "fsaverage"
+      },
+      "extension": ".func.gii",
+      "md5": "3ec7cd923a9f5cc1eb83230ad3728f38",
+      "relpath": "source-abagen_desc-genepc1_space-fsaverage_den-10k_hemi-L_feature.func.gii",
+      "sha256": "0a2051f8011cdcf3b4c42aace4df1dfd8a308e2229e9084fb92340a990c203c6",
+      "suffix": "feature"
+    },
+    {
+      "bytes": 47093,
+      "dataset": "annotations",
+      "entities": {
+        "density": "10k",
+        "desc": "genepc1",
+        "hemi": "R",
+        "source": "abagen",
+        "space": "fsaverage"
+      },
+      "extension": ".func.gii",
+      "md5": "435fedeb475f3f6f5c5d24a18acedf1a",
+      "relpath": "source-abagen_desc-genepc1_space-fsaverage_den-10k_hemi-R_feature.func.gii",
+      "sha256": "9453c4d6f0c692f6d1f76ac4f0fb15a25819b6aefa3a2dbd673681666ca37e09",
+      "suffix": "feature"
+    },
+    {
+      "bytes": 22138678,
+      "dataset": "annotations",
+      "entities": {
+        "desc": "feobv",
+        "resolution": "1mm",
+        "source": "aghourian2017",
+        "space": "MNI152"
+      },
+      "extension": ".nii.gz",
+      "md5": "256b2ff5d7ad929d83d89bbe5a02f00d",
+      "relpath": "source-aghourian2017_desc-feobv_space-MNI152_res-1mm_feature.nii.gz",
+      "sha256": "4b679c318f6ace89f23814879dfa4304c90838991bc4f4144456bd277f998ac8",
+      "suffix": "feature"
+    },
+    {
+      "bytes": 149445,
+      "dataset": "annotations",
+      "entities": {
+        "desc": "raclopride",
+        "resolution": "3mm",
+        "source": "alarkurtti2015",
+        "space": "MNI152"
+      },
+      "extension": ".nii.gz",
+      "md5": "be946d5d276a672635a4d68c2b331f57",
+      "relpath": "source-alarkurtti2015_desc-raclopride_space-MNI152_res-3mm_feature.nii.gz",
+      "sha256": "f41712bd4924763aa425d5c4880d6c4440a64348719a068715f5a59b4ca69b09",
+      "suffix": "feature"
+    },
+    {
+      "bytes": 21668341,
+      "dataset": "annotations",
+      "entities": {
+        "desc": "feobv",
+        "resolution": "1mm",
+        "source": "bedard2019",
+        "space": "MNI152"
+      },
+      "extension": ".nii.gz",
+      "md5": "2b6bed22f2879f11d0744f3434de3ad8",
+      "relpath": "source-bedard2019_desc-feobv_space-MNI152_res-1mm_feature.nii.gz",
+      "sha256": "4778db4fd2b6ad93ac4d1585495ddab18e553a83ad403d6fc8829f9e1df33d3d",
+      "suffix": "feature"
+    },
+    {
+      "bytes": 2343758,
+      "dataset": "annotations",
+      "entities": {
+        "desc": "az10419369",
+        "resolution": "1mm",
+        "source": "beliveau2017",
+        "space": "MNI152"
+      },
+      "extension": ".nii.gz",
+      "md5": "af1c8628f2c76dfbb590294daeccb84f",
+      "relpath": "source-beliveau2017_desc-az10419369_space-MNI152_res-1mm_feature.nii.gz",
+      "sha256": "95811f3ec3a82afbff4fd0de16cde6de55c50bd3a5a08688f9ecfc585263e914",
+      "suffix": "feature"
+    },
+    {
+      "bytes": 679247,
+      "dataset": "annotations",
+      "entities": {
+        "density": "164k",
+        "desc": "az10419369",
+        "hemi": "L",
+        "source": "beliveau2017",
+        "space": "fsaverage"
+      },
+      "extension": ".func.gii",
+      "md5": "23501cf62b1e7c2881d830cdf4d0ebff",
+      "relpath": "source-beliveau2017_desc-az10419369_space-fsaverage_den-164k_hemi-L_feature.func.gii",
+      "sha256": "89b1592aa061d2bac14a95ba736507e8e7ff8e8cc2f14fbac86a84908902b69c",
+      "suffix": "feature"
+    },
+    {
+      "bytes": 678651,
+      "dataset": "annotations",
+      "entities": {
+        "density": "164k",
+        "desc": "az10419369",
+        "hemi": "R",
+        "source": "beliveau2017",
+        "space": "fsaverage"
+      },
+      "extension": ".func.gii",
+      "md5": "df01756cd50af0e9ebcc2c6df0405135",
+      "relpath": "source-beliveau2017_desc-az10419369_space-fsaverage_den-164k_hemi-R_feature.func.gii",
+      "sha256": "ee61e2035a5f64b6f459978040aa0cbf159b8c8c74b43953d48dda53967709d5",
+      "suffix": "feature"
+    },
+    {
+      "bytes": 2351727,
+      "dataset": "annotations",
+      "entities": {
+        "desc": "cimbi36",
+        "resolution": "1mm",
+        "source": "beliveau2017",
+        "space": "MNI152"
+      },
+      "extension": ".nii.gz",
+      "md5": "7f0f2aa3d4132d7365e3cf12e3d3c0df",
+      "relpath": "source-beliveau2017_desc-cimbi36_space-MNI152_res-1mm_feature.nii.gz",
+      "sha256": "0ed9800bf9555fa2f98c01635ed62f54928104d1495ddbe716ffad5588abc85b",
+      "suffix": "feature"
+    },
+    {
+      "bytes": 683943,
+      "dataset": "annotations",
+      "entities": {
+        "density": "164k",
+        "desc": "cimbi36",
+        "hemi": "L",
+        "source": "beliveau2017",
+        "space": "fsaverage"
+      },
+      "extension": ".func.gii",
+      "md5": "2dcf2c82b5fb96ac6921d560a3416e64",
+      "relpath": "source-beliveau2017_desc-cimbi36_space-fsaverage_den-164k_hemi-L_feature.func.gii",
+      "sha256": "a9877a7b8ce2cfcc665bba7b41026daefa62d279683d4b80ae85f960cf4bbf8a",
+      "suffix": "feature"
+    },
+    {
+      "bytes": 684155,
+      "dataset": "annotations",
+      "entities": {
+        "density": "164k",
+        "desc": "cimbi36",
+        "hemi": "R",
+        "source": "beliveau2017",
+        "space": "fsaverage"
+      },
+      "extension": ".func.gii",
+      "md5": "d31200bc45b31953f6d8c3632b5d7044",
+      "relpath": "source-beliveau2017_desc-cimbi36_space-fsaverage_den-164k_hemi-R_feature.func.gii",
+      "sha256": "878711d664d43113f77c2d3b0ea9ad9772cd11d3753255045f78a934b6dba4f9",
+      "suffix": "feature"
+    },
+    {
+      "bytes": 2194374,
+      "dataset": "annotations",
+      "entities": {
+        "desc": "cumi101",
+        "resolution": "1mm",
+        "source": "beliveau2017",
+        "space": "MNI152"
+      },
+      "extension": ".nii.gz",
+      "md5": "5d1284e2a9e3401ac82c3f1c425cffb1",
+      "relpath": "source-beliveau2017_desc-cumi101_space-MNI152_res-1mm_feature.nii.gz",
+      "sha256": "36e88d58893ee528d386ed528d5da9a4d7b996f4a179565045c612c73f9596d3",
+      "suffix": "feature"
+    },
+    {
+      "bytes": 708039,
+      "dataset": "annotations",
+      "entities": {
+        "density": "164k",
+        "desc": "cumi101",
+        "hemi": "L",
+        "source": "beliveau2017",
+        "space": "fsaverage"
+      },
+      "extension": ".func.gii",
+      "md5": "e76c623cb51a28f2105d26dab0f2ebe0",
+      "relpath": "source-beliveau2017_desc-cumi101_space-fsaverage_den-164k_hemi-L_feature.func.gii",
+      "sha256": "17cf937fa4bad98674c597796d850310465d80876afe909b7db3ed86bc8fe26a",
+      "suffix": "feature"
+    },
+    {
+      "bytes": 706727,
+      "dataset": "annotations",
+      "entities": {
+        "density": "164k",
+        "desc": "cumi101",
+        "hemi": "R",
+        "source": "beliveau2017",
+        "space": "fsaverage"
+      },
+      "extension": ".func.gii",
+      "md5": "7b5bab02f7edbdc255b5c72c93189d4e",
+      "relpath": "source-beliveau2017_desc-cumi101_space-fsaverage_den-164k_hemi-R_feature.func.gii",
+      "sha256": "8a54428c6d7ef95cc2fab52e9b09241bb52581ba2986a154594b8df0afe532fd",
+      "suffix": "feature"
+    },
+    {
+      "bytes": 2457718,
+      "dataset": "annotations",
+      "entities": {
+        "desc": "dasb",
+        "resolution": "1mm",
+        "source": "beliveau2017",
+        "space": "MNI152"
+      },
+      "extension": ".nii.gz",
+      "md5": "7ccea5d10ff4421b88ce859159039057",
+      "relpath": "source-beliveau2017_desc-dasb_space-MNI152_res-1mm_feature.nii.gz",
+      "sha256": "f9d65eb2b32b63fe19f5424c66da91ba4729354c0d4b1a2abee47c8b02bcac9a",
+      "suffix": "feature"
+    },
+    {
+      "bytes": 692595,
+      "dataset": "annotations",
+      "entities": {
+        "density": "164k",
+        "desc": "dasb",
+        "hemi": "L",
+        "source": "beliveau2017",
+        "space": "fsaverage"
+      },
+      "extension": ".func.gii",
+      "md5": "21fb41e524fbb5cdf2d60a3ffdd49712",
+      "relpath": "source-beliveau2017_desc-dasb_space-fsaverage_den-164k_hemi-L_feature.func.gii",
+      "sha256": "8bd65093d77f73453c7d1d9a082c7e73ffb655ac70882d904ba60f6947d3a392",
+      "suffix": "feature"
+    },
+    {
+      "bytes": 691623,
+      "dataset": "annotations",
+      "entities": {
+        "density": "164k",
+        "desc": "dasb",
+        "hemi": "R",
+        "source": "beliveau2017",
+        "space": "fsaverage"
+      },
+      "extension": ".func.gii",
+      "md5": "e4921dcc6da907318ef47d7b15250b84",
+      "relpath": "source-beliveau2017_desc-dasb_space-fsaverage_den-164k_hemi-R_feature.func.gii",
+      "sha256": "46dbcf80585c27b10d32c0d6e8d4d2eb5a2e010f4f5f3d8b702855d0cf70ea1b",
+      "suffix": "feature"
+    },
+    {
+      "bytes": 2374138,
+      "dataset": "annotations",
+      "entities": {
+        "desc": "sb207145",
+        "resolution": "1mm",
+        "source": "beliveau2017",
+        "space": "MNI152"
+      },
+      "extension": ".nii.gz",
+      "md5": "a9195d94a8ae80b617bd232ac890f17d",
+      "relpath": "source-beliveau2017_desc-sb207145_space-MNI152_res-1mm_feature.nii.gz",
+      "sha256": "0949f9ddcea57ce894d3f22342dbc7d5c05703f8be75c6fed80fe50fcb1b9295",
+      "suffix": "feature"
+    },
+    {
+      "bytes": 701567,
+      "dataset": "annotations",
+      "entities": {
+        "density": "164k",
+        "desc": "sb207145",
+        "hemi": "L",
+        "source": "beliveau2017",
+        "space": "fsaverage"
+      },
+      "extension": ".func.gii",
+      "md5": "5520fb0ed11a4037b22de7b63fa9704b",
+      "relpath": "source-beliveau2017_desc-sb207145_space-fsaverage_den-164k_hemi-L_feature.func.gii",
+      "sha256": "1265a7006e6c7edca802eb68d098478034e5c61b4469f4220939e933937cf8f4",
+      "suffix": "feature"
+    },
+    {
+      "bytes": 701875,
+      "dataset": "annotations",
+      "entities": {
+        "density": "164k",
+        "desc": "sb207145",
+        "hemi": "R",
+        "source": "beliveau2017",
+        "space": "fsaverage"
+      },
+      "extension": ".func.gii",
+      "md5": "4bb6b0f54f2cdf3b3dba9e63cf3daa8d",
+      "relpath": "source-beliveau2017_desc-sb207145_space-fsaverage_den-164k_hemi-R_feature.func.gii",
+      "sha256": "d7b882a11e4fe85a94b4ac2734012c3dd52f625328732861187b5bd746a97660",
+      "suffix": "feature"
+    },
+    {
+      "bytes": 10708125,
+      "dataset": "annotations",
+      "entities": {
+        "desc": "mrb",
+        "resolution": "1mm",
+        "source": "ding2010",
+        "space": "MNI152"
+      },
+      "extension": ".nii.gz",
+      "md5": "10333676136be9ebe19c299ec9cb1170",
+      "relpath": "source-ding2010_desc-mrb_space-MNI152_res-1mm_feature.nii.gz",
+      "sha256": "9ca256ee2c9122940d921fa8200db921b9a41a0293d14645242c90d9b297ccfd",
+      "suffix": "feature"
+    },
+    {
+      "bytes": 25980789,
+      "dataset": "annotations",
+      "entities": {
+        "desc": "abp688",
+        "resolution": "1mm",
+        "source": "dubois2015",
+        "space": "MNI152"
+      },
+      "extension": ".nii.gz",
+      "md5": "23429b45d7926882537ac531e799b422",
+      "relpath": "source-dubois2015_desc-abp688_space-MNI152_res-1mm_feature.nii.gz",
+      "sha256": "cd06ca211d9ac63a0d6f3701fa13fc7e06de5493cf7afb97f83b8054026f1e27",
+      "suffix": "feature"
+    },
+    {
+      "bytes": 207312,
+      "dataset": "annotations",
+      "entities": {
+        "desc": "flumazenil",
+        "resolution": "3mm",
+        "source": "dukart2018",
+        "space": "MNI152"
+      },
+      "extension": ".nii.gz",
+      "md5": "d0e8c7ad747afafa3c56329c503b6ebe",
+      "relpath": "source-dukart2018_desc-flumazenil_space-MNI152_res-3mm_feature.nii.gz",
+      "sha256": "7dfaf29888689ec9363dfe3bf0e6351ecf6546665115a9d1a4757a3984440413",
+      "suffix": "feature"
+    },
+    {
+      "bytes": 202362,
+      "dataset": "annotations",
+      "entities": {
+        "desc": "fpcit",
+        "resolution": "3mm",
+        "source": "dukart2018",
+        "space": "MNI152"
+      },
+      "extension": ".nii.gz",
+      "md5": "c703674179b5656f7a020e5f21af54b6",
+      "relpath": "source-dukart2018_desc-fpcit_space-MNI152_res-3mm_feature.nii.gz",
+      "sha256": "8e15f109683ffe57d83c7e05aacd59ff38c5a5442193650f4142eae9aae71301",
+      "suffix": "feature"
+    },
+    {
+      "bytes": 174904,
+      "dataset": "annotations",
+      "entities": {
+        "desc": "madam",
+        "resolution": "3mm",
+        "source": "fazio2016",
+        "space": "MNI152"
+      },
+      "extension": ".nii.gz",
+      "md5": "7f32b5c0f1e51d0a225e61c6ad7a7293",
+      "relpath": "source-fazio2016_desc-madam_space-MNI152_res-3mm_feature.nii.gz",
+      "sha256": "ea1987e80ccc285d619686400d7fb9a811622d1fe40ea8f3a6b12df56bed3dd6",
+      "suffix": "feature"
+    },
+    {
+      "bytes": 12019304,
+      "dataset": "annotations",
+      "entities": {
+        "desc": "ucbj",
+        "resolution": "1mm",
+        "source": "finnema2016",
+        "space": "MNI152"
+      },
+      "extension": ".nii.gz",
+      "md5": "ddb0d9f6314728be8ef26073430c161d",
+      "relpath": "source-finnema2016_desc-ucbj_space-MNI152_res-1mm_feature.nii.gz",
+      "sha256": "478db28b0b55b23c408e7908a397944f50aaa2ae04a39452700c1c97167db75a",
+      "suffix": "feature"
+    },
+    {
+      "bytes": 11225023,
+      "dataset": "annotations",
+      "entities": {
+        "desc": "p943",
+        "resolution": "1mm",
+        "source": "gallezot2010",
+        "space": "MNI152"
+      },
+      "extension": ".nii.gz",
+      "md5": "a653c53adb6ce070a22243f88c301a79",
+      "relpath": "source-gallezot2010_desc-p943_space-MNI152_res-1mm_feature.nii.gz",
+      "sha256": "a2578c95909ee01f50c54d46600ce5b4e5ce562072a866f3d118cea962773430",
+      "suffix": "feature"
+    },
+    {
+      "bytes": 9880238,
+      "dataset": "annotations",
+      "entities": {
+        "desc": "gsk189254",
+        "resolution": "1mm",
+        "source": "gallezot2017",
+        "space": "MNI152"
+      },
+      "extension": ".nii.gz",
+      "md5": "33ab8b4bf7023a51a011e6d7acbfd79b",
+      "relpath": "source-gallezot2017_desc-gsk189254_space-MNI152_res-1mm_feature.nii.gz",
+      "sha256": "b85f57bd1f6b85ee6c59917d9d28e46e4536c19ea7047617ad7eea85afda85f0",
+      "suffix": "feature"
+    },
+    {
+      "bytes": 18944,
+      "dataset": "annotations",
+      "entities": {
+        "density": "4k",
+        "desc": "megalpha",
+        "hemi": "L",
+        "source": "hcps1200",
+        "space": "fsLR"
+      },
+      "extension": ".func.gii",
+      "md5": "7f6709b5a95206d4d78a9189605fdb1f",
+      "relpath": "source-hcps1200_desc-megalpha_space-fsLR_den-4k_hemi-L_feature.func.gii",
+      "sha256": "637680180b56a67203149d084c1553f785557a9b9ab2f67b1fb8bf01bfb12699",
+      "suffix": "feature"
+    },
+    {
+      "bytes": 18948,
+      "dataset": "annotations",
+      "entities": {
+        "density": "4k",
+        "desc": "megalpha",
+        "hemi": "R",
+        "source": "hcps1200",
+        "space": "fsLR"
+      },
+      "extension": ".func.gii",
+      "md5": "3b8d92a5b94e8d04c4c47da85652eb46",
+      "relpath": "source-hcps1200_desc-megalpha_space-fsLR_den-4k_hemi-R_feature.func.gii",
+      "sha256": "3b9ec73a306cff94f65b657fddb37f111698df0c991df80d1a96353971d24e51",
+      "suffix": "feature"
+    },
+    {
+      "bytes": 19000,
+      "dataset": "annotations",
+      "entities": {
+        "density": "4k",
+        "desc": "megbeta",
+        "hemi": "L",
+        "source": "hcps1200",
+        "space": "fsLR"
+      },
+      "extension": ".func.gii",
+      "md5": "32e0f0b14421f2f5654ba72d00c7292e",
+      "relpath": "source-hcps1200_desc-megbeta_space-fsLR_den-4k_hemi-L_feature.func.gii",
+      "sha256": "fd069a373ab247b847575de832217ad716d104e46499b24f6d25291ef9c13df8",
+      "suffix": "feature"
+    },
+    {
+      "bytes": 18932,
+      "dataset": "annotations",
+      "entities": {
+        "density": "4k",
+        "desc": "megbeta",
+        "hemi": "R",
+        "source": "hcps1200",
+        "space": "fsLR"
+      },
+      "extension": ".func.gii",
+      "md5": "a54083189af1cd53a860b4e21aa61fa1",
+      "relpath": "source-hcps1200_desc-megbeta_space-fsLR_den-4k_hemi-R_feature.func.gii",
+      "sha256": "81fc0db952d9107fa387015ef1b754bca1c13e8339e95e0e5453d6858827e9b4",
+      "suffix": "feature"
+    },
+    {
+      "bytes": 18716,
+      "dataset": "annotations",
+      "entities": {
+        "density": "4k",
+        "desc": "megdelta",
+        "hemi": "L",
+        "source": "hcps1200",
+        "space": "fsLR"
+      },
+      "extension": ".func.gii",
+      "md5": "5db3b83f8d64c55db702cea003eced8f",
+      "relpath": "source-hcps1200_desc-megdelta_space-fsLR_den-4k_hemi-L_feature.func.gii",
+      "sha256": "5e964ee31722ae53d6e10f912c1e3939b50d3317f618ba826dee3e80d7bf3b47",
+      "suffix": "feature"
+    },
+    {
+      "bytes": 18712,
+      "dataset": "annotations",
+      "entities": {
+        "density": "4k",
+        "desc": "megdelta",
+        "hemi": "R",
+        "source": "hcps1200",
+        "space": "fsLR"
+      },
+      "extension": ".func.gii",
+      "md5": "c6559a3eb807ac95e99905ebdcc7dbdd",
+      "relpath": "source-hcps1200_desc-megdelta_space-fsLR_den-4k_hemi-R_feature.func.gii",
+      "sha256": "9e7b22e6a7e940af192abca431bd59fdbceef49b31ed867910328de4640e6c6d",
+      "suffix": "feature"
+    },
+    {
+      "bytes": 19072,
+      "dataset": "annotations",
+      "entities": {
+        "density": "4k",
+        "desc": "meggamma1",
+        "hemi": "L",
+        "source": "hcps1200",
+        "space": "fsLR"
+      },
+      "extension": ".func.gii",
+      "md5": "578c8c77bfd9a63e31082e3366f3fbc9",
+      "relpath": "source-hcps1200_desc-meggamma1_space-fsLR_den-4k_hemi-L_feature.func.gii",
+      "sha256": "34881dfe0206d63011f0c0d3debbaa7820afaf3f2602cc4ea79595526c8249e5",
+      "suffix": "feature"
+    },
+    {
+      "bytes": 19120,
+      "dataset": "annotations",
+      "entities": {
+        "density": "4k",
+        "desc": "meggamma1",
+        "hemi": "R",
+        "source": "hcps1200",
+        "space": "fsLR"
+      },
+      "extension": ".func.gii",
+      "md5": "9ac80aa74dfaf037f26fa9c040c0a4e8",
+      "relpath": "source-hcps1200_desc-meggamma1_space-fsLR_den-4k_hemi-R_feature.func.gii",
+      "sha256": "b6e922d963e751e4c9509b6cfe545b9e5a181c8c90e5892b0063d23b6d1d4c24",
+      "suffix": "feature"
+    },
+    {
+      "bytes": 19244,
+      "dataset": "annotations",
+      "entities": {
+        "density": "4k",
+        "desc": "meggamma2",
+        "hemi": "L",
+        "source": "hcps1200",
+        "space": "fsLR"
+      },
+      "extension": ".func.gii",
+      "md5": "5bbd3f00d3140a965c489bd631b35f7c",
+      "relpath": "source-hcps1200_desc-meggamma2_space-fsLR_den-4k_hemi-L_feature.func.gii",
+      "sha256": "d0780681c4e6e46930039ce2b0528ff812dfbbdd838e96ef65697d8b08a520c8",
+      "suffix": "feature"
+    },
+    {
+      "bytes": 19332,
+      "dataset": "annotations",
+      "entities": {
+        "density": "4k",
+        "desc": "meggamma2",
+        "hemi": "R",
+        "source": "hcps1200",
+        "space": "fsLR"
+      },
+      "extension": ".func.gii",
+      "md5": "b235df678c8578221947c39e0c5d35f4",
+      "relpath": "source-hcps1200_desc-meggamma2_space-fsLR_den-4k_hemi-R_feature.func.gii",
+      "sha256": "aa13cc76753f46bdb7bf3ee0c1c46942f10154c7220520da8df52e97d7562713",
+      "suffix": "feature"
+    },
+    {
+      "bytes": 18648,
+      "dataset": "annotations",
+      "entities": {
+        "density": "4k",
+        "desc": "megtheta",
+        "hemi": "L",
+        "source": "hcps1200",
+        "space": "fsLR"
+      },
+      "extension": ".func.gii",
+      "md5": "6625037636732c489a004627957512c4",
+      "relpath": "source-hcps1200_desc-megtheta_space-fsLR_den-4k_hemi-L_feature.func.gii",
+      "sha256": "44df28ab6ebc6bce5a90089ba52bc763099efea90a378de52b26a160c4dfa9b8",
+      "suffix": "feature"
+    },
+    {
+      "bytes": 18688,
+      "dataset": "annotations",
+      "entities": {
+        "density": "4k",
+        "desc": "megtheta",
+        "hemi": "R",
+        "source": "hcps1200",
+        "space": "fsLR"
+      },
+      "extension": ".func.gii",
+      "md5": "ca5c487f9031b8bf25cb720b5e2ebf29",
+      "relpath": "source-hcps1200_desc-megtheta_space-fsLR_den-4k_hemi-R_feature.func.gii",
+      "sha256": "4feff2a0446d1d2b2f3d874bae6ea067d35622bf3e33ffe42f7b7498edc6766c",
+      "suffix": "feature"
+    },
+    {
+      "bytes": 19471,
+      "dataset": "annotations",
+      "entities": {
+        "density": "4k",
+        "desc": "megtimescale",
+        "hemi": "L",
+        "source": "hcps1200",
+        "space": "fsLR"
+      },
+      "extension": ".func.gii",
+      "md5": "fcf1df06d203527e6d09c5892a14b202",
+      "relpath": "source-hcps1200_desc-megtimescale_space-fsLR_den-4k_hemi-L_feature.func.gii",
+      "sha256": "e467a4495d41ea52766326fa10b5c109d560c753da5d6911dfb06e141c3f4504",
+      "suffix": "feature"
+    },
+    {
+      "bytes": 19467,
+      "dataset": "annotations",
+      "entities": {
+        "density": "4k",
+        "desc": "megtimescale",
+        "hemi": "R",
+        "source": "hcps1200",
+        "space": "fsLR"
+      },
+      "extension": ".func.gii",
+      "md5": "9a161778057b2aecc63a35d6d0c65a45",
+      "relpath": "source-hcps1200_desc-megtimescale_space-fsLR_den-4k_hemi-R_feature.func.gii",
+      "sha256": "b2fe87558a841e7fe4c4a2571bac5bdf6ab35721f620f4f2420d09df1ab54a72",
+      "suffix": "feature"
+    },
+    {
+      "bytes": 133562,
+      "dataset": "annotations",
+      "entities": {
+        "density": "32k",
+        "desc": "myelinmap",
+        "hemi": "L",
+        "source": "hcps1200",
+        "space": "fsLR"
+      },
+      "extension": ".func.gii",
+      "md5": "d633cbfe37fec25ed428d16f35780652",
+      "relpath": "source-hcps1200_desc-myelinmap_space-fsLR_den-32k_hemi-L_feature.func.gii",
+      "sha256": "841fb4085b9030d399ebe56170ab694e1c2b45ae19881eea42c15e80e9cf3e72",
+      "suffix": "feature"
+    },
+    {
+      "bytes": 133651,
+      "dataset": "annotations",
+      "entities": {
+        "density": "32k",
+        "desc": "myelinmap",
+        "hemi": "R",
+        "source": "hcps1200",
+        "space": "fsLR"
+      },
+      "extension": ".func.gii",
+      "md5": "0d7e844ee6a74d64e48e0a72a8a83291",
+      "relpath": "source-hcps1200_desc-myelinmap_space-fsLR_den-32k_hemi-R_feature.func.gii",
+      "sha256": "4d50792111e5131931f0c7dcff072f111923d0fe02de993f441e513c98fe25b2",
+      "suffix": "feature"
+    },
+    {
+      "bytes": 135779,
+      "dataset": "annotations",
+      "entities": {
+        "density": "32k",
+        "desc": "thickness",
+        "hemi": "L",
+        "source": "hcps1200",
+        "space": "fsLR"
+      },
+      "extension": ".func.gii",
+      "md5": "c4cfeae8608f570ecfee6f5ccc995e13",
+      "relpath": "source-hcps1200_desc-thickness_space-fsLR_den-32k_hemi-L_feature.func.gii",
+      "sha256": "6857a149467aac81ca49023eabec78888c0e8ff743944b8172d70d73e3d74fce",
+      "suffix": "feature"
+    },
+    {
+      "bytes": 135944,
+      "dataset": "annotations",
+      "entities": {
+        "density": "32k",
+        "desc": "thickness",
+        "hemi": "R",
+        "source": "hcps1200",
+        "space": "fsLR"
+      },
+      "extension": ".func.gii",
+      "md5": "1bdc330c2e87cb06766dbe5dac8ee043",
+      "relpath": "source-hcps1200_desc-thickness_space-fsLR_den-32k_hemi-R_feature.func.gii",
+      "sha256": "cc2c9189458161229cfbd9b3b86404c59625b7a7aa73b4c6b43cf85d6cde5871",
+      "suffix": "feature"
+    },
+    {
+      "bytes": 157534,
+      "dataset": "annotations",
+      "entities": {
+        "desc": "methylreboxetine",
+        "resolution": "3mm",
+        "source": "hesse2017",
+        "space": "MNI152"
+      },
+      "extension": ".nii.gz",
+      "md5": "b035fdeb7c986fe5ab6be444d6492cf2",
+      "relpath": "source-hesse2017_desc-methylreboxetine_space-MNI152_res-3mm_feature.nii.gz",
+      "sha256": "31b54ad208cd93c574aa5c6df4155399c552812ef6a74a2320577a1906a03aa6",
+      "suffix": "feature"
+    },
+    {
+      "bytes": 432327,
+      "dataset": "annotations",
+      "entities": {
+        "density": "164k",
+        "desc": "devexp",
+        "hemi": "R",
+        "source": "hill2010",
+        "space": "fsLR"
+      },
+      "extension": ".func.gii",
+      "md5": "94c3cd92b4ceca3c0fd1568a531ef2ad",
+      "relpath": "source-hill2010_desc-devexp_space-fsLR_den-164k_hemi-R_feature.func.gii",
+      "sha256": "1e79f0532bec2af247b9a2021dcc68aceb163230689297196c355f99d93a643c",
+      "suffix": "feature"
+    },
+    {
+      "bytes": 401031,
+      "dataset": "annotations",
+      "entities": {
+        "density": "164k",
+        "desc": "evoexp",
+        "hemi": "R",
+        "source": "hill2010",
+        "space": "fsLR"
+      },
+      "extension": ".func.gii",
+      "md5": "73879ae1806f48d03bea2c1ff1e14ea6",
+      "relpath": "source-hill2010_desc-evoexp_space-fsLR_den-164k_hemi-R_feature.func.gii",
+      "sha256": "cf4f953e4a4e1a22878fa6d066664e763b2a1e7d3ec3ccdd92f6b4f9bf21377c",
+      "suffix": "feature"
+    },
+    {
+      "bytes": 21898449,
+      "dataset": "annotations",
+      "entities": {
+        "desc": "flubatine",
+        "resolution": "1mm",
+        "source": "hillmer2016",
+        "space": "MNI152"
+      },
+      "extension": ".nii.gz",
+      "md5": "4b88cbfb677ff5a3fe8ff7e7cfdf8874",
+      "relpath": "source-hillmer2016_desc-flubatine_space-MNI152_res-1mm_feature.nii.gz",
+      "sha256": "68bf7a2539069a96a1afa26139d1af2b82d5838744733a3fcc8e7d5c77c63af1",
+      "suffix": "feature"
+    },
+    {
+      "bytes": 427287,
+      "dataset": "annotations",
+      "entities": {
+        "density": "32k",
+        "desc": "modal",
+        "hemi": "L",
+        "source": "hypercoil",
+        "space": "fsLR"
+      },
+      "extension": ".gii",
+      "md5": "1709ef5f0052403a2076f6dd1f731503",
+      "relpath": "source-hypercoil_desc-modal_space-fsLR_den-32k_hemi-L_rgba.gii",
+      "sha256": "ac9b6503985116b8737903e49a71f138a4a9d435cfe9c3d6e705751f952c6284",
+      "suffix": "rgba"
+    },
+    {
+      "bytes": 427259,
+      "dataset": "annotations",
+      "entities": {
+        "density": "32k",
+        "desc": "modal",
+        "hemi": "R",
+        "source": "hypercoil",
+        "space": "fsLR"
+      },
+      "extension": ".gii",
+      "md5": "e30cd7ffc56b931096902ef657f21319",
+      "relpath": "source-hypercoil_desc-modal_space-fsLR_den-32k_hemi-R_rgba.gii",
+      "sha256": "f6ce702de9267438c56ba9dcf704654a933ffa63de8d575b1910e60e862109ae",
+      "suffix": "rgba"
+    },
+    {
+      "bytes": 541755,
+      "dataset": "annotations",
+      "entities": {
+        "density": "41k",
+        "desc": "modal",
+        "hemi": "L",
+        "source": "hypercoil",
+        "space": "fsaverage"
+      },
+      "extension": ".gii",
+      "md5": "63a48785915d3b84328d213befd2ef83",
+      "relpath": "source-hypercoil_desc-modal_space-fsaverage_den-41k_hemi-L_rgba.gii",
+      "sha256": "59c74ad7213b7911941d174d1758b675ed841e20eaaaa79d1ccb534b9a1182d1",
+      "suffix": "rgba"
+    },
+    {
+      "bytes": 541915,
+      "dataset": "annotations",
+      "entities": {
+        "density": "41k",
+        "desc": "modal",
+        "hemi": "R",
+        "source": "hypercoil",
+        "space": "fsaverage"
+      },
+      "extension": ".gii",
+      "md5": "fc109ca3b2a54027e95c4498428b77cb",
+      "relpath": "source-hypercoil_desc-modal_space-fsaverage_den-41k_hemi-R_rgba.gii",
+      "sha256": "87985558b41c7d94d728fdb3c7aa795ac3fcee02c9d2114f5c496259e0afd341",
+      "suffix": "rgba"
+    },
+    {
+      "bytes": 36115,
+      "dataset": "annotations",
+      "entities": {
+        "density": "32k",
+        "desc": "network",
+        "hemi": "L",
+        "source": "hypercoil",
+        "space": "fsLR"
+      },
+      "extension": ".gii",
+      "md5": "572711a5f76bc5e5c12c15de4cc11a6b",
+      "relpath": "source-hypercoil_desc-network_space-fsLR_den-32k_hemi-L_rgba.gii",
+      "sha256": "bb63f7357f7ee87a0e4d3be2ee179db1dde330bf845c4a9c9bb3d88d72c2f344",
+      "suffix": "rgba"
+    },
+    {
+      "bytes": 36215,
+      "dataset": "annotations",
+      "entities": {
+        "density": "32k",
+        "desc": "network",
+        "hemi": "R",
+        "source": "hypercoil",
+        "space": "fsLR"
+      },
+      "extension": ".gii",
+      "md5": "6456420acf6b6e4a7de3c8c59903ca9d",
+      "relpath": "source-hypercoil_desc-network_space-fsLR_den-32k_hemi-R_rgba.gii",
+      "sha256": "7eb8e8aa24ba36f8aece303954c696e562653be47b60aeb1d8f954d619cdc590",
+      "suffix": "rgba"
+    },
+    {
+      "bytes": 201243,
+      "dataset": "annotations",
+      "entities": {
+        "density": "41k",
+        "desc": "network",
+        "hemi": "L",
+        "source": "hypercoil",
+        "space": "fsaverage"
+      },
+      "extension": ".gii",
+      "md5": "6511a21809768ef8c40eec5e7b04900f",
+      "relpath": "source-hypercoil_desc-network_space-fsaverage_den-41k_hemi-L_rgba.gii",
+      "sha256": "6da6e83e114adb8ebf6c13b5bb97a3163c328a73263dc1e3d39090a6d8f7e381",
+      "suffix": "rgba"
+    },
+    {
+      "bytes": 202535,
+      "dataset": "annotations",
+      "entities": {
+        "density": "41k",
+        "desc": "network",
+        "hemi": "R",
+        "source": "hypercoil",
+        "space": "fsaverage"
+      },
+      "extension": ".gii",
+      "md5": "bae9644d73d148f49fa0706e2e9b180a",
+      "relpath": "source-hypercoil_desc-network_space-fsaverage_den-41k_hemi-R_rgba.gii",
+      "sha256": "2b4ef5488cfbbe9199c4883ddb565a906e1a70b65e740e6cf8bfa16de6009c32",
+      "suffix": "rgba"
+    },
+    {
+      "bytes": 6935394,
+      "dataset": "annotations",
+      "entities": {
+        "desc": "fallypride",
+        "resolution": "1mm",
+        "source": "jaworska2020",
+        "space": "MNI152"
+      },
+      "extension": ".nii.gz",
+      "md5": "5a30f4cb0a4daae3830afcd290cd383b",
+      "relpath": "source-jaworska2020_desc-fallypride_space-MNI152_res-1mm_feature.nii.gz",
+      "sha256": "3777c9924af8c549395b3f339fc6008c5a8cd8509e2c31b779746137057d9da7",
+      "suffix": "feature"
+    },
+    {
+      "bytes": 152490,
+      "dataset": "annotations",
+      "entities": {
+        "desc": "sch23390",
+        "resolution": "3mm",
+        "source": "kaller2017",
+        "space": "MNI152"
+      },
+      "extension": ".nii.gz",
+      "md5": "e57031b5761f448fb667eba0557234de",
+      "relpath": "source-kaller2017_desc-sch23390_space-MNI152_res-3mm_feature.nii.gz",
+      "sha256": "fe069a4be688a91ad0799b784f3cf358f658d2b92ace105f1daeac5c7c169737",
+      "suffix": "feature"
+    },
+    {
+      "bytes": 158993,
+      "dataset": "annotations",
+      "entities": {
+        "desc": "carfentanil",
+        "resolution": "3mm",
+        "source": "kantonen2020",
+        "space": "MNI152"
+      },
+      "extension": ".nii.gz",
+      "md5": "3bceb339f11b6b259509fdbf76d97db5",
+      "relpath": "source-kantonen2020_desc-carfentanil_space-MNI152_res-3mm_feature.nii.gz",
+      "sha256": "3cc7e704beba2812cdd7362cff62352770fb3d87d7a7339cb9f8f24ccea2f485",
+      "suffix": "feature"
+    },
+    {
+      "bytes": 2104438,
+      "dataset": "annotations",
+      "entities": {
+        "desc": "fmpepd2",
+        "resolution": "1mm",
+        "source": "laurikainen2018",
+        "space": "MNI152"
+      },
+      "extension": ".nii.gz",
+      "md5": "d72c07ad574b195983eb119163ff93f7",
+      "relpath": "source-laurikainen2018_desc-fmpepd2_space-MNI152_res-1mm_feature.nii.gz",
+      "sha256": "39a70a39eca869ab081219dc442d6fb0f1c4eff3ebbe500f18f2d42dc41d6aad",
+      "suffix": "feature"
+    },
+    {
+      "bytes": 143361,
+      "dataset": "annotations",
+      "entities": {
+        "density": "32k",
+        "desc": "fcgradient01",
+        "hemi": "L",
+        "source": "margulies2016",
+        "space": "fsLR"
+      },
+      "extension": ".func.gii",
+      "md5": "f3ef7c4601a4e8f44cafc59afb8aaa30",
+      "relpath": "source-margulies2016_desc-fcgradient01_space-fsLR_den-32k_hemi-L_feature.func.gii",
+      "sha256": "0874d25a73db8845c780f89549b758c8dd8d4956acc68be5878a5a659e477c9a",
+      "suffix": "feature"
+    },
+    {
+      "bytes": 143597,
+      "dataset": "annotations",
+      "entities": {
+        "density": "32k",
+        "desc": "fcgradient01",
+        "hemi": "R",
+        "source": "margulies2016",
+        "space": "fsLR"
+      },
+      "extension": ".func.gii",
+      "md5": "463b8be657529800fd41ea3fc418c363",
+      "relpath": "source-margulies2016_desc-fcgradient01_space-fsLR_den-32k_hemi-R_feature.func.gii",
+      "sha256": "b229aecd63235f26e5f7ca23115399f096c645f6abb525a213d4582f6856173c",
+      "suffix": "feature"
+    },
+    {
+      "bytes": 147581,
+      "dataset": "annotations",
+      "entities": {
+        "density": "32k",
+        "desc": "fcgradient02",
+        "hemi": "L",
+        "source": "margulies2016",
+        "space": "fsLR"
+      },
+      "extension": ".func.gii",
+      "md5": "837c8e7aa719495b0fb5a07645b23983",
+      "relpath": "source-margulies2016_desc-fcgradient02_space-fsLR_den-32k_hemi-L_feature.func.gii",
+      "sha256": "87075d95f2a8c3f700d8f69a226892d520f6a3d37056a456fe3574fa29a1f3d8",
+      "suffix": "feature"
+    },
+    {
+      "bytes": 148245,
+      "dataset": "annotations",
+      "entities": {
+        "density": "32k",
+        "desc": "fcgradient02",
+        "hemi": "R",
+        "source": "margulies2016",
+        "space": "fsLR"
+      },
+      "extension": ".func.gii",
+      "md5": "1b1334761da62401f5519753500a49b0",
+      "relpath": "source-margulies2016_desc-fcgradient02_space-fsLR_den-32k_hemi-R_feature.func.gii",
+      "sha256": "a6b9320cc2e7baa107e5808e95512f3a69d25cb4b3e3444a09cce7670ba86945",
+      "suffix": "feature"
+    },
+    {
+      "bytes": 145865,
+      "dataset": "annotations",
+      "entities": {
+        "density": "32k",
+        "desc": "fcgradient03",
+        "hemi": "L",
+        "source": "margulies2016",
+        "space": "fsLR"
+      },
+      "extension": ".func.gii",
+      "md5": "f6f3264ff311c4d629ffdb7d499f7a76",
+      "relpath": "source-margulies2016_desc-fcgradient03_space-fsLR_den-32k_hemi-L_feature.func.gii",
+      "sha256": "1e136080c177a5b4f8d5908e1a15056f359ec1528668822f5a857245206db681",
+      "suffix": "feature"
+    },
+    {
+      "bytes": 146021,
+      "dataset": "annotations",
+      "entities": {
+        "density": "32k",
+        "desc": "fcgradient03",
+        "hemi": "R",
+        "source": "margulies2016",
+        "space": "fsLR"
+      },
+      "extension": ".func.gii",
+      "md5": "946d6c41a5cc46c7391323778fb580db",
+      "relpath": "source-margulies2016_desc-fcgradient03_space-fsLR_den-32k_hemi-R_feature.func.gii",
+      "sha256": "9b48155a714d9f544b8b5536bb40d542b679dd698ac6441414f866cdeb3cacd2",
+      "suffix": "feature"
+    },
+    {
+      "bytes": 148837,
+      "dataset": "annotations",
+      "entities": {
+        "density": "32k",
+        "desc": "fcgradient04",
+        "hemi": "L",
+        "source": "margulies2016",
+        "space": "fsLR"
+      },
+      "extension": ".func.gii",
+      "md5": "19b3a5d41e991edfbaf5ba6639670170",
+      "relpath": "source-margulies2016_desc-fcgradient04_space-fsLR_den-32k_hemi-L_feature.func.gii",
+      "sha256": "65dc77f2c551aec5319d7fb8696f782f55c97c2bad849e272585fcbfd1c17162",
+      "suffix": "feature"
+    },
+    {
+      "bytes": 148561,
+      "dataset": "annotations",
+      "entities": {
+        "density": "32k",
+        "desc": "fcgradient04",
+        "hemi": "R",
+        "source": "margulies2016",
+        "space": "fsLR"
+      },
+      "extension": ".func.gii",
+      "md5": "1d675f6bacb94dc2d5b14f0381837cf0",
+      "relpath": "source-margulies2016_desc-fcgradient04_space-fsLR_den-32k_hemi-R_feature.func.gii",
+      "sha256": "5413c40b9c5febdf1be398b64fcac9c0fcd4b4a4745aa098fa513c9f71cfea08",
+      "suffix": "feature"
+    },
+    {
+      "bytes": 146565,
+      "dataset": "annotations",
+      "entities": {
+        "density": "32k",
+        "desc": "fcgradient05",
+        "hemi": "L",
+        "source": "margulies2016",
+        "space": "fsLR"
+      },
+      "extension": ".func.gii",
+      "md5": "608d60276eebccafd47ab6277be9601c",
+      "relpath": "source-margulies2016_desc-fcgradient05_space-fsLR_den-32k_hemi-L_feature.func.gii",
+      "sha256": "d0fa8a2546140279600f2c0a9de7e4a2c60941d0f16dc10734b44c9e097376f7",
+      "suffix": "feature"
+    },
+    {
+      "bytes": 146813,
+      "dataset": "annotations",
+      "entities": {
+        "density": "32k",
+        "desc": "fcgradient05",
+        "hemi": "R",
+        "source": "margulies2016",
+        "space": "fsLR"
+      },
+      "extension": ".func.gii",
+      "md5": "7029a8ba95fb7df0f9c6d88afed3d842",
+      "relpath": "source-margulies2016_desc-fcgradient05_space-fsLR_den-32k_hemi-R_feature.func.gii",
+      "sha256": "a7ea5ebfe84d4b56b709297ac67d69462a08e7d2cc0b6cc061a3a66172b3f24e",
+      "suffix": "feature"
+    },
+    {
+      "bytes": 148401,
+      "dataset": "annotations",
+      "entities": {
+        "density": "32k",
+        "desc": "fcgradient06",
+        "hemi": "L",
+        "source": "margulies2016",
+        "space": "fsLR"
+      },
+      "extension": ".func.gii",
+      "md5": "4335bbd73eed786bbdcd5888dca9edce",
+      "relpath": "source-margulies2016_desc-fcgradient06_space-fsLR_den-32k_hemi-L_feature.func.gii",
+      "sha256": "1b3b2b29942022417abf22dfd538a9340d0dac263142444087aeec20b98ab531",
+      "suffix": "feature"
+    },
+    {
+      "bytes": 148581,
+      "dataset": "annotations",
+      "entities": {
+        "density": "32k",
+        "desc": "fcgradient06",
+        "hemi": "R",
+        "source": "margulies2016",
+        "space": "fsLR"
+      },
+      "extension": ".func.gii",
+      "md5": "cf0e2e94ba7a29e11277aa63990dfc89",
+      "relpath": "source-margulies2016_desc-fcgradient06_space-fsLR_den-32k_hemi-R_feature.func.gii",
+      "sha256": "0f0a9a69719a74751b202f626be39848cc6b8f10fab6fb4ab68127014b665fd2",
+      "suffix": "feature"
+    },
+    {
+      "bytes": 148277,
+      "dataset": "annotations",
+      "entities": {
+        "density": "32k",
+        "desc": "fcgradient07",
+        "hemi": "L",
+        "source": "margulies2016",
+        "space": "fsLR"
+      },
+      "extension": ".func.gii",
+      "md5": "d2bbcc4162774cf8ec8fb5355f72a3bf",
+      "relpath": "source-margulies2016_desc-fcgradient07_space-fsLR_den-32k_hemi-L_feature.func.gii",
+      "sha256": "933fdd3d63774b4ec9480db6532abb9e12eefbb639b0e84e024e1e9ea349465e",
+      "suffix": "feature"
+    },
+    {
+      "bytes": 148369,
+      "dataset": "annotations",
+      "entities": {
+        "density": "32k",
+        "desc": "fcgradient07",
+        "hemi": "R",
+        "source": "margulies2016",
+        "space": "fsLR"
+      },
+      "extension": ".func.gii",
+      "md5": "895187a70f8e2a8b194be91f0b1590a5",
+      "relpath": "source-margulies2016_desc-fcgradient07_space-fsLR_den-32k_hemi-R_feature.func.gii",
+      "sha256": "22bc02e70bd804eee3f93e33354e13eceba27e1dd2dc7154d2539558e0696329",
+      "suffix": "feature"
+    },
+    {
+      "bytes": 147693,
+      "dataset": "annotations",
+      "entities": {
+        "density": "32k",
+        "desc": "fcgradient08",
+        "hemi": "L",
+        "source": "margulies2016",
+        "space": "fsLR"
+      },
+      "extension": ".func.gii",
+      "md5": "f357c7145a4363c087ebadaa4b92bfbb",
+      "relpath": "source-margulies2016_desc-fcgradient08_space-fsLR_den-32k_hemi-L_feature.func.gii",
+      "sha256": "a68f27ad81689e68d8057e7ca9cb5b55e6dbbf6cec0772c4c4c8fd81fbfeaffc",
+      "suffix": "feature"
+    },
+    {
+      "bytes": 147773,
+      "dataset": "annotations",
+      "entities": {
+        "density": "32k",
+        "desc": "fcgradient08",
+        "hemi": "R",
+        "source": "margulies2016",
+        "space": "fsLR"
+      },
+      "extension": ".func.gii",
+      "md5": "4a835ce339d010064beddcb89fec43b5",
+      "relpath": "source-margulies2016_desc-fcgradient08_space-fsLR_den-32k_hemi-R_feature.func.gii",
+      "sha256": "a92250098516d001945ea1e115e3543852b5e4255722513205b9ab013b5bb35e",
+      "suffix": "feature"
+    },
+    {
+      "bytes": 146549,
+      "dataset": "annotations",
+      "entities": {
+        "density": "32k",
+        "desc": "fcgradient09",
+        "hemi": "L",
+        "source": "margulies2016",
+        "space": "fsLR"
+      },
+      "extension": ".func.gii",
+      "md5": "cab550d9eea2e1636eb6974bb4689271",
+      "relpath": "source-margulies2016_desc-fcgradient09_space-fsLR_den-32k_hemi-L_feature.func.gii",
+      "sha256": "85f6cd8d21125cca51a377ec58833646bff8161b2526cff6f2c6979d763edeaf",
+      "suffix": "feature"
+    },
+    {
+      "bytes": 146337,
+      "dataset": "annotations",
+      "entities": {
+        "density": "32k",
+        "desc": "fcgradient09",
+        "hemi": "R",
+        "source": "margulies2016",
+        "space": "fsLR"
+      },
+      "extension": ".func.gii",
+      "md5": "d539c68735f42c2ce70eda0dfb0c714c",
+      "relpath": "source-margulies2016_desc-fcgradient09_space-fsLR_den-32k_hemi-R_feature.func.gii",
+      "sha256": "d79988a2b1dd50bb0277da65c865b44de18da5b92cc1602b1e7904658ef84399",
+      "suffix": "feature"
+    },
+    {
+      "bytes": 147926,
+      "dataset": "annotations",
+      "entities": {
+        "density": "32k",
+        "desc": "fcgradient10",
+        "hemi": "L",
+        "source": "margulies2016",
+        "space": "fsLR"
+      },
+      "extension": ".func.gii",
+      "md5": "755b9d61162091dbaa5a15de3dec6c02",
+      "relpath": "source-margulies2016_desc-fcgradient10_space-fsLR_den-32k_hemi-L_feature.func.gii",
+      "sha256": "2c76e4d957f5e6e49258fe54ce82060dc5ab2a0b8fc800eff4afd4c48511316f",
+      "suffix": "feature"
+    },
+    {
+      "bytes": 148142,
+      "dataset": "annotations",
+      "entities": {
+        "density": "32k",
+        "desc": "fcgradient10",
+        "hemi": "R",
+        "source": "margulies2016",
+        "space": "fsLR"
+      },
+      "extension": ".func.gii",
+      "md5": "fcb889621c85b6871ac275d3d0d2773c",
+      "relpath": "source-margulies2016_desc-fcgradient10_space-fsLR_den-32k_hemi-R_feature.func.gii",
+      "sha256": "9b8d609acd162374805d54ba6cfd2ff01f31b3eaeab449c12e18823a288b34a9",
+      "suffix": "feature"
+    },
+    {
+      "bytes": 378017,
+      "dataset": "annotations",
+      "entities": {
+        "density": "164k",
+        "desc": "intersubjvar",
+        "hemi": "L",
+        "source": "mueller2013",
+        "space": "fsLR"
+      },
+      "extension": ".func.gii",
+      "md5": "e60d1b8bb942982120959754073f2248",
+      "relpath": "source-mueller2013_desc-intersubjvar_space-fsLR_den-164k_hemi-L_feature.func.gii",
+      "sha256": "87b61dddcfeda92b60c6d90ce2d70e4d9fde3ac1d0eabe6fa9c7025b1bf71898",
+      "suffix": "feature"
+    },
+    {
+      "bytes": 378853,
+      "dataset": "annotations",
+      "entities": {
+        "density": "164k",
+        "desc": "intersubjvar",
+        "hemi": "R",
+        "source": "mueller2013",
+        "space": "fsLR"
+      },
+      "extension": ".func.gii",
+      "md5": "250e34aabb02a03686306063be549e89",
+      "relpath": "source-mueller2013_desc-intersubjvar_space-fsLR_den-164k_hemi-R_feature.func.gii",
+      "sha256": "d9cffc5801029de2a8de6d14c342abe43e8a29db7d5de390f63f2d32402d506c",
+      "suffix": "feature"
+    },
+    {
+      "bytes": 10530428,
+      "dataset": "annotations",
+      "entities": {
+        "desc": "lsn3172176",
+        "resolution": "1mm",
+        "source": "naganawa2020",
+        "space": "MNI152"
+      },
+      "extension": ".nii.gz",
+      "md5": "4df88b8c43af410e4f6df5249d7aa2c6",
+      "relpath": "source-naganawa2020_desc-lsn3172176_space-MNI152_res-1mm_feature.nii.gz",
+      "sha256": "969efae18ef1d85be00c2d031f504cb99c76a13f333527196dc9cbc4dbd500f2",
+      "suffix": "feature"
+    },
+    {
+      "bytes": 1817390,
+      "dataset": "annotations",
+      "entities": {
+        "desc": "cogpc1",
+        "resolution": "2mm",
+        "source": "neurosynth",
+        "space": "MNI152"
+      },
+      "extension": ".nii.gz",
+      "md5": "bb6c53f7ef91c61bb597c7eaf5e4b076",
+      "relpath": "source-neurosynth_desc-cogpc1_space-MNI152_res-2mm_feature.nii.gz",
+      "sha256": "22402a4b4412c3d29ecb6aeac8e3a3d0d07f98054fb49cd969e3a7fa38f2e20e",
+      "suffix": "feature"
+    },
+    {
+      "bytes": 5358623,
+      "dataset": "annotations",
+      "entities": {
+        "desc": "flumazenil",
+        "resolution": "1mm",
+        "source": "norgaard2021",
+        "space": "MNI152"
+      },
+      "extension": ".nii.gz",
+      "md5": "e4eab79ed371d7362741f66bb44388d8",
+      "relpath": "source-norgaard2021_desc-flumazenil_space-MNI152_res-1mm_feature.nii.gz",
+      "sha256": "2d77c91a725d1884f2d808bbd3a104a609d58a7e810c584f2956b731fc6f7708",
+      "suffix": "feature"
+    },
+    {
+      "bytes": 673755,
+      "dataset": "annotations",
+      "entities": {
+        "density": "164k",
+        "desc": "flumazenil",
+        "hemi": "L",
+        "source": "norgaard2021",
+        "space": "fsaverage"
+      },
+      "extension": ".func.gii",
+      "md5": "3735d34649c932a9eecce57ff688030c",
+      "relpath": "source-norgaard2021_desc-flumazenil_space-fsaverage_den-164k_hemi-L_feature.func.gii",
+      "sha256": "7a12476c396290e30dacc8b2980519a9b70e76126d2dabf59da277d698226c3b",
+      "suffix": "feature"
+    },
+    {
+      "bytes": 672979,
+      "dataset": "annotations",
+      "entities": {
+        "density": "164k",
+        "desc": "flumazenil",
+        "hemi": "R",
+        "source": "norgaard2021",
+        "space": "fsaverage"
+      },
+      "extension": ".func.gii",
+      "md5": "4f711daa3327499295fb7e9b13552197",
+      "relpath": "source-norgaard2021_desc-flumazenil_space-fsaverage_den-164k_hemi-R_feature.func.gii",
+      "sha256": "d13e0bb6c61c7def7ec728d9b1e30b995b8c7361347b3ffd7f59003411ed13df",
+      "suffix": "feature"
+    },
+    {
+      "bytes": 10910192,
+      "dataset": "annotations",
+      "entities": {
+        "desc": "omar",
+        "resolution": "1mm",
+        "source": "normandin2015",
+        "space": "MNI152"
+      },
+      "extension": ".nii.gz",
+      "md5": "df9b898b4f1c012410148e7196003c95",
+      "relpath": "source-normandin2015_desc-omar_space-MNI152_res-1mm_feature.nii.gz",
+      "sha256": "6074b066eb3c223826064fe7cdbf1a4dcdec6810a3e569713267dca7c4865903",
+      "suffix": "feature"
+    },
+    {
+      "bytes": 15575820,
+      "dataset": "annotations",
+      "entities": {
+        "desc": "gsk215083",
+        "resolution": "1mm",
+        "source": "radnakrishnan2018",
+        "space": "MNI152"
+      },
+      "extension": ".nii.gz",
+      "md5": "dad6c6866c7d00fb4f5439a8545222a4",
+      "relpath": "source-radnakrishnan2018_desc-gsk215083_space-MNI152_res-1mm_feature.nii.gz",
+      "sha256": "ce36fa31b4ab735f5d2eb99479a85fb339f87fdc13131bc09098c66d38145032",
+      "suffix": "feature"
+    },
+    {
+      "bytes": 669164,
+      "dataset": "annotations",
+      "entities": {
+        "density": "164k",
+        "desc": "cbf",
+        "hemi": "L",
+        "source": "raichle",
+        "space": "fsLR"
+      },
+      "extension": ".func.gii",
+      "md5": "0962f6e9e9947ee2f34262543e5d3668",
+      "relpath": "source-raichle_desc-cbf_space-fsLR_den-164k_hemi-L_feature.func.gii",
+      "sha256": "0874314bc4ba0642ad38fbef16b95be1074276b60f6d1d5203ccc332f7d51529",
+      "suffix": "feature"
+    },
+    {
+      "bytes": 668717,
+      "dataset": "annotations",
+      "entities": {
+        "density": "164k",
+        "desc": "cbf",
+        "hemi": "R",
+        "source": "raichle",
+        "space": "fsLR"
+      },
+      "extension": ".func.gii",
+      "md5": "e6c2b2501139529c65c99b0bb8fe1fe8",
+      "relpath": "source-raichle_desc-cbf_space-fsLR_den-164k_hemi-R_feature.func.gii",
+      "sha256": "55afe79ad968ab39ec5ee5ba400ab725bdd1dffa05688278b6ba8a14c7264f42",
+      "suffix": "feature"
+    },
+    {
+      "bytes": 690128,
+      "dataset": "annotations",
+      "entities": {
+        "density": "164k",
+        "desc": "cbv",
+        "hemi": "L",
+        "source": "raichle",
+        "space": "fsLR"
+      },
+      "extension": ".func.gii",
+      "md5": "337b0ce11b94f16b4bc75b257e96f32e",
+      "relpath": "source-raichle_desc-cbv_space-fsLR_den-164k_hemi-L_feature.func.gii",
+      "sha256": "a8aaa188d46ca0d4acf876f555d0fc143b84b395a7f58afbfdfa60ef8659a090",
+      "suffix": "feature"
+    },
+    {
+      "bytes": 689333,
+      "dataset": "annotations",
+      "entities": {
+        "density": "164k",
+        "desc": "cbv",
+        "hemi": "R",
+        "source": "raichle",
+        "space": "fsLR"
+      },
+      "extension": ".func.gii",
+      "md5": "2ad821ab3825457cb17c727af2525d57",
+      "relpath": "source-raichle_desc-cbv_space-fsLR_den-164k_hemi-R_feature.func.gii",
+      "sha256": "1feeda25beaaf6ffb1d6aa4b37c883d6b43e5467fc5e331fc7127a047154307e",
+      "suffix": "feature"
+    },
+    {
+      "bytes": 667428,
+      "dataset": "annotations",
+      "entities": {
+        "density": "164k",
+        "desc": "cmr02",
+        "hemi": "L",
+        "source": "raichle",
+        "space": "fsLR"
+      },
+      "extension": ".func.gii",
+      "md5": "a3b7aaf1d185f0d6b632ad7f87ad1dce",
+      "relpath": "source-raichle_desc-cmr02_space-fsLR_den-164k_hemi-L_feature.func.gii",
+      "sha256": "9923d16fbde2a06945097808ecb22b24ca74eff5266013dbb31b9d7233e8b445",
+      "suffix": "feature"
+    },
+    {
+      "bytes": 667617,
+      "dataset": "annotations",
+      "entities": {
+        "density": "164k",
+        "desc": "cmr02",
+        "hemi": "R",
+        "source": "raichle",
+        "space": "fsLR"
+      },
+      "extension": ".func.gii",
+      "md5": "c68e02d4a68cd064bd00e6ba8e265219",
+      "relpath": "source-raichle_desc-cmr02_space-fsLR_den-164k_hemi-R_feature.func.gii",
+      "sha256": "33d5a7ced94ef2f3f03d413e206d854568a217e303ef92aba791dd7d1a3fd654",
+      "suffix": "feature"
+    },
+    {
+      "bytes": 673302,
+      "dataset": "annotations",
+      "entities": {
+        "density": "164k",
+        "desc": "cmruglu",
+        "hemi": "L",
+        "source": "raichle",
+        "space": "fsLR"
+      },
+      "extension": ".func.gii",
+      "md5": "0f427e8f30382f5db7f267a82bb1d92c",
+      "relpath": "source-raichle_desc-cmruglu_space-fsLR_den-164k_hemi-L_feature.func.gii",
+      "sha256": "c36b6feb7ee6da127925e8cda44b55af888c05eb1ad1f131781347cc3e207a63",
+      "suffix": "feature"
+    },
+    {
+      "bytes": 671671,
+      "dataset": "annotations",
+      "entities": {
+        "density": "164k",
+        "desc": "cmruglu",
+        "hemi": "R",
+        "source": "raichle",
+        "space": "fsLR"
+      },
+      "extension": ".func.gii",
+      "md5": "ee06cb63b4c21ef661b7d86689bb59ab",
+      "relpath": "source-raichle_desc-cmruglu_space-fsLR_den-164k_hemi-R_feature.func.gii",
+      "sha256": "af3ea29bc19f159c2273e36723e97c82e4ebdfc70ed02f6600c44b7c7ef4dfdc",
+      "suffix": "feature"
+    },
+    {
+      "bytes": 125426,
+      "dataset": "annotations",
+      "entities": {
+        "density": "41k",
+        "desc": "scalinghcp",
+        "hemi": "L",
+        "source": "reardon2018",
+        "space": "civet"
+      },
+      "extension": ".func.gii",
+      "md5": "3236ded1f3db516ef1d31a90b3524e9f",
+      "relpath": "source-reardon2018_desc-scalinghcp_space-civet_den-41k_hemi-L_feature.func.gii",
+      "sha256": "870e857c5bc40d289eef7d5821470eaa0a6729c8a8e243e3e8e201513cbced8e",
+      "suffix": "feature"
+    },
+    {
+      "bytes": 127182,
+      "dataset": "annotations",
+      "entities": {
+        "density": "41k",
+        "desc": "scalinghcp",
+        "hemi": "R",
+        "source": "reardon2018",
+        "space": "civet"
+      },
+      "extension": ".func.gii",
+      "md5": "b57d2cff0c0e80cf9d65acb2bf7cbb26",
+      "relpath": "source-reardon2018_desc-scalinghcp_space-civet_den-41k_hemi-R_feature.func.gii",
+      "sha256": "d80d2f535e39a3b6095cadac2f9cd6164bebd8024735def5ceb3150b84a86c05",
+      "suffix": "feature"
+    },
+    {
+      "bytes": 171438,
+      "dataset": "annotations",
+      "entities": {
+        "density": "41k",
+        "desc": "scalingnih",
+        "hemi": "L",
+        "source": "reardon2018",
+        "space": "civet"
+      },
+      "extension": ".func.gii",
+      "md5": "dfb3b4e1b73a619f2cd26c303c770d54",
+      "relpath": "source-reardon2018_desc-scalingnih_space-civet_den-41k_hemi-L_feature.func.gii",
+      "sha256": "97ad0e659457ac90d92f60511dc6e9fb2e2040a5ecf34f53d997677ba8fc8fa8",
+      "suffix": "feature"
+    },
+    {
+      "bytes": 171646,
+      "dataset": "annotations",
+      "entities": {
+        "density": "41k",
+        "desc": "scalingnih",
+        "hemi": "R",
+        "source": "reardon2018",
+        "space": "civet"
+      },
+      "extension": ".func.gii",
+      "md5": "3d71892b49874ae253435223ee6a9503",
+      "relpath": "source-reardon2018_desc-scalingnih_space-civet_den-41k_hemi-R_feature.func.gii",
+      "sha256": "586cfa3ce1427b33b67700628c92e512b7ae4395ffc7c3deedb295b066b872d3",
+      "suffix": "feature"
+    },
+    {
+      "bytes": 171266,
+      "dataset": "annotations",
+      "entities": {
+        "density": "41k",
+        "desc": "scalingpnc",
+        "hemi": "L",
+        "source": "reardon2018",
+        "space": "civet"
+      },
+      "extension": ".func.gii",
+      "md5": "5385cc40294f5165d7324347a7301f02",
+      "relpath": "source-reardon2018_desc-scalingpnc_space-civet_den-41k_hemi-L_feature.func.gii",
+      "sha256": "8960b736ff7ff01d53b4d071ff4e6b8acf81b3abfea7e50a5335593cae3f7f29",
+      "suffix": "feature"
+    },
+    {
+      "bytes": 171358,
+      "dataset": "annotations",
+      "entities": {
+        "density": "41k",
+        "desc": "scalingpnc",
+        "hemi": "R",
+        "source": "reardon2018",
+        "space": "civet"
+      },
+      "extension": ".func.gii",
+      "md5": "3ba8aff22ebf26340f4aa8267777bfb3",
+      "relpath": "source-reardon2018_desc-scalingpnc_space-civet_den-41k_hemi-R_feature.func.gii",
+      "sha256": "1dd069307b0594828456a0ca2af87b8692339adddecfdf36683f5e6dfa1e2b03",
+      "suffix": "feature"
+    },
+    {
+      "bytes": 23344858,
+      "dataset": "annotations",
+      "entities": {
+        "desc": "abp688",
+        "resolution": "1mm",
+        "source": "rosaneto",
+        "space": "MNI152"
+      },
+      "extension": ".nii.gz",
+      "md5": "c966cc351e36769f4ce945d07199ea08",
+      "relpath": "source-rosaneto_desc-abp688_space-MNI152_res-1mm_feature.nii.gz",
+      "sha256": "59db70df314af9a2485430fc1664015d85fb9f1bb6e255b84e7368221d56fee1",
+      "suffix": "feature"
+    },
+    {
+      "bytes": 17725425,
+      "dataset": "annotations",
+      "entities": {
+        "desc": "flb457",
+        "resolution": "1mm",
+        "source": "sandiego2015",
+        "space": "MNI152"
+      },
+      "extension": ".nii.gz",
+      "md5": "80380e0663468ac16c887fc8f5c89064",
+      "relpath": "source-sandiego2015_desc-flb457_space-MNI152_res-1mm_feature.nii.gz",
+      "sha256": "57e11c656cfba19271f86e8a60de711807ab5b04448477fb67c7aa5c0418760f",
+      "suffix": "feature"
+    },
+    {
+      "bytes": 9795394,
+      "dataset": "annotations",
+      "entities": {
+        "desc": "fepe2i",
+        "resolution": "1mm",
+        "source": "sasaki2012",
+        "space": "MNI152"
+      },
+      "extension": ".nii.gz",
+      "md5": "c23a39856ffb1f45cd8ef1defd535166",
+      "relpath": "source-sasaki2012_desc-fepe2i_space-MNI152_res-1mm_feature.nii.gz",
+      "sha256": "4676ed48ede23c7edd0b6a4b2ff16db5bc933a87fe1e4d93b5b2ab19458bcdf9",
+      "suffix": "feature"
+    },
+    {
+      "bytes": 11674667,
+      "dataset": "annotations",
+      "entities": {
+        "desc": "meancbf",
+        "resolution": "1mm",
+        "source": "satterthwaite2014",
+        "space": "MNI152"
+      },
+      "extension": ".nii.gz",
+      "md5": "965011c681b616bc92754677f2317c0c",
+      "relpath": "source-satterthwaite2014_desc-meancbf_space-MNI152_res-1mm_feature.nii.gz",
+      "sha256": "275534fbc478520a45085b4f965eb0b2bacfc948f1c0f179f32bec91c682e154",
+      "suffix": "feature"
+    },
+    {
+      "bytes": 202929,
+      "dataset": "annotations",
+      "entities": {
+        "desc": "altanserin",
+        "resolution": "3mm",
+        "source": "savli2012",
+        "space": "MNI152"
+      },
+      "extension": ".nii.gz",
+      "md5": "15ef500ca7cf70171e45418f1bb459f3",
+      "relpath": "source-savli2012_desc-altanserin_space-MNI152_res-3mm_feature.nii.gz",
+      "sha256": "c938e3234a566908f476cf2d10847f59fab0ef14f5f90e554e2d5c9d921031a5",
+      "suffix": "feature"
+    },
+    {
+      "bytes": 146977,
+      "dataset": "annotations",
+      "entities": {
+        "desc": "dasb",
+        "resolution": "3mm",
+        "source": "savli2012",
+        "space": "MNI152"
+      },
+      "extension": ".nii.gz",
+      "md5": "cdd056d42721049b3a9fbb2f5c4abe1e",
+      "relpath": "source-savli2012_desc-dasb_space-MNI152_res-3mm_feature.nii.gz",
+      "sha256": "5cca8eb46e855235d9126deb1a1ad4c30d2fe72b8868b7cd4dd323b6077c901f",
+      "suffix": "feature"
+    },
+    {
+      "bytes": 179483,
+      "dataset": "annotations",
+      "entities": {
+        "desc": "p943",
+        "resolution": "3mm",
+        "source": "savli2012",
+        "space": "MNI152"
+      },
+      "extension": ".nii.gz",
+      "md5": "84cebc02d6418dc66f428463b2f0e279",
+      "relpath": "source-savli2012_desc-p943_space-MNI152_res-3mm_feature.nii.gz",
+      "sha256": "73885047cd03eac2227eaf12fc6d6986b6b58a15db2ca512322680fd47a0a9c8",
+      "suffix": "feature"
+    },
+    {
+      "bytes": 216754,
+      "dataset": "annotations",
+      "entities": {
+        "desc": "way100635",
+        "resolution": "3mm",
+        "source": "savli2012",
+        "space": "MNI152"
+      },
+      "extension": ".nii.gz",
+      "md5": "658e3db053b283c13dca122f803f2464",
+      "relpath": "source-savli2012_desc-way100635_space-MNI152_res-3mm_feature.nii.gz",
+      "sha256": "7385b5570046fc350d069b6115aef4b0a534a4b19db28349340b2520e279dbea",
+      "suffix": "feature"
+    },
+    {
+      "bytes": 5621601,
+      "dataset": "annotations",
+      "entities": {
+        "desc": "abp688",
+        "resolution": "1mm",
+        "source": "smart2019",
+        "space": "MNI152"
+      },
+      "extension": ".nii.gz",
+      "md5": "ae03fe0f0071a2e6223218d0f9ba2775",
+      "relpath": "source-smart2019_desc-abp688_space-MNI152_res-1mm_feature.nii.gz",
+      "sha256": "f612c99d473f15fbb68fde10ff4b4a0eef9f2e82a4988e9fdfdb7deed043b01f",
+      "suffix": "feature"
+    },
+    {
+      "bytes": 10660624,
+      "dataset": "annotations",
+      "entities": {
+        "desc": "flb457",
+        "resolution": "1mm",
+        "source": "smith2017",
+        "space": "MNI152"
+      },
+      "extension": ".nii.gz",
+      "md5": "94421a0e04d4385bcc9c4e830bedc988",
+      "relpath": "source-smith2017_desc-flb457_space-MNI152_res-1mm_feature.nii.gz",
+      "sha256": "c115692acfdf5fe2ae28c0e82e85cd346b76d9ac3e75ef9666ac818e5eb3201a",
+      "suffix": "feature"
+    },
+    {
+      "bytes": 145939,
+      "dataset": "annotations",
+      "entities": {
+        "density": "32k",
+        "desc": "SAaxis",
+        "hemi": "L",
+        "source": "sydnor2021",
+        "space": "fsLR"
+      },
+      "extension": ".func.gii",
+      "md5": "b15cca875e26a4d5281e4c0f7de698e7",
+      "relpath": "source-sydnor2021_desc-SAaxis_space-fsLR_den-32k_hemi-L_feature.func.gii",
+      "sha256": "4644875e6f4e4e5a63394d65bc76717a8039a2a4fc4bd09cc6165248ffd94df0",
+      "suffix": "feature"
+    },
+    {
+      "bytes": 146169,
+      "dataset": "annotations",
+      "entities": {
+        "density": "32k",
+        "desc": "SAaxis",
+        "hemi": "R",
+        "source": "sydnor2021",
+        "space": "fsLR"
+      },
+      "extension": ".func.gii",
+      "md5": "5a01ee61055ac887b2d8b1075d64fc2c",
+      "relpath": "source-sydnor2021_desc-SAaxis_space-fsLR_den-32k_hemi-R_feature.func.gii",
+      "sha256": "92bac1ac8d44dc03ded85225a68e5efdf607ea07910d619accd205779103c040",
+      "suffix": "feature"
+    },
+    {
+      "bytes": 3289581,
+      "dataset": "annotations",
+      "entities": {
+        "desc": "feobv",
+        "resolution": "2mm",
+        "source": "tuominen",
+        "space": "MNI152"
+      },
+      "extension": ".nii.gz",
+      "md5": "9789d43eefd33ce410b77da041dd0ad6",
+      "relpath": "source-tuominen_desc-feobv_space-MNI152_res-2mm_feature.nii.gz",
+      "sha256": "ed90346348b64fc4bcba7aa3b6044a9a15194103e8792ad7dbd7ccbc927ea9e5",
+      "suffix": "feature"
+    },
+    {
+      "bytes": 1540530,
+      "dataset": "annotations",
+      "entities": {
+        "desc": "carfentanil",
+        "resolution": "1mm",
+        "source": "turtonen2020",
+        "space": "MNI152"
+      },
+      "extension": ".nii.gz",
+      "md5": "4041b17d30bad447baa6382d977fb7bd",
+      "relpath": "source-turtonen2020_desc-carfentanil_space-MNI152_res-1mm_feature.nii.gz",
+      "sha256": "ccb3c9df4c322085da4aba1ea0c32d51756f28626707e85f707dbde750052a61",
+      "suffix": "feature"
+    },
+    {
+      "bytes": 147395,
+      "dataset": "annotations",
+      "entities": {
+        "density": "32k",
+        "desc": "FChomology",
+        "hemi": "L",
+        "source": "xu2020",
+        "space": "fsLR"
+      },
+      "extension": ".func.gii",
+      "md5": "9cc040c6f3ab78bbfdc74c305b0185e5",
+      "relpath": "source-xu2020_desc-FChomology_space-fsLR_den-32k_hemi-L_feature.func.gii",
+      "sha256": "c6a906aca8b0a4c127806be8e7a347857075fa1eb93986f770c728d092bf7670",
+      "suffix": "feature"
+    },
+    {
+      "bytes": 147672,
+      "dataset": "annotations",
+      "entities": {
+        "density": "32k",
+        "desc": "FChomology",
+        "hemi": "R",
+        "source": "xu2020",
+        "space": "fsLR"
+      },
+      "extension": ".func.gii",
+      "md5": "fc43c54f2b86cced8f416331d5e2c624",
+      "relpath": "source-xu2020_desc-FChomology_space-fsLR_den-32k_hemi-R_feature.func.gii",
+      "sha256": "5322cc83ad9fbba0100daea74c11ae02d7a28c61115d049b9d6bfde4a2e0c003",
+      "suffix": "feature"
+    },
+    {
+      "bytes": 160070,
+      "dataset": "annotations",
+      "entities": {
+        "density": "32k",
+        "desc": "evoexp",
+        "hemi": "L",
+        "source": "xu2020",
+        "space": "fsLR"
+      },
+      "extension": ".func.gii",
+      "md5": "4b54afbabb87da5e48b4b27ed4252ee5",
+      "relpath": "source-xu2020_desc-evoexp_space-fsLR_den-32k_hemi-L_feature.func.gii",
+      "sha256": "727366f6af082f076948ad88cb7f51577d6386ee168da7167dd109c134c5ab35",
+      "suffix": "feature"
+    },
+    {
+      "bytes": 159603,
+      "dataset": "annotations",
+      "entities": {
+        "density": "32k",
+        "desc": "evoexp",
+        "hemi": "R",
+        "source": "xu2020",
+        "space": "fsLR"
+      },
+      "extension": ".func.gii",
+      "md5": "6390e5d42bfdf3edd05f2cb85d6ae5e4",
+      "relpath": "source-xu2020_desc-evoexp_space-fsLR_den-32k_hemi-R_feature.func.gii",
+      "sha256": "0d4d8ee18cd555380586bd668059137efc1fb71f9852a94371f14b111a7e7fa2",
+      "suffix": "feature"
+    },
+    {
+      "bytes": 995,
+      "dataset": "annotations",
+      "entities": {},
+      "extension": null,
+      "md5": "1e3bc2f3f8f012f6ff46535a647f2216",
+      "relpath": "template_description.json",
+      "sha256": "f4575d626c7c45c6862882a27fe47e8f046014f5457bdfe34bc4ebf625ce8d90",
+      "suffix": null
+    },
+    {
+      "bytes": 1520,
+      "dataset": "tpl-ENIGMA",
+      "entities": {},
+      "extension": null,
+      "md5": "d621fd82be533bd8d570b54b237e6dcb",
+      "relpath": "LICENSE",
+      "sha256": "aecec6f9b8e75153c441e8332d349407df4082aaf367775df49553cb07f424fe",
+      "suffix": null
+    },
+    {
+      "bytes": 594,
+      "dataset": "tpl-ENIGMA",
+      "entities": {},
+      "extension": null,
+      "md5": "96949dc34279cb1a8ff9909d7454353e",
+      "relpath": "template_description.json",
+      "sha256": "51032eaa43e71548e84366d0556bb0f5128a51834fed7cdc52035d25abf61fd4",
+      "suffix": null
+    },
+    {
+      "bytes": 620744,
+      "dataset": "tpl-ENIGMA",
+      "entities": {
+        "hemi": "L",
+        "template": "ENIGMA"
+      },
+      "extension": ".surf.gii",
+      "md5": "5c7de687deac69bb8c50a7239c70d1ff",
+      "relpath": "tpl-ENIGMA_hemi-L_subcortex.surf.gii",
+      "sha256": "2b8726966be0f86184dd19e73e76e3bc35bd4408cda0b17ea9cd4fbfcdd7633a",
+      "suffix": "subcortex"
+    },
+    {
+      "bytes": 606328,
+      "dataset": "tpl-ENIGMA",
+      "entities": {
+        "hemi": "R",
+        "template": "ENIGMA"
+      },
+      "extension": ".surf.gii",
+      "md5": "87a1675828fa40756c79d146cd40fde8",
+      "relpath": "tpl-ENIGMA_hemi-R_subcortex.surf.gii",
+      "sha256": "5812b5c79553513254af1c8c1553a5a3f8eba8ddbb3ffa9be4555dfc1ac21d92",
+      "suffix": "subcortex"
+    },
+    {
+      "bytes": 843,
+      "dataset": "tpl-MNI152",
+      "entities": {},
+      "extension": null,
+      "md5": "d0c927ab8d4b390e13e8263cb848fb52",
+      "relpath": "template_description.json",
+      "sha256": "62fe9b8b376f6364b11aaf5124c68a5e165ae855a74042ccbc13808efae82b4e",
+      "suffix": null
+    },
+    {
+      "bytes": 15613441,
+      "dataset": "tpl-MNI152",
+      "entities": {
+        "resolution": "1mm",
+        "template": "MNI152NLin2009cAsym"
+      },
+      "extension": ".nii.gz",
+      "md5": "641805289be394d37834219dc0734119",
+      "relpath": "tpl-MNI152NLin2009cAsym_res-1mm_PD.nii.gz",
+      "sha256": "947c7a63de377870c6aa8e4adb236f17d4de6a093418398aaf6c5a29f85eacf4",
+      "suffix": "PD"
+    },
+    {
+      "bytes": 15883056,
+      "dataset": "tpl-MNI152",
+      "entities": {
+        "resolution": "1mm",
+        "template": "MNI152NLin2009cAsym"
+      },
+      "extension": ".nii.gz",
+      "md5": "1c2755d09abf4d61a21df6262d2e2da7",
+      "relpath": "tpl-MNI152NLin2009cAsym_res-1mm_T1w.nii.gz",
+      "sha256": "6dd074d6dd73e2485880caebbbdff0b3ff2eefdd96394258ab0891c0c6ed9e5a",
+      "suffix": "T1w"
+    },
+    {
+      "bytes": 15601050,
+      "dataset": "tpl-MNI152",
+      "entities": {
+        "resolution": "1mm",
+        "template": "MNI152NLin2009cAsym"
+      },
+      "extension": ".nii.gz",
+      "md5": "0d25f6767560861dadd4f8058c30fe20",
+      "relpath": "tpl-MNI152NLin2009cAsym_res-1mm_T2w.nii.gz",
+      "sha256": "7946e3e716853cf11485e20de7c204b62bf43de09f3cb657b44cc668321e9693",
+      "suffix": "T2w"
+    },
+    {
+      "bytes": 82231,
+      "dataset": "tpl-MNI152",
+      "entities": {
+        "desc": "brain",
+        "resolution": "1mm",
+        "template": "MNI152NLin2009cAsym"
+      },
+      "extension": ".nii.gz",
+      "md5": "78daefed3e2352d5afae5b5989b068c0",
+      "relpath": "tpl-MNI152NLin2009cAsym_res-1mm_desc-brain_mask.nii.gz",
+      "sha256": "c7e09980ddb1ab3d7c431ed1ec678e2b47f2246779e3c13b531c8b69650231a6",
+      "suffix": "mask"
+    },
+    {
+      "bytes": 3194852,
+      "dataset": "tpl-MNI152",
+      "entities": {
+        "label": "csf",
+        "resolution": "1mm",
+        "template": "MNI152NLin2009cAsym"
+      },
+      "extension": ".nii.gz",
+      "md5": "8bcb5a1d484eff94bd442afa26ffd152",
+      "relpath": "tpl-MNI152NLin2009cAsym_res-1mm_label-csf_probseg.nii.gz",
+      "sha256": "8472cd33966e00f4cbe8bbdb02f4113bfa370d09c08c5410349773fd7fa94008",
+      "suffix": "probseg"
+    },
+    {
+      "bytes": 4305493,
+      "dataset": "tpl-MNI152",
+      "entities": {
+        "label": "gm",
+        "resolution": "1mm",
+        "template": "MNI152NLin2009cAsym"
+      },
+      "extension": ".nii.gz",
+      "md5": "66084855d37f81c2b3bc5c4c9faf0174",
+      "relpath": "tpl-MNI152NLin2009cAsym_res-1mm_label-gm_probseg.nii.gz",
+      "sha256": "b1b8a1381acefb7f007340b9759416c44e6a1d955844f0e1825ef46fc3c6ce7b",
+      "suffix": "probseg"
+    },
+    {
+      "bytes": 3960603,
+      "dataset": "tpl-MNI152",
+      "entities": {
+        "label": "wm",
+        "resolution": "1mm",
+        "template": "MNI152NLin2009cAsym"
+      },
+      "extension": ".nii.gz",
+      "md5": "b3cf3d1c21057297d33420e4b4d186c7",
+      "relpath": "tpl-MNI152NLin2009cAsym_res-1mm_label-wm_probseg.nii.gz",
+      "sha256": "0425c82be092a327e7c864501a9e2b034f90d9fac12394c2836b681107fc1808",
+      "suffix": "probseg"
+    },
+    {
+      "bytes": 5426150,
+      "dataset": "tpl-MNI152",
+      "entities": {
+        "resolution": "2mm",
+        "template": "MNI152NLin2009cAsym"
+      },
+      "extension": ".nii.gz",
+      "md5": "7e57d1a4e5884df5474e5a7bff7082d5",
+      "relpath": "tpl-MNI152NLin2009cAsym_res-2mm_PD.nii.gz",
+      "sha256": "3668f92bd4735b05745b40e179baf57c3d6f9ab1bb3bfb8d435d7c4af00a9bcf",
+      "suffix": "PD"
+    },
+    {
+      "bytes": 5418841,
+      "dataset": "tpl-MNI152",
+      "entities": {
+        "resolution": "2mm",
+        "template": "MNI152NLin2009cAsym"
+      },
+      "extension": ".nii.gz",
+      "md5": "4683ae608ee8b2a314c93005f4b57e8f",
+      "relpath": "tpl-MNI152NLin2009cAsym_res-2mm_T1w.nii.gz",
+      "sha256": "2a9af2e528526b9624911d873298a3c12bebd4ce623272444736fc6a4b610d11",
+      "suffix": "T1w"
+    },
+    {
+      "bytes": 5047135,
+      "dataset": "tpl-MNI152",
+      "entities": {
+        "resolution": "2mm",
+        "template": "MNI152NLin2009cAsym"
+      },
+      "extension": ".nii.gz",
+      "md5": "6f79e5183b56868d3e359a85fb2c78ff",
+      "relpath": "tpl-MNI152NLin2009cAsym_res-2mm_T2w.nii.gz",
+      "sha256": "3325d821979db2505b0aafc0c975b350f259e0f1d7e7882d0af22fc00ad3376a",
+      "suffix": "T2w"
+    },
+    {
+      "bytes": 79609,
+      "dataset": "tpl-MNI152",
+      "entities": {
+        "desc": "brain",
+        "resolution": "2mm",
+        "template": "MNI152NLin2009cAsym"
+      },
+      "extension": ".nii.gz",
+      "md5": "8818e824ffbc1d415b4645f46f4b4977",
+      "relpath": "tpl-MNI152NLin2009cAsym_res-2mm_desc-brain_mask.nii.gz",
+      "sha256": "6e9a7061da5b563025772f25bdaa6538e3c4d293027a339d82d0108828fe235a",
+      "suffix": "mask"
+    },
+    {
+      "bytes": 1063193,
+      "dataset": "tpl-MNI152",
+      "entities": {
+        "label": "csf",
+        "resolution": "2mm",
+        "template": "MNI152NLin2009cAsym"
+      },
+      "extension": ".nii.gz",
+      "md5": "eaad2d413d06fc08528ba1bb90b84b61",
+      "relpath": "tpl-MNI152NLin2009cAsym_res-2mm_label-csf_probseg.nii.gz",
+      "sha256": "3acb7acc8968d08071460179076cc49a89ca51c7358f8673c41207e1621ed0c0",
+      "suffix": "probseg"
+    },
+    {
+      "bytes": 1459054,
+      "dataset": "tpl-MNI152",
+      "entities": {
+        "label": "gm",
+        "resolution": "2mm",
+        "template": "MNI152NLin2009cAsym"
+      },
+      "extension": ".nii.gz",
+      "md5": "fdb20e2dd8ebd368b783d5ce0994bac6",
+      "relpath": "tpl-MNI152NLin2009cAsym_res-2mm_label-gm_probseg.nii.gz",
+      "sha256": "f6f6e005e52ad3af57daee3423a8e2e222468c3a15b9b38c276919dddeda0a71",
+      "suffix": "probseg"
+    },
+    {
+      "bytes": 1329843,
+      "dataset": "tpl-MNI152",
+      "entities": {
+        "label": "wm",
+        "resolution": "2mm",
+        "template": "MNI152NLin2009cAsym"
+      },
+      "extension": ".nii.gz",
+      "md5": "bf31b62c2f952ae28828c6a9a74427bf",
+      "relpath": "tpl-MNI152NLin2009cAsym_res-2mm_label-wm_probseg.nii.gz",
+      "sha256": "2f47f80a937c4ae3196349ecded0dbcdf68ed4b2231377fa008b2f820263b75a",
+      "suffix": "probseg"
+    },
+    {
+      "bytes": 1667682,
+      "dataset": "tpl-MNI152",
+      "entities": {
+        "resolution": "3mm",
+        "template": "MNI152NLin2009cAsym"
+      },
+      "extension": ".nii.gz",
+      "md5": "7632843aa5d339525adc925831f39b2c",
+      "relpath": "tpl-MNI152NLin2009cAsym_res-3mm_PD.nii.gz",
+      "sha256": "aceaf88548fc8e885593254b2aa61d51102c43e5b48205a28915a8d262097e8d",
+      "suffix": "PD"
+    },
+    {
+      "bytes": 1666657,
+      "dataset": "tpl-MNI152",
+      "entities": {
+        "resolution": "3mm",
+        "template": "MNI152NLin2009cAsym"
+      },
+      "extension": ".nii.gz",
+      "md5": "10ef3173dbe5fc1a7825615cdf2e8b1d",
+      "relpath": "tpl-MNI152NLin2009cAsym_res-3mm_T1w.nii.gz",
+      "sha256": "961d774b8999cb1a52af846cbaa51645ec5382fec8f3d5bc7501c83346f99f3c",
+      "suffix": "T1w"
+    },
+    {
+      "bytes": 1553139,
+      "dataset": "tpl-MNI152",
+      "entities": {
+        "resolution": "3mm",
+        "template": "MNI152NLin2009cAsym"
+      },
+      "extension": ".nii.gz",
+      "md5": "462ca56fde6ea4052583d0cee9e91e02",
+      "relpath": "tpl-MNI152NLin2009cAsym_res-3mm_T2w.nii.gz",
+      "sha256": "cd3709f8058a0a84d34b564c83feafabd3cf60858843ff89a31140b1805250b2",
+      "suffix": "T2w"
+    },
+    {
+      "bytes": 27828,
+      "dataset": "tpl-MNI152",
+      "entities": {
+        "desc": "brain",
+        "resolution": "3mm",
+        "template": "MNI152NLin2009cAsym"
+      },
+      "extension": ".nii.gz",
+      "md5": "80ff54566d0d9ecc08db7885ef9b2fa7",
+      "relpath": "tpl-MNI152NLin2009cAsym_res-3mm_desc-brain_mask.nii.gz",
+      "sha256": "0ec055aae964e0a7653e9033eaf236f3c88be620dbc55d343877ec0c4c228a0b",
+      "suffix": "mask"
+    },
+    {
+      "bytes": 324859,
+      "dataset": "tpl-MNI152",
+      "entities": {
+        "label": "csf",
+        "resolution": "3mm",
+        "template": "MNI152NLin2009cAsym"
+      },
+      "extension": ".nii.gz",
+      "md5": "68bce0dfe2dd73673993f11b310c8439",
+      "relpath": "tpl-MNI152NLin2009cAsym_res-3mm_label-csf_probseg.nii.gz",
+      "sha256": "69a93611d02f4de87cbe118f74503afe954992904da3a5f73926ce0af35fb95d",
+      "suffix": "probseg"
+    },
+    {
+      "bytes": 439792,
+      "dataset": "tpl-MNI152",
+      "entities": {
+        "label": "gm",
+        "resolution": "3mm",
+        "template": "MNI152NLin2009cAsym"
+      },
+      "extension": ".nii.gz",
+      "md5": "1ae6dcb4451cdd100546c8e6751e38c0",
+      "relpath": "tpl-MNI152NLin2009cAsym_res-3mm_label-gm_probseg.nii.gz",
+      "sha256": "6b1b304c55d4261bd07560539e1a49f5808871cc770d8a193374c57099dec282",
+      "suffix": "probseg"
+    },
+    {
+      "bytes": 402551,
+      "dataset": "tpl-MNI152",
+      "entities": {
+        "label": "wm",
+        "resolution": "3mm",
+        "template": "MNI152NLin2009cAsym"
+      },
+      "extension": ".nii.gz",
+      "md5": "18964af790233f2cf8eeaddb16cbef8d",
+      "relpath": "tpl-MNI152NLin2009cAsym_res-3mm_label-wm_probseg.nii.gz",
+      "sha256": "c29e76d21ea2496634e4c698acab6891f406f3128c0e7b4c48ed30ef2499880d",
+      "suffix": "probseg"
+    },
+    {
+      "bytes": 11027773,
+      "dataset": "tpl-MNI152",
+      "entities": {
+        "resolution": "1mm",
+        "template": "MNI152NLin6Asym"
+      },
+      "extension": ".nii.gz",
+      "md5": "a50c78510a328cbb12d37e7d566109fe",
+      "relpath": "tpl-MNI152NLin6Asym_res-1mm_T1w.nii.gz",
+      "sha256": "f675946c0a077e0682885c3d6085f10acb0dd22b2274a6cbbf04969c08a77258",
+      "suffix": "T1w"
+    },
+    {
+      "bytes": 149930,
+      "dataset": "tpl-MNI152",
+      "entities": {
+        "desc": "brain",
+        "resolution": "1mm",
+        "template": "MNI152NLin6Asym"
+      },
+      "extension": ".nii.gz",
+      "md5": "f74c778d0bac6b6132d510cedb1a6efa",
+      "relpath": "tpl-MNI152NLin6Asym_res-1mm_desc-brain_mask.nii.gz",
+      "sha256": "6d540075dac093fa5070a929dc5ea52795d54cc9ab57fe1272086dc70314b428",
+      "suffix": "mask"
+    },
+    {
+      "bytes": 1412252,
+      "dataset": "tpl-MNI152",
+      "entities": {
+        "resolution": "2mm",
+        "template": "MNI152NLin6Asym"
+      },
+      "extension": ".nii.gz",
+      "md5": "b28139dd120e83da003d717b5ef51f42",
+      "relpath": "tpl-MNI152NLin6Asym_res-2mm_T1w.nii.gz",
+      "sha256": "2a814da50173599a857d96246dc057d548072bd6dffa499f75724dbad20792b1",
+      "suffix": "T1w"
+    },
+    {
+      "bytes": 28557,
+      "dataset": "tpl-MNI152",
+      "entities": {
+        "desc": "brain",
+        "resolution": "2mm",
+        "template": "MNI152NLin6Asym"
+      },
+      "extension": ".nii.gz",
+      "md5": "0bb024a75b8529860417c57ea806a0e2",
+      "relpath": "tpl-MNI152NLin6Asym_res-2mm_desc-brain_mask.nii.gz",
+      "sha256": "e4e2b284170271afdafe26ac0997b2af5a0f5ddac35e28a7e796b52e8bc5adb1",
+      "suffix": "mask"
+    },
+    {
+      "bytes": 1118,
+      "dataset": "tpl-SUIT",
+      "entities": {},
+      "extension": null,
+      "md5": "07ba7b9cb55d0edbce75ebd2216690ee",
+      "relpath": "LICENSE",
+      "sha256": "ac37906b8f37af1f8939729644709b82f72a991b4ce8881b4584af2f4fb957bb",
+      "suffix": null
+    },
+    {
+      "bytes": 674,
+      "dataset": "tpl-SUIT",
+      "entities": {},
+      "extension": null,
+      "md5": "5fb05fa389c36ef305b65e81dd291700",
+      "relpath": "template_description.json",
+      "sha256": "213b99740542a86f9cab2435e0243b126c6d6000d0098449328a1f435d85d6bf",
+      "suffix": null
+    },
+    {
+      "bytes": 590551,
+      "dataset": "tpl-SUIT",
+      "entities": {
+        "desc": "suitpy",
+        "template": "SUIT"
+      },
+      "extension": ".surf.gii",
+      "md5": "ede2ad2d0a4dc0dd28c1bfcb136fa78a",
+      "relpath": "tpl-SUIT_desc-suitpy_flat.surf.gii",
+      "sha256": "d8488577913047da8b0a47c2756f69e9383a4a476c4afc5d19f1f78e3d379e0d",
+      "suffix": "flat"
+    },
+    {
+      "bytes": 700714,
+      "dataset": "tpl-SUIT",
+      "entities": {
+        "space": "FSL",
+        "template": "SUIT"
+      },
+      "extension": ".surf.gii",
+      "md5": "ba926c73ab12306e832a1941ccb0adb8",
+      "relpath": "tpl-SUIT_space-FSL_pial.surf.gii",
+      "sha256": "e6120db6463de0efe819e84862f963fc95fb224d3e7de0af3dc2667674d07bd6",
+      "suffix": "pial"
+    },
+    {
+      "bytes": 699982,
+      "dataset": "tpl-SUIT",
+      "entities": {
+        "space": "FSL",
+        "template": "SUIT"
+      },
+      "extension": ".surf.gii",
+      "md5": "9d0d93764ae2d88ab88d7bcc0d4f9187",
+      "relpath": "tpl-SUIT_space-FSL_white.surf.gii",
+      "sha256": "a3aec0f84a6c803cfa07114954899c99386c414809f2f2b0d2a1445c090532cc",
+      "suffix": "white"
+    },
+    {
+      "bytes": 699733,
+      "dataset": "tpl-SUIT",
+      "entities": {
+        "space": "MNISymC",
+        "template": "SUIT"
+      },
+      "extension": ".surf.gii",
+      "md5": "eccebdf4f1213835e695ea7b94a631d8",
+      "relpath": "tpl-SUIT_space-MNISymC_pial.surf.gii",
+      "sha256": "312b999c95fd316ff0ba3c1482433ae5a489198d4bccbfda144440c9c87a82dd",
+      "suffix": "pial"
+    },
+    {
+      "bytes": 699709,
+      "dataset": "tpl-SUIT",
+      "entities": {
+        "space": "MNISymC",
+        "template": "SUIT"
+      },
+      "extension": ".surf.gii",
+      "md5": "f89c7a9acdc6f4d56fcb5739bfc8a7ad",
+      "relpath": "tpl-SUIT_space-MNISymC_white.surf.gii",
+      "sha256": "96793481f7f2a61066e0f9571da0d2977517c58000024b7aa3f7a20b278c5478",
+      "suffix": "white"
+    },
+    {
+      "bytes": 913778,
+      "dataset": "tpl-SUIT",
+      "entities": {
+        "space": "SPM",
+        "template": "SUIT"
+      },
+      "extension": ".surf.gii",
+      "md5": "680ef679a46e2170dd0a31f7e7fcee1f",
+      "relpath": "tpl-SUIT_space-SPM_pial.surf.gii",
+      "sha256": "accf200cf445c4f95e3a4fe96ea498bebf447f8c085e1cd72e836b3edb3c47d3",
+      "suffix": "pial"
+    },
+    {
+      "bytes": 699558,
+      "dataset": "tpl-SUIT",
+      "entities": {
+        "space": "SPM",
+        "template": "SUIT"
+      },
+      "extension": ".surf.gii",
+      "md5": "a9884df0af2da57d958d379c8cd72265",
+      "relpath": "tpl-SUIT_space-SPM_white.surf.gii",
+      "sha256": "903efc80859d71e72abc98e3752b106dc1e771b83f416603836cbb21665099c3",
+      "suffix": "white"
+    },
+    {
+      "bytes": 673430,
+      "dataset": "tpl-SUIT",
+      "entities": {
+        "space": "SUIT",
+        "template": "SUIT"
+      },
+      "extension": ".surf.gii",
+      "md5": "fffad95596a24e55b68ee0adcb7b9fc2",
+      "relpath": "tpl-SUIT_space-SUIT_pial.surf.gii",
+      "sha256": "9096cce11610da68b1f9c4682cbb113f67cfd3a34272b55268a924ec94be196a",
+      "suffix": "pial"
+    },
+    {
+      "bytes": 699542,
+      "dataset": "tpl-SUIT",
+      "entities": {
+        "space": "SUIT",
+        "template": "SUIT"
+      },
+      "extension": ".surf.gii",
+      "md5": "be42d2c473d30b7323d44926aab4041a",
+      "relpath": "tpl-SUIT_space-SUIT_white.surf.gii",
+      "sha256": "9d1f7c16c543e797759848c2d6612851d339dbdc055fc661861cc36afeb956d1",
+      "suffix": "white"
+    },
+    {
+      "bytes": 914,
+      "dataset": "tpl-civet",
+      "entities": {},
+      "extension": null,
+      "md5": "4900ea94b8172874f4b421b3380961cc",
+      "relpath": "template_description.json",
+      "sha256": "9eb8e321c3f41c78fb2b78f628de8f9ac5015b591ac558ad1cf93de3185dce91",
+      "suffix": null
+    },
+    {
+      "bytes": 3453,
+      "dataset": "tpl-civet",
+      "entities": {
+        "density": "164k",
+        "desc": "nomedialwall",
+        "hemi": "L",
+        "template": "civet"
+      },
+      "extension": ".label.gii",
+      "md5": "030a134290da0fa3cff566f2e59c0853",
+      "relpath": "tpl-civet_den-164k_hemi-L_desc-nomedialwall_dparc.label.gii",
+      "sha256": "86b1068191b54708f4d71365bde1f950881432299de4e4f095eb0cd7b8d370e2",
+      "suffix": "dparc"
+    },
+    {
+      "bytes": 810377,
+      "dataset": "tpl-civet",
+      "entities": {
+        "density": "164k",
+        "desc": "sulc",
+        "hemi": "L",
+        "template": "civet"
+      },
+      "extension": ".shape.gii",
+      "md5": "80252656db5c88e265b08f86d496a6a4",
+      "relpath": "tpl-civet_den-164k_hemi-L_desc-sulc_midthickness.shape.gii",
+      "sha256": "1041faf4b76c62dad979fdf85e6bad9f4d19ce459a87e63c6eca66d42fc760d7",
+      "suffix": "midthickness"
+    },
+    {
+      "bytes": 746015,
+      "dataset": "tpl-civet",
+      "entities": {
+        "density": "164k",
+        "desc": "vaavg",
+        "hemi": "L",
+        "template": "civet"
+      },
+      "extension": ".shape.gii",
+      "md5": "7eb4af8d466069b2d1088d9b37a83549",
+      "relpath": "tpl-civet_den-164k_hemi-L_desc-vaavg_midthickness.shape.gii",
+      "sha256": "080b43cab1e0822189c8ec770661575540af8d43d37b4d2ede670ff447f02ff1",
+      "suffix": "midthickness"
+    },
+    {
+      "bytes": 3860483,
+      "dataset": "tpl-civet",
+      "entities": {
+        "density": "164k",
+        "hemi": "L",
+        "template": "civet"
+      },
+      "extension": ".surf.gii",
+      "md5": "f79b2e5941fa0dc3231ebc53a0686b87",
+      "relpath": "tpl-civet_den-164k_hemi-L_inflated.surf.gii",
+      "sha256": "9d24eefa6658dbd90318ab8826c0be6f5ddcc21da5ad823aedc99c5f0aa1d77b",
+      "suffix": "inflated"
+    },
+    {
+      "bytes": 3833949,
+      "dataset": "tpl-civet",
+      "entities": {
+        "density": "164k",
+        "hemi": "L",
+        "template": "civet"
+      },
+      "extension": ".surf.gii",
+      "md5": "a04b2d20c9f6115aa4cfa006273947a5",
+      "relpath": "tpl-civet_den-164k_hemi-L_midthickness.surf.gii",
+      "sha256": "053badead66fbcb56b48d53f0a01d19244ac7c70331e264c666c8ef8fd897a80",
+      "suffix": "midthickness"
+    },
+    {
+      "bytes": 3845089,
+      "dataset": "tpl-civet",
+      "entities": {
+        "density": "164k",
+        "hemi": "L",
+        "template": "civet"
+      },
+      "extension": ".surf.gii",
+      "md5": "956c576ca36658d34b7bba034941e3af",
+      "relpath": "tpl-civet_den-164k_hemi-L_sphere.surf.gii",
+      "sha256": "46d68d37fce104645044464cb5d9ef18034bce228345d289af027d64ed585ffa",
+      "suffix": "sphere"
+    },
+    {
+      "bytes": 3855939,
+      "dataset": "tpl-civet",
+      "entities": {
+        "density": "164k",
+        "hemi": "L",
+        "template": "civet"
+      },
+      "extension": ".surf.gii",
+      "md5": "af9301479bb7ad00edc2a0bee946413a",
+      "relpath": "tpl-civet_den-164k_hemi-L_veryinflated.surf.gii",
+      "sha256": "d7f2378d74786029b3d89bd95bd5037a775ae175d09a921e0614e8ec5ce066cd",
+      "suffix": "veryinflated"
+    },
+    {
+      "bytes": 3830149,
+      "dataset": "tpl-civet",
+      "entities": {
+        "density": "164k",
+        "hemi": "L",
+        "template": "civet"
+      },
+      "extension": ".surf.gii",
+      "md5": "eebed484a05b5b0fc4a71ef3ff399d36",
+      "relpath": "tpl-civet_den-164k_hemi-L_white.surf.gii",
+      "sha256": "5e6725ab0e779ef0ae44254f497b9fb6f67959bc18d14fe6fbf83e554d772fc2",
+      "suffix": "white"
+    },
+    {
+      "bytes": 3453,
+      "dataset": "tpl-civet",
+      "entities": {
+        "density": "164k",
+        "desc": "nomedialwall",
+        "hemi": "R",
+        "template": "civet"
+      },
+      "extension": ".label.gii",
+      "md5": "030a134290da0fa3cff566f2e59c0853",
+      "relpath": "tpl-civet_den-164k_hemi-R_desc-nomedialwall_dparc.label.gii",
+      "sha256": "86b1068191b54708f4d71365bde1f950881432299de4e4f095eb0cd7b8d370e2",
+      "suffix": "dparc"
+    },
+    {
+      "bytes": 810513,
+      "dataset": "tpl-civet",
+      "entities": {
+        "density": "164k",
+        "desc": "sulc",
+        "hemi": "R",
+        "template": "civet"
+      },
+      "extension": ".shape.gii",
+      "md5": "c3eafd9f53c99475f72cfc124d29dc27",
+      "relpath": "tpl-civet_den-164k_hemi-R_desc-sulc_midthickness.shape.gii",
+      "sha256": "9e72ad0ec61b59fa3d03ef8e43fa01196336bcc7e95be6ceeccd28e9beb243c3",
+      "suffix": "midthickness"
+    },
+    {
+      "bytes": 746043,
+      "dataset": "tpl-civet",
+      "entities": {
+        "density": "164k",
+        "desc": "vaavg",
+        "hemi": "R",
+        "template": "civet"
+      },
+      "extension": ".shape.gii",
+      "md5": "cc7b1f481ded7ea86a29388cdf7266c6",
+      "relpath": "tpl-civet_den-164k_hemi-R_desc-vaavg_midthickness.shape.gii",
+      "sha256": "72f018aa11abdb2087004e37f2b106adb3d5849137f63ea448099d9cd650682e",
+      "suffix": "midthickness"
+    },
+    {
+      "bytes": 4025883,
+      "dataset": "tpl-civet",
+      "entities": {
+        "density": "164k",
+        "hemi": "R",
+        "template": "civet"
+      },
+      "extension": ".surf.gii",
+      "md5": "4031d7d8f323313627d2d195f53b4542",
+      "relpath": "tpl-civet_den-164k_hemi-R_inflated.surf.gii",
+      "sha256": "f130680ef31b138fa29b6a8e446196a2c268631ec1d9f335193a27a7e30b7794",
+      "suffix": "inflated"
+    },
+    {
+      "bytes": 4000961,
+      "dataset": "tpl-civet",
+      "entities": {
+        "density": "164k",
+        "hemi": "R",
+        "template": "civet"
+      },
+      "extension": ".surf.gii",
+      "md5": "530aa7944389daaaa31efd8fdb20525c",
+      "relpath": "tpl-civet_den-164k_hemi-R_midthickness.surf.gii",
+      "sha256": "e5577ecdc4999b69a47ccc6a7d9d99285575fcbde250b0872ab55d2a82cdc42a",
+      "suffix": "midthickness"
+    },
+    {
+      "bytes": 4011349,
+      "dataset": "tpl-civet",
+      "entities": {
+        "density": "164k",
+        "hemi": "R",
+        "template": "civet"
+      },
+      "extension": ".surf.gii",
+      "md5": "3f6c4563e9af065528dce8de15d4056e",
+      "relpath": "tpl-civet_den-164k_hemi-R_sphere.surf.gii",
+      "sha256": "f10245e834611f829c6cb6249ac0775d03b8332cb7cc88d4c333380c96374afe",
+      "suffix": "sphere"
+    },
+    {
+      "bytes": 4020999,
+      "dataset": "tpl-civet",
+      "entities": {
+        "density": "164k",
+        "hemi": "R",
+        "template": "civet"
+      },
+      "extension": ".surf.gii",
+      "md5": "d344da6a1655cd84f8727b97896a2904",
+      "relpath": "tpl-civet_den-164k_hemi-R_veryinflated.surf.gii",
+      "sha256": "8fe89100c494db3a13cc23f5d488fe30fcf506623bbb8722c5a75627caaaa4e3",
+      "suffix": "veryinflated"
+    },
+    {
+      "bytes": 3996257,
+      "dataset": "tpl-civet",
+      "entities": {
+        "density": "164k",
+        "hemi": "R",
+        "template": "civet"
+      },
+      "extension": ".surf.gii",
+      "md5": "7fa9e0b94845e80a5b8776fd1369deec",
+      "relpath": "tpl-civet_den-164k_hemi-R_white.surf.gii",
+      "sha256": "82ac303d7f469278d5c5923b9b49fab3522a4c03eda9f3e307ca79f4e9e1cdce",
+      "suffix": "white"
+    },
+    {
+      "bytes": 1868,
+      "dataset": "tpl-civet",
+      "entities": {
+        "density": "41k",
+        "desc": "nomedialwall",
+        "hemi": "L",
+        "template": "civet"
+      },
+      "extension": ".label.gii",
+      "md5": "7c0a3a84c4cf2506b26bccde83d3a891",
+      "relpath": "tpl-civet_den-41k_hemi-L_desc-nomedialwall_dparc.label.gii",
+      "sha256": "6c1cf8576042f0cb66e334aee16e1b1b2b33db7c1f29edfcb8ee989db55839e8",
+      "suffix": "dparc"
+    },
+    {
+      "bytes": 203282,
+      "dataset": "tpl-civet",
+      "entities": {
+        "density": "41k",
+        "desc": "sulc",
+        "hemi": "L",
+        "template": "civet"
+      },
+      "extension": ".shape.gii",
+      "md5": "f7fade119d6a9c28c239836e0b951d28",
+      "relpath": "tpl-civet_den-41k_hemi-L_desc-sulc_midthickness.shape.gii",
+      "sha256": "d37fbc12a8f8e5a7f6ee1587cffaaefaad670460375e51220d434cf180832a76",
+      "suffix": "midthickness"
+    },
+    {
+      "bytes": 190366,
+      "dataset": "tpl-civet",
+      "entities": {
+        "density": "41k",
+        "desc": "vaavg",
+        "hemi": "L",
+        "template": "civet"
+      },
+      "extension": ".shape.gii",
+      "md5": "cd8226d25402ea2954e22128d1ce3cdf",
+      "relpath": "tpl-civet_den-41k_hemi-L_desc-vaavg_midthickness.shape.gii",
+      "sha256": "b9e6b1a7b40183ed1874133c5c45a1144ca77cf3ede3360c1fffeb8e2c26d662",
+      "suffix": "midthickness"
+    },
+    {
+      "bytes": 958926,
+      "dataset": "tpl-civet",
+      "entities": {
+        "density": "41k",
+        "hemi": "L",
+        "template": "civet"
+      },
+      "extension": ".surf.gii",
+      "md5": "80751a2fe387cc5b3eaedd3ed97d308d",
+      "relpath": "tpl-civet_den-41k_hemi-L_inflated.surf.gii",
+      "sha256": "d6e44525e4b3268da40ab28fa5412142e8b66be3a0a28629b34505d273298a52",
+      "suffix": "inflated"
+    },
+    {
+      "bytes": 953787,
+      "dataset": "tpl-civet",
+      "entities": {
+        "density": "41k",
+        "hemi": "L",
+        "template": "civet"
+      },
+      "extension": ".surf.gii",
+      "md5": "ea5ec91378cb5b7bc097e078c121ea41",
+      "relpath": "tpl-civet_den-41k_hemi-L_midthickness.surf.gii",
+      "sha256": "1003c1d4d844f7affa70204c3a8d1e99fdc69e8d33ecca82eb0c02448cba3e9b",
+      "suffix": "midthickness"
+    },
+    {
+      "bytes": 954655,
+      "dataset": "tpl-civet",
+      "entities": {
+        "density": "41k",
+        "hemi": "L",
+        "template": "civet"
+      },
+      "extension": ".surf.gii",
+      "md5": "6e58198c877e839609b00098079be272",
+      "relpath": "tpl-civet_den-41k_hemi-L_sphere.surf.gii",
+      "sha256": "4b42a7c4ecb1bdda23f490a6f61dbae3affa0fab634aac5b1e2cc85d4c52a4f6",
+      "suffix": "sphere"
+    },
+    {
+      "bytes": 958154,
+      "dataset": "tpl-civet",
+      "entities": {
+        "density": "41k",
+        "hemi": "L",
+        "template": "civet"
+      },
+      "extension": ".surf.gii",
+      "md5": "201cdcd7cf628ee6f07ae5b1d577e07f",
+      "relpath": "tpl-civet_den-41k_hemi-L_veryinflated.surf.gii",
+      "sha256": "d66a0f1963f64869444441538e98300e10ac15da7093b38381aa4ad5d793dc6d",
+      "suffix": "veryinflated"
+    },
+    {
+      "bytes": 953067,
+      "dataset": "tpl-civet",
+      "entities": {
+        "density": "41k",
+        "hemi": "L",
+        "template": "civet"
+      },
+      "extension": ".surf.gii",
+      "md5": "b3b0a0460de87807d93c1d61d1da0f5e",
+      "relpath": "tpl-civet_den-41k_hemi-L_white.surf.gii",
+      "sha256": "2b2bbe0af5d1dcebf2020b067b637c9e2eb7b610b526346a1da1cda50ada28cd",
+      "suffix": "white"
+    },
+    {
+      "bytes": 1868,
+      "dataset": "tpl-civet",
+      "entities": {
+        "density": "41k",
+        "desc": "nomedialwall",
+        "hemi": "R",
+        "template": "civet"
+      },
+      "extension": ".label.gii",
+      "md5": "7c0a3a84c4cf2506b26bccde83d3a891",
+      "relpath": "tpl-civet_den-41k_hemi-R_desc-nomedialwall_dparc.label.gii",
+      "sha256": "6c1cf8576042f0cb66e334aee16e1b1b2b33db7c1f29edfcb8ee989db55839e8",
+      "suffix": "dparc"
+    },
+    {
+      "bytes": 203450,
+      "dataset": "tpl-civet",
+      "entities": {
+        "density": "41k",
+        "desc": "sulc",
+        "hemi": "R",
+        "template": "civet"
+      },
+      "extension": ".shape.gii",
+      "md5": "f272705952e556c8653c34b53fa12303",
+      "relpath": "tpl-civet_den-41k_hemi-R_desc-sulc_midthickness.shape.gii",
+      "sha256": "e2478f6d5bd7193b0fcd574ddd5126a42586dacbdfa81673f01533ce32589841",
+      "suffix": "midthickness"
+    },
+    {
+      "bytes": 190458,
+      "dataset": "tpl-civet",
+      "entities": {
+        "density": "41k",
+        "desc": "vaavg",
+        "hemi": "R",
+        "template": "civet"
+      },
+      "extension": ".shape.gii",
+      "md5": "4fba9ba096583a81810df10b610bf16a",
+      "relpath": "tpl-civet_den-41k_hemi-R_desc-vaavg_midthickness.shape.gii",
+      "sha256": "6ce6a9aab416cda8107a490505337fc9bb57105b72a5f0d93189f5e1cd940133",
+      "suffix": "midthickness"
+    },
+    {
+      "bytes": 1015034,
+      "dataset": "tpl-civet",
+      "entities": {
+        "density": "41k",
+        "hemi": "R",
+        "template": "civet"
+      },
+      "extension": ".surf.gii",
+      "md5": "9e244d61eda5602d4a44594a1c330cb6",
+      "relpath": "tpl-civet_den-41k_hemi-R_inflated.surf.gii",
+      "sha256": "cd063aaa6b53bb48e8ae94f1888ed44dbd4d9c71385e29d925de832789671971",
+      "suffix": "inflated"
+    },
+    {
+      "bytes": 1010403,
+      "dataset": "tpl-civet",
+      "entities": {
+        "density": "41k",
+        "hemi": "R",
+        "template": "civet"
+      },
+      "extension": ".surf.gii",
+      "md5": "9ebec8af49fc82e0df6a048a56db8b02",
+      "relpath": "tpl-civet_den-41k_hemi-R_midthickness.surf.gii",
+      "sha256": "7f8f6e17e296dd52b49d2e577cf815264c198010a62da83d5901ed389cf789a2",
+      "suffix": "midthickness"
+    },
+    {
+      "bytes": 1010875,
+      "dataset": "tpl-civet",
+      "entities": {
+        "density": "41k",
+        "hemi": "R",
+        "template": "civet"
+      },
+      "extension": ".surf.gii",
+      "md5": "761b519f5cee5fc8b514b84d5be683ba",
+      "relpath": "tpl-civet_den-41k_hemi-R_sphere.surf.gii",
+      "sha256": "ee0fda4dc94fad6bcef10e8fd3b64346ba55ff280ea69a86a8e89adb3dd767d3",
+      "suffix": "sphere"
+    },
+    {
+      "bytes": 1014358,
+      "dataset": "tpl-civet",
+      "entities": {
+        "density": "41k",
+        "hemi": "R",
+        "template": "civet"
+      },
+      "extension": ".surf.gii",
+      "md5": "b0016d2eba40d878b83e75af9cfbdcc6",
+      "relpath": "tpl-civet_den-41k_hemi-R_veryinflated.surf.gii",
+      "sha256": "443ebfaaa60e98e64780cb48404d41bf75143e82ce0cc47068ab30c7371eeab8",
+      "suffix": "veryinflated"
+    },
+    {
+      "bytes": 1009471,
+      "dataset": "tpl-civet",
+      "entities": {
+        "density": "41k",
+        "hemi": "R",
+        "template": "civet"
+      },
+      "extension": ".surf.gii",
+      "md5": "4204888fabfe419a568fca4ee14e07bc",
+      "relpath": "tpl-civet_den-41k_hemi-R_white.surf.gii",
+      "sha256": "e521218b4075a2d5aa5238c609353e89371ea1ef0a8e3de612b7f2d2dd13ae57",
+      "suffix": "white"
+    },
+    {
+      "bytes": 3849033,
+      "dataset": "tpl-civet",
+      "entities": {
+        "density": "164k",
+        "hemi": "L",
+        "space": "fsLR",
+        "template": "civet"
+      },
+      "extension": ".surf.gii",
+      "md5": "b706b7534a9bcc6eb46ffbb0f254b553",
+      "relpath": "tpl-civet_space-fsLR_den-164k_hemi-L_sphere.surf.gii",
+      "sha256": "4cfe17fdcda33bb0088f0936e3508e051f37125cc34147e206ad002ac1ee0863",
+      "suffix": "sphere"
+    },
+    {
+      "bytes": 4009392,
+      "dataset": "tpl-civet",
+      "entities": {
+        "density": "164k",
+        "hemi": "R",
+        "space": "fsLR",
+        "template": "civet"
+      },
+      "extension": ".surf.gii",
+      "md5": "a973fe15458f5da30f8b87342dab0c68",
+      "relpath": "tpl-civet_space-fsLR_den-164k_hemi-R_sphere.surf.gii",
+      "sha256": "a8cde6798dfa3704d3ff4227012f263fdc45ccc151041d81f4dd28c2b9a9f31e",
+      "suffix": "sphere"
+    },
+    {
+      "bytes": 956661,
+      "dataset": "tpl-civet",
+      "entities": {
+        "density": "41k",
+        "hemi": "L",
+        "space": "fsLR",
+        "template": "civet"
+      },
+      "extension": ".surf.gii",
+      "md5": "6b1546da7591ad0b9faafe0d71859c63",
+      "relpath": "tpl-civet_space-fsLR_den-41k_hemi-L_sphere.surf.gii",
+      "sha256": "eced2445e3868bc05152fb28105cdcd2bd22c56dc9068defb140369c6de6a727",
+      "suffix": "sphere"
+    },
+    {
+      "bytes": 1011645,
+      "dataset": "tpl-civet",
+      "entities": {
+        "density": "41k",
+        "hemi": "R",
+        "space": "fsLR",
+        "template": "civet"
+      },
+      "extension": ".surf.gii",
+      "md5": "44e6474ec4802f527e577e6d509a32f1",
+      "relpath": "tpl-civet_space-fsLR_den-41k_hemi-R_sphere.surf.gii",
+      "sha256": "618ca7a9a2804099418e18e0e8f923abf95d5ba4ab4cfbba17ccf6ffab50144b",
+      "suffix": "sphere"
+    },
+    {
+      "bytes": 3844971,
+      "dataset": "tpl-civet",
+      "entities": {
+        "density": "164k",
+        "hemi": "L",
+        "space": "fsaverage",
+        "template": "civet"
+      },
+      "extension": ".surf.gii",
+      "md5": "0a41074d9ee7824afb00e6c9b4b42429",
+      "relpath": "tpl-civet_space-fsaverage_den-164k_hemi-L_sphere.surf.gii",
+      "sha256": "e6319d6e70feae82b7e475931cc2c81470954d5ac3a88e875f2212e2088a3acf",
+      "suffix": "sphere"
+    },
+    {
+      "bytes": 4011209,
+      "dataset": "tpl-civet",
+      "entities": {
+        "density": "164k",
+        "hemi": "R",
+        "space": "fsaverage",
+        "template": "civet"
+      },
+      "extension": ".surf.gii",
+      "md5": "82df962b7ea75be102f313febbe70b9c",
+      "relpath": "tpl-civet_space-fsaverage_den-164k_hemi-R_sphere.surf.gii",
+      "sha256": "02065ed9042c49eab4e94a0e25de8405a188a546a722ad3d82c22a7e99e02794",
+      "suffix": "sphere"
+    },
+    {
+      "bytes": 956436,
+      "dataset": "tpl-civet",
+      "entities": {
+        "density": "41k",
+        "hemi": "L",
+        "space": "fsaverage",
+        "template": "civet"
+      },
+      "extension": ".surf.gii",
+      "md5": "544dc8a4ba2c18b1407091d20b153f59",
+      "relpath": "tpl-civet_space-fsaverage_den-41k_hemi-L_sphere.surf.gii",
+      "sha256": "25d525cff4d06d66989e1a6739166cff0c5c2a62d10bab2ad348022524744964",
+      "suffix": "sphere"
+    },
+    {
+      "bytes": 1012373,
+      "dataset": "tpl-civet",
+      "entities": {
+        "density": "41k",
+        "hemi": "R",
+        "space": "fsaverage",
+        "template": "civet"
+      },
+      "extension": ".surf.gii",
+      "md5": "d398c71be103e2b8428868ba451e526e",
+      "relpath": "tpl-civet_space-fsaverage_den-41k_hemi-R_sphere.surf.gii",
+      "sha256": "611a5029b9cb533e69f1bcc7b70c0f522f3c4334c92fcf938b4f63f24103bef5",
+      "suffix": "sphere"
+    },
+    {
+      "bytes": 1225,
+      "dataset": "tpl-fsLR",
+      "entities": {},
+      "extension": null,
+      "md5": "82d0374ee531c437ea3752f28655e784",
+      "relpath": "template_description.json",
+      "sha256": "a48048598e8e88106e5046b9e0e65876500350a014cfd21225dfc68702e28dcf",
+      "suffix": null
+    },
+    {
+      "bytes": 4606,
+      "dataset": "tpl-fsLR",
+      "entities": {
+        "density": "164k",
+        "desc": "nomedialwall",
+        "hemi": "L",
+        "template": "fsLR"
+      },
+      "extension": ".label.gii",
+      "md5": "f41e39a91b9752cce7fd7042a89b8384",
+      "relpath": "tpl-fsLR_den-164k_hemi-L_desc-nomedialwall_dparc.label.gii",
+      "sha256": "723bfac9caa8ca68f3381de89a2e9a4606a37f7ce5c89f12f5a8e38457af7a96",
+      "suffix": "dparc"
+    },
+    {
+      "bytes": 846142,
+      "dataset": "tpl-fsLR",
+      "entities": {
+        "density": "164k",
+        "desc": "sulc",
+        "hemi": "L",
+        "template": "fsLR"
+      },
+      "extension": ".shape.gii",
+      "md5": "71e6caef42066179b18e0d55caf7f6c7",
+      "relpath": "tpl-fsLR_den-164k_hemi-L_desc-sulc_midthickness.shape.gii",
+      "sha256": "10f5e3fd775bb2f77278b0b69126f6f67abefb3c76de6f1233128d9914ddcb5c",
+      "suffix": "midthickness"
+    },
+    {
+      "bytes": 761760,
+      "dataset": "tpl-fsLR",
+      "entities": {
+        "density": "164k",
+        "desc": "vaavg",
+        "hemi": "L",
+        "template": "fsLR"
+      },
+      "extension": ".shape.gii",
+      "md5": "e9ebeba7801fa23a060b4641ad6e8c9e",
+      "relpath": "tpl-fsLR_den-164k_hemi-L_desc-vaavg_midthickness.shape.gii",
+      "sha256": "5334b611efd10601ccaa5a3469610723387f0caa9cc040f9ec4928870d2968f0",
+      "suffix": "midthickness"
+    },
+    {
+      "bytes": 3636374,
+      "dataset": "tpl-fsLR",
+      "entities": {
+        "density": "164k",
+        "hemi": "L",
+        "template": "fsLR"
+      },
+      "extension": ".surf.gii",
+      "md5": "187a7ef925b44b86b1be8c4dd307e222",
+      "relpath": "tpl-fsLR_den-164k_hemi-L_inflated.surf.gii",
+      "sha256": "9bd42afff2e8805688cc26a2591cea946381bae55973ab5903f96cf2de8ba99c",
+      "suffix": "inflated"
+    },
+    {
+      "bytes": 3636676,
+      "dataset": "tpl-fsLR",
+      "entities": {
+        "density": "164k",
+        "hemi": "L",
+        "template": "fsLR"
+      },
+      "extension": ".surf.gii",
+      "md5": "8896a0b36151fab71aa0b9c1b76427cf",
+      "relpath": "tpl-fsLR_den-164k_hemi-L_midthickness.surf.gii",
+      "sha256": "0db3d4c1938b86054a5b9ccdc0f287109e1832ff5dbc009e63aa479d05f47eae",
+      "suffix": "midthickness"
+    },
+    {
+      "bytes": 3614784,
+      "dataset": "tpl-fsLR",
+      "entities": {
+        "density": "164k",
+        "hemi": "L",
+        "template": "fsLR"
+      },
+      "extension": ".surf.gii",
+      "md5": "edab4151fa745c70612c7e1a5127da7c",
+      "relpath": "tpl-fsLR_den-164k_hemi-L_sphere.surf.gii",
+      "sha256": "6968ef7d9638de54ade78cdbb7f0c6f25025c60477f72456ab2fb77c53a85cfa",
+      "suffix": "sphere"
+    },
+    {
+      "bytes": 3633094,
+      "dataset": "tpl-fsLR",
+      "entities": {
+        "density": "164k",
+        "hemi": "L",
+        "template": "fsLR"
+      },
+      "extension": ".surf.gii",
+      "md5": "c7244db980c55eff3f92f5e06e6dbaed",
+      "relpath": "tpl-fsLR_den-164k_hemi-L_veryinflated.surf.gii",
+      "sha256": "b30bfaff328730e7048830ff54ae890d022932060c6b6c34ccb3d2f0d87d2373",
+      "suffix": "veryinflated"
+    },
+    {
+      "bytes": 4667,
+      "dataset": "tpl-fsLR",
+      "entities": {
+        "density": "164k",
+        "desc": "nomedialwall",
+        "hemi": "R",
+        "template": "fsLR"
+      },
+      "extension": ".label.gii",
+      "md5": "626372cbfdebe19a4d12b2616aa4e07f",
+      "relpath": "tpl-fsLR_den-164k_hemi-R_desc-nomedialwall_dparc.label.gii",
+      "sha256": "24188f85c2f1235e04435fdb36560d568ad6c4acd1aad2bf7b30b0b97aaa758b",
+      "suffix": "dparc"
+    },
+    {
+      "bytes": 847311,
+      "dataset": "tpl-fsLR",
+      "entities": {
+        "density": "164k",
+        "desc": "sulc",
+        "hemi": "R",
+        "template": "fsLR"
+      },
+      "extension": ".shape.gii",
+      "md5": "03b226d28ce388c5b02ca90ea7072c0c",
+      "relpath": "tpl-fsLR_den-164k_hemi-R_desc-sulc_midthickness.shape.gii",
+      "sha256": "4eefc7807cdd9076cfc9ffc933da3d0c100a4770d5359c3e5f4fb37d71097520",
+      "suffix": "midthickness"
+    },
+    {
+      "bytes": 761361,
+      "dataset": "tpl-fsLR",
+      "entities": {
+        "density": "164k",
+        "desc": "vaavg",
+        "hemi": "R",
+        "template": "fsLR"
+      },
+      "extension": ".shape.gii",
+      "md5": "cad818bd47eb0cfe3a1795a72129e596",
+      "relpath": "tpl-fsLR_den-164k_hemi-R_desc-vaavg_midthickness.shape.gii",
+      "sha256": "97006956e0a29913c3507fc89bb4cfcb4558b8f94be8c8f54b889d103290024b",
+      "suffix": "midthickness"
+    },
+    {
+      "bytes": 3517907,
+      "dataset": "tpl-fsLR",
+      "entities": {
+        "density": "164k",
+        "hemi": "R",
+        "template": "fsLR"
+      },
+      "extension": ".surf.gii",
+      "md5": "a34adaf60632071074f352c79a53e5ea",
+      "relpath": "tpl-fsLR_den-164k_hemi-R_inflated.surf.gii",
+      "sha256": "9461b0f7f402033361ef3d2da0c35233bb62652835d267b39335b673710a30d4",
+      "suffix": "inflated"
+    },
+    {
+      "bytes": 3512301,
+      "dataset": "tpl-fsLR",
+      "entities": {
+        "density": "164k",
+        "hemi": "R",
+        "template": "fsLR"
+      },
+      "extension": ".surf.gii",
+      "md5": "a0312973382c654a8f66a23f4d318d1c",
+      "relpath": "tpl-fsLR_den-164k_hemi-R_midthickness.surf.gii",
+      "sha256": "4681fd457cc180306d38f2fdb1bef24f793b845671cd9df38edefea7dcb94de2",
+      "suffix": "midthickness"
+    },
+    {
+      "bytes": 3492005,
+      "dataset": "tpl-fsLR",
+      "entities": {
+        "density": "164k",
+        "hemi": "R",
+        "template": "fsLR"
+      },
+      "extension": ".surf.gii",
+      "md5": "d30cccecd40975fb107876d48efb9b6e",
+      "relpath": "tpl-fsLR_den-164k_hemi-R_sphere.surf.gii",
+      "sha256": "85e718e424a1d87521fb0f3942538db16d8c745fe5b9ee20405baac2aff1dbb1",
+      "suffix": "sphere"
+    },
+    {
+      "bytes": 3515487,
+      "dataset": "tpl-fsLR",
+      "entities": {
+        "density": "164k",
+        "hemi": "R",
+        "template": "fsLR"
+      },
+      "extension": ".surf.gii",
+      "md5": "bb2b5030a3225c16c7bc2b41ac160980",
+      "relpath": "tpl-fsLR_den-164k_hemi-R_veryinflated.surf.gii",
+      "sha256": "086fca1ab46cfeac6a451e7e9020aac7c5f55871047948bdb74d05efeeb69a0d",
+      "suffix": "veryinflated"
+    },
+    {
+      "bytes": 538686,
+      "dataset": "tpl-fsLR",
+      "entities": {
+        "density": "32k",
+        "desc": "MSMAll",
+        "hemi": "L",
+        "template": "fsLR"
+      },
+      "extension": ".surf.gii",
+      "md5": "0e23fc509e6306a9e38f0e8335b1537c",
+      "relpath": "tpl-fsLR_den-32k_hemi-L_desc-MSMAll_flat.surf.gii",
+      "sha256": "1862739a2924032a9a19e95efa6024c494094c2f7851ae45b11d6bf2e38dfca4",
+      "suffix": "flat"
+    },
+    {
+      "bytes": 880169,
+      "dataset": "tpl-fsLR",
+      "entities": {
+        "density": "32k",
+        "desc": "MSMAll",
+        "hemi": "L",
+        "template": "fsLR"
+      },
+      "extension": ".surf.gii",
+      "md5": "5841217309284d3950d31924b0db51e8",
+      "relpath": "tpl-fsLR_den-32k_hemi-L_desc-MSMAll_inflated.surf.gii",
+      "sha256": "6a66a41a0be0190e252e895677a85181c3805852f71b49c93946105c993aed35",
+      "suffix": "inflated"
+    },
+    {
+      "bytes": 1822938,
+      "dataset": "tpl-fsLR",
+      "entities": {
+        "density": "32k",
+        "desc": "MSMAll",
+        "hemi": "L",
+        "template": "fsLR"
+      },
+      "extension": ".surf.gii",
+      "md5": "5e5b04b58d7a4d7d96ea8deb0a820634",
+      "relpath": "tpl-fsLR_den-32k_hemi-L_desc-MSMAll_midthickness.surf.gii",
+      "sha256": "2a42c69cd906397bc115749511a05d796867dd67dc2bc092147c1d93527c2da6",
+      "suffix": "midthickness"
+    },
+    {
+      "bytes": 1787978,
+      "dataset": "tpl-fsLR",
+      "entities": {
+        "density": "32k",
+        "desc": "MSMAll",
+        "hemi": "L",
+        "template": "fsLR"
+      },
+      "extension": ".surf.gii",
+      "md5": "ff9e65525626eb1852006837281eb461",
+      "relpath": "tpl-fsLR_den-32k_hemi-L_desc-MSMAll_pial.surf.gii",
+      "sha256": "154afed3e507186485f816a980c2cfe5d683438e9a66ad0668cc422c49c1d0a5",
+      "suffix": "pial"
+    },
+    {
+      "bytes": 562891,
+      "dataset": "tpl-fsLR",
+      "entities": {
+        "density": "32k",
+        "desc": "MSMAll",
+        "hemi": "L",
+        "template": "fsLR"
+      },
+      "extension": ".surf.gii",
+      "md5": "e4f5a753b9337661d87a30e37358d7fa",
+      "relpath": "tpl-fsLR_den-32k_hemi-L_desc-MSMAll_sphere.surf.gii",
+      "sha256": "1846b053f870405466776d004d714cc1da0cec7361761c65a864782dd09f30a8",
+      "suffix": "sphere"
+    },
+    {
+      "bytes": 879781,
+      "dataset": "tpl-fsLR",
+      "entities": {
+        "density": "32k",
+        "desc": "MSMAll",
+        "hemi": "L",
+        "template": "fsLR"
+      },
+      "extension": ".surf.gii",
+      "md5": "2c8e6e6479037b38c31e81689b1fd392",
+      "relpath": "tpl-fsLR_den-32k_hemi-L_desc-MSMAll_veryinflated.surf.gii",
+      "sha256": "5de464951cb1ef58ddff7827d0f5de60eda44f80cf5abe11b2f8793bec4e8ea8",
+      "suffix": "veryinflated"
+    },
+    {
+      "bytes": 1792074,
+      "dataset": "tpl-fsLR",
+      "entities": {
+        "density": "32k",
+        "desc": "MSMAll",
+        "hemi": "L",
+        "template": "fsLR"
+      },
+      "extension": ".surf.gii",
+      "md5": "75619732a43a4cbaaa6f7241d1d1134e",
+      "relpath": "tpl-fsLR_den-32k_hemi-L_desc-MSMAll_white.surf.gii",
+      "sha256": "d6e773a65604814e01a7e6ccd971d78aa38ce91fbd896ef67ae12ab13cc5e701",
+      "suffix": "white"
+    },
+    {
+      "bytes": 927862,
+      "dataset": "tpl-fsLR",
+      "entities": {
+        "density": "32k",
+        "desc": "enigma",
+        "hemi": "L",
+        "template": "fsLR"
+      },
+      "extension": ".surf.gii",
+      "md5": "24c79ad44666d9f21f808247cc367ea7",
+      "relpath": "tpl-fsLR_den-32k_hemi-L_desc-enigma_midthickness.surf.gii",
+      "sha256": "227a092f5001d570f331428c22847b23cbced535578dd713b9739e6b9b0e2225",
+      "suffix": "midthickness"
+    },
+    {
+      "bytes": 562891,
+      "dataset": "tpl-fsLR",
+      "entities": {
+        "density": "32k",
+        "desc": "enigma",
+        "hemi": "L",
+        "template": "fsLR"
+      },
+      "extension": ".surf.gii",
+      "md5": "e4f5a753b9337661d87a30e37358d7fa",
+      "relpath": "tpl-fsLR_den-32k_hemi-L_desc-enigma_sphere.surf.gii",
+      "sha256": "1846b053f870405466776d004d714cc1da0cec7361761c65a864782dd09f30a8",
+      "suffix": "sphere"
+    },
+    {
+      "bytes": 3100,
+      "dataset": "tpl-fsLR",
+      "entities": {
+        "density": "32k",
+        "desc": "nomedialwall",
+        "hemi": "L",
+        "template": "fsLR"
+      },
+      "extension": ".label.gii",
+      "md5": "ae43fe46819e08ccadda787d4608ccc3",
+      "relpath": "tpl-fsLR_den-32k_hemi-L_desc-nomedialwall_dparc.label.gii",
+      "sha256": "08aa178e6acfe288cf9eb19b6d8faf49b6faefd8f69ca646a79fdffb810ac4b7",
+      "suffix": "dparc"
+    },
+    {
+      "bytes": 165094,
+      "dataset": "tpl-fsLR",
+      "entities": {
+        "density": "32k",
+        "desc": "sulc",
+        "hemi": "L",
+        "template": "fsLR"
+      },
+      "extension": ".shape.gii",
+      "md5": "4f2a9674ac42e55c6ef640427a6ff1c9",
+      "relpath": "tpl-fsLR_den-32k_hemi-L_desc-sulc_midthickness.shape.gii",
+      "sha256": "decdbded37ae060ffaee40c5705b61427ddd4d72d8242711e9191395e81afcaf",
+      "suffix": "midthickness"
+    },
+    {
+      "bytes": 150803,
+      "dataset": "tpl-fsLR",
+      "entities": {
+        "density": "32k",
+        "desc": "vaavg",
+        "hemi": "L",
+        "template": "fsLR"
+      },
+      "extension": ".shape.gii",
+      "md5": "ed613f59b67660a89b27db4277c7e575",
+      "relpath": "tpl-fsLR_den-32k_hemi-L_desc-vaavg_midthickness.shape.gii",
+      "sha256": "e06c0f3e6069f9244e4dd74a4265323be3324a96c0f2bf9edd5ad9734d170f6d",
+      "suffix": "midthickness"
+    },
+    {
+      "bytes": 726967,
+      "dataset": "tpl-fsLR",
+      "entities": {
+        "density": "32k",
+        "hemi": "L",
+        "template": "fsLR"
+      },
+      "extension": ".surf.gii",
+      "md5": "c04842096a8d5ea6a39b8c1e488c9854",
+      "relpath": "tpl-fsLR_den-32k_hemi-L_inflated.surf.gii",
+      "sha256": "1672da09e4eb112883fe76fe36e8167340e3dbcb9ba28d1f7b83b55acace635a",
+      "suffix": "inflated"
+    },
+    {
+      "bytes": 726059,
+      "dataset": "tpl-fsLR",
+      "entities": {
+        "density": "32k",
+        "hemi": "L",
+        "template": "fsLR"
+      },
+      "extension": ".surf.gii",
+      "md5": "aff7c1769cf4594fa36c115497c5fd39",
+      "relpath": "tpl-fsLR_den-32k_hemi-L_midthickness.surf.gii",
+      "sha256": "036a8b6c84fa4b581b7ad7b36d99190b57ad6755c9d7ef7adc3e9ffc6448f1af",
+      "suffix": "midthickness"
+    },
+    {
+      "bytes": 562891,
+      "dataset": "tpl-fsLR",
+      "entities": {
+        "density": "32k",
+        "hemi": "L",
+        "template": "fsLR"
+      },
+      "extension": ".surf.gii",
+      "md5": "e4f5a753b9337661d87a30e37358d7fa",
+      "relpath": "tpl-fsLR_den-32k_hemi-L_sphere.surf.gii",
+      "sha256": "1846b053f870405466776d004d714cc1da0cec7361761c65a864782dd09f30a8",
+      "suffix": "sphere"
+    },
+    {
+      "bytes": 725982,
+      "dataset": "tpl-fsLR",
+      "entities": {
+        "density": "32k",
+        "hemi": "L",
+        "template": "fsLR"
+      },
+      "extension": ".surf.gii",
+      "md5": "909d6f62b1dbf3242d6d89869dab1245",
+      "relpath": "tpl-fsLR_den-32k_hemi-L_veryinflated.surf.gii",
+      "sha256": "8639333cc2823bdbb5b405764699a4344a3752e17ba43f8302370ee163864c6f",
+      "suffix": "veryinflated"
+    },
+    {
+      "bytes": 527373,
+      "dataset": "tpl-fsLR",
+      "entities": {
+        "density": "32k",
+        "desc": "MSMAll",
+        "hemi": "R",
+        "template": "fsLR"
+      },
+      "extension": ".surf.gii",
+      "md5": "b5ab49257a746549091ce6e5be4672c8",
+      "relpath": "tpl-fsLR_den-32k_hemi-R_desc-MSMAll_flat.surf.gii",
+      "sha256": "db135bb704cd4ab0664fc2b4e97abef705f368948e4f514010905e850f9bf005",
+      "suffix": "flat"
+    },
+    {
+      "bytes": 867442,
+      "dataset": "tpl-fsLR",
+      "entities": {
+        "density": "32k",
+        "desc": "MSMAll",
+        "hemi": "R",
+        "template": "fsLR"
+      },
+      "extension": ".surf.gii",
+      "md5": "cb40a4a25e09374e567c5fce094cab60",
+      "relpath": "tpl-fsLR_den-32k_hemi-R_desc-MSMAll_inflated.surf.gii",
+      "sha256": "6b8a833e32e6a30e40921b0c043a46c4b322ca84b34c8ea038637a0d7e1704dd",
+      "suffix": "inflated"
+    },
+    {
+      "bytes": 1810275,
+      "dataset": "tpl-fsLR",
+      "entities": {
+        "density": "32k",
+        "desc": "MSMAll",
+        "hemi": "R",
+        "template": "fsLR"
+      },
+      "extension": ".surf.gii",
+      "md5": "b698590c46bbe0522b706fa927649bf5",
+      "relpath": "tpl-fsLR_den-32k_hemi-R_desc-MSMAll_midthickness.surf.gii",
+      "sha256": "1673ebc509182061ba9da0a5e74477faa79fbaf89804d97f3b4f06aea501b06c",
+      "suffix": "midthickness"
+    },
+    {
+      "bytes": 1775471,
+      "dataset": "tpl-fsLR",
+      "entities": {
+        "density": "32k",
+        "desc": "MSMAll",
+        "hemi": "R",
+        "template": "fsLR"
+      },
+      "extension": ".surf.gii",
+      "md5": "6e04184e28e06f75754db15a0289a108",
+      "relpath": "tpl-fsLR_den-32k_hemi-R_desc-MSMAll_pial.surf.gii",
+      "sha256": "ef6cbf4c5ed6cb5be7b63b1b18907ab2e33e1a3118e3d00e302e29acbec743e0",
+      "suffix": "pial"
+    },
+    {
+      "bytes": 553052,
+      "dataset": "tpl-fsLR",
+      "entities": {
+        "density": "32k",
+        "desc": "MSMAll",
+        "hemi": "R",
+        "template": "fsLR"
+      },
+      "extension": ".surf.gii",
+      "md5": "32b82c5dc6878a9906ef85ca6fc85392",
+      "relpath": "tpl-fsLR_den-32k_hemi-R_desc-MSMAll_sphere.surf.gii",
+      "sha256": "1a898433a9f1070e4e0435d4db966776ecc3291bfcd444efc7910aeffb91561c",
+      "suffix": "sphere"
+    },
+    {
+      "bytes": 867198,
+      "dataset": "tpl-fsLR",
+      "entities": {
+        "density": "32k",
+        "desc": "MSMAll",
+        "hemi": "R",
+        "template": "fsLR"
+      },
+      "extension": ".surf.gii",
+      "md5": "8a9c6c7d5b2cf62d98357dc21001622a",
+      "relpath": "tpl-fsLR_den-32k_hemi-R_desc-MSMAll_veryinflated.surf.gii",
+      "sha256": "d6ca3df04b2eed3dbb73c8b5b55ca66670fe9d993daad449448b53fe8a9e1ffd",
+      "suffix": "veryinflated"
+    },
+    {
+      "bytes": 1779347,
+      "dataset": "tpl-fsLR",
+      "entities": {
+        "density": "32k",
+        "desc": "MSMAll",
+        "hemi": "R",
+        "template": "fsLR"
+      },
+      "extension": ".surf.gii",
+      "md5": "8c2ad9eaec6a5af862a9685da6d5ff0f",
+      "relpath": "tpl-fsLR_den-32k_hemi-R_desc-MSMAll_white.surf.gii",
+      "sha256": "794966e53ae20614a7c2fe538e7e0036576fd4f9366ac2e6457efb1b3c266970",
+      "suffix": "white"
+    },
+    {
+      "bytes": 915233,
+      "dataset": "tpl-fsLR",
+      "entities": {
+        "density": "32k",
+        "desc": "enigma",
+        "hemi": "R",
+        "template": "fsLR"
+      },
+      "extension": ".surf.gii",
+      "md5": "3e48766daff9ca31e08ed16c07f5dd33",
+      "relpath": "tpl-fsLR_den-32k_hemi-R_desc-enigma_midthickness.surf.gii",
+      "sha256": "3279b4c7f26f0f8919a44f7179653c6c1df112907180395ca69bc63ac234a032",
+      "suffix": "midthickness"
+    },
+    {
+      "bytes": 553052,
+      "dataset": "tpl-fsLR",
+      "entities": {
+        "density": "32k",
+        "desc": "enigma",
+        "hemi": "R",
+        "template": "fsLR"
+      },
+      "extension": ".surf.gii",
+      "md5": "32b82c5dc6878a9906ef85ca6fc85392",
+      "relpath": "tpl-fsLR_den-32k_hemi-R_desc-enigma_sphere.surf.gii",
+      "sha256": "1a898433a9f1070e4e0435d4db966776ecc3291bfcd444efc7910aeffb91561c",
+      "suffix": "sphere"
+    },
+    {
+      "bytes": 3121,
+      "dataset": "tpl-fsLR",
+      "entities": {
+        "density": "32k",
+        "desc": "nomedialwall",
+        "hemi": "R",
+        "template": "fsLR"
+      },
+      "extension": ".label.gii",
+      "md5": "60a2695acb711aa9dfee65713c8c54db",
+      "relpath": "tpl-fsLR_den-32k_hemi-R_desc-nomedialwall_dparc.label.gii",
+      "sha256": "cf9fc9dd03038feb6faee5a4bc3e9ff611f3fd0324602927d3965307e47cbd9f",
+      "suffix": "dparc"
+    },
+    {
+      "bytes": 165211,
+      "dataset": "tpl-fsLR",
+      "entities": {
+        "density": "32k",
+        "desc": "sulc",
+        "hemi": "R",
+        "template": "fsLR"
+      },
+      "extension": ".shape.gii",
+      "md5": "b4f8279365baa2bc7d1a35d904b83efa",
+      "relpath": "tpl-fsLR_den-32k_hemi-R_desc-sulc_midthickness.shape.gii",
+      "sha256": "a48e6dca2e8df0831444d37153cde794813ee1ebb6fc2e2ebe6dc0070f51e6c4",
+      "suffix": "midthickness"
+    },
+    {
+      "bytes": 151292,
+      "dataset": "tpl-fsLR",
+      "entities": {
+        "density": "32k",
+        "desc": "vaavg",
+        "hemi": "R",
+        "template": "fsLR"
+      },
+      "extension": ".shape.gii",
+      "md5": "eb850cfb04cca4a2569f0e4f5f63144a",
+      "relpath": "tpl-fsLR_den-32k_hemi-R_desc-vaavg_midthickness.shape.gii",
+      "sha256": "cb4b7680b8637c81398a99d4a034ee1680510ad6528d6948b4aa9c67b3e81867",
+      "suffix": "midthickness"
+    },
+    {
+      "bytes": 715220,
+      "dataset": "tpl-fsLR",
+      "entities": {
+        "density": "32k",
+        "hemi": "R",
+        "template": "fsLR"
+      },
+      "extension": ".surf.gii",
+      "md5": "aaceebfc127cc95a6eacd0cc12e8281d",
+      "relpath": "tpl-fsLR_den-32k_hemi-R_inflated.surf.gii",
+      "sha256": "8237f4e759e88a64059dddc621104f318abd0346c45c1f7d5a88025862e104c7",
+      "suffix": "inflated"
+    },
+    {
+      "bytes": 713276,
+      "dataset": "tpl-fsLR",
+      "entities": {
+        "density": "32k",
+        "hemi": "R",
+        "template": "fsLR"
+      },
+      "extension": ".surf.gii",
+      "md5": "3007bdc8009da0e767a2789a192380ef",
+      "relpath": "tpl-fsLR_den-32k_hemi-R_midthickness.surf.gii",
+      "sha256": "9d2cef05096c433b134870456abebe7ff201cdda60ce5741d7b794018eeccda7",
+      "suffix": "midthickness"
+    },
+    {
+      "bytes": 553052,
+      "dataset": "tpl-fsLR",
+      "entities": {
+        "density": "32k",
+        "hemi": "R",
+        "template": "fsLR"
+      },
+      "extension": ".surf.gii",
+      "md5": "32b82c5dc6878a9906ef85ca6fc85392",
+      "relpath": "tpl-fsLR_den-32k_hemi-R_sphere.surf.gii",
+      "sha256": "1a898433a9f1070e4e0435d4db966776ecc3291bfcd444efc7910aeffb91561c",
+      "suffix": "sphere"
+    },
+    {
+      "bytes": 714503,
+      "dataset": "tpl-fsLR",
+      "entities": {
+        "density": "32k",
+        "hemi": "R",
+        "template": "fsLR"
+      },
+      "extension": ".surf.gii",
+      "md5": "7f34d45509395465edbfe294d124db3c",
+      "relpath": "tpl-fsLR_den-32k_hemi-R_veryinflated.surf.gii",
+      "sha256": "57d574b8cb70228564fd18772d7687b5213234648577db71c42482e90c4cb3c7",
+      "suffix": "veryinflated"
+    },
+    {
+      "bytes": 1099,
+      "dataset": "tpl-fsLR",
+      "entities": {
+        "density": "4k",
+        "desc": "nomedialwall",
+        "hemi": "L",
+        "template": "fsLR"
+      },
+      "extension": ".label.gii",
+      "md5": "7224b5ca310f72635637779270153a43",
+      "relpath": "tpl-fsLR_den-4k_hemi-L_desc-nomedialwall_dparc.label.gii",
+      "sha256": "7487e5b77de2ccb7a7d028b509148678f176650544731ecff28d50440b6b2d61",
+      "suffix": "dparc"
+    },
+    {
+      "bytes": 24608,
+      "dataset": "tpl-fsLR",
+      "entities": {
+        "density": "4k",
+        "desc": "sulc",
+        "hemi": "L",
+        "template": "fsLR"
+      },
+      "extension": ".shape.gii",
+      "md5": "7abb8c40e1ce14b34fb12ad9ef4954f1",
+      "relpath": "tpl-fsLR_den-4k_hemi-L_desc-sulc_midthickness.shape.gii",
+      "sha256": "ef562b37289d49ccd53ceb74b0346d09c82c796444fc02a7b2d64562001240be",
+      "suffix": "midthickness"
+    },
+    {
+      "bytes": 13265,
+      "dataset": "tpl-fsLR",
+      "entities": {
+        "density": "4k",
+        "desc": "vaavg",
+        "hemi": "L",
+        "template": "fsLR"
+      },
+      "extension": ".shape.gii",
+      "md5": "1b6c65f2c8218f6c3f6e7e1e7d743a70",
+      "relpath": "tpl-fsLR_den-4k_hemi-L_desc-vaavg_midthickness.shape.gii",
+      "sha256": "ad10e5a036e6f3f3b0be18b548877dd120245d8640292bf7e134a1f108809e33",
+      "suffix": "midthickness"
+    },
+    {
+      "bytes": 95738,
+      "dataset": "tpl-fsLR",
+      "entities": {
+        "density": "4k",
+        "hemi": "L",
+        "template": "fsLR"
+      },
+      "extension": ".surf.gii",
+      "md5": "b2c65c229425d19bff3eb842a4d808c8",
+      "relpath": "tpl-fsLR_den-4k_hemi-L_inflated.surf.gii",
+      "sha256": "762229d78aef0a168cee1b132cf8cfdba413083701b54f2df67e63da78157f79",
+      "suffix": "inflated"
+    },
+    {
+      "bytes": 95769,
+      "dataset": "tpl-fsLR",
+      "entities": {
+        "density": "4k",
+        "hemi": "L",
+        "template": "fsLR"
+      },
+      "extension": ".surf.gii",
+      "md5": "a42dc95ca6932e641d62f3fcd74a743b",
+      "relpath": "tpl-fsLR_den-4k_hemi-L_midthickness.surf.gii",
+      "sha256": "74d4b943637bc6b0cd7666eee02f69a34fbf25a1acf1ed4cd4f2212ea690bb51",
+      "suffix": "midthickness"
+    },
+    {
+      "bytes": 63419,
+      "dataset": "tpl-fsLR",
+      "entities": {
+        "density": "4k",
+        "hemi": "L",
+        "template": "fsLR"
+      },
+      "extension": ".surf.gii",
+      "md5": "d2730a547fcc4d1473419fe18d7333f9",
+      "relpath": "tpl-fsLR_den-4k_hemi-L_sphere.surf.gii",
+      "sha256": "f7052b9f94cfdf14e7ad42818c014c00fcfcb4431f9522861711113fe666f747",
+      "suffix": "sphere"
+    },
+    {
+      "bytes": 1099,
+      "dataset": "tpl-fsLR",
+      "entities": {
+        "density": "4k",
+        "desc": "nomedialwall",
+        "hemi": "R",
+        "template": "fsLR"
+      },
+      "extension": ".label.gii",
+      "md5": "7224b5ca310f72635637779270153a43",
+      "relpath": "tpl-fsLR_den-4k_hemi-R_desc-nomedialwall_dparc.label.gii",
+      "sha256": "7487e5b77de2ccb7a7d028b509148678f176650544731ecff28d50440b6b2d61",
+      "suffix": "dparc"
+    },
+    {
+      "bytes": 24603,
+      "dataset": "tpl-fsLR",
+      "entities": {
+        "density": "4k",
+        "desc": "sulc",
+        "hemi": "R",
+        "template": "fsLR"
+      },
+      "extension": ".shape.gii",
+      "md5": "96c42751604626ba7b0c9234e3cc35d4",
+      "relpath": "tpl-fsLR_den-4k_hemi-R_desc-sulc_midthickness.shape.gii",
+      "sha256": "66ca1494719f0a6911259b2851221f37fdb6b771c825ad22ac9313838da3cd4a",
+      "suffix": "midthickness"
+    },
+    {
+      "bytes": 13317,
+      "dataset": "tpl-fsLR",
+      "entities": {
+        "density": "4k",
+        "desc": "vaavg",
+        "hemi": "R",
+        "template": "fsLR"
+      },
+      "extension": ".shape.gii",
+      "md5": "475730f157e0c30a709c3545e19d52d5",
+      "relpath": "tpl-fsLR_den-4k_hemi-R_desc-vaavg_midthickness.shape.gii",
+      "sha256": "d5116c9405ee371dbec98f6c96bf69af3b7c95a18586b0ba6631636dea1bfc5b",
+      "suffix": "midthickness"
+    },
+    {
+      "bytes": 93069,
+      "dataset": "tpl-fsLR",
+      "entities": {
+        "density": "4k",
+        "hemi": "R",
+        "template": "fsLR"
+      },
+      "extension": ".surf.gii",
+      "md5": "54f79cbee0b488f4a9421b5d3ffd66a4",
+      "relpath": "tpl-fsLR_den-4k_hemi-R_inflated.surf.gii",
+      "sha256": "79fd98a1f4889b46857d778f3e176300afe2525295dec6bd6fcacf71e360bac0",
+      "suffix": "inflated"
+    },
+    {
+      "bytes": 93048,
+      "dataset": "tpl-fsLR",
+      "entities": {
+        "density": "4k",
+        "hemi": "R",
+        "template": "fsLR"
+      },
+      "extension": ".surf.gii",
+      "md5": "f0b5ab6cb7d67ebb810fd6c157ee9354",
+      "relpath": "tpl-fsLR_den-4k_hemi-R_midthickness.surf.gii",
+      "sha256": "db64f3676ad094935f1cd3ad43fed46fa298dde7fc39b490dd012b79d9779360",
+      "suffix": "midthickness"
+    },
+    {
+      "bytes": 60308,
+      "dataset": "tpl-fsLR",
+      "entities": {
+        "density": "4k",
+        "hemi": "R",
+        "template": "fsLR"
+      },
+      "extension": ".surf.gii",
+      "md5": "7f68e138838bf6c1ecb330d79776300a",
+      "relpath": "tpl-fsLR_den-4k_hemi-R_sphere.surf.gii",
+      "sha256": "1411c2f2a213e78c4d9cba6416980b6e80dc2a3e943bf51815e0a732301c4064",
+      "suffix": "sphere"
+    },
+    {
+      "bytes": 1199,
+      "dataset": "tpl-fsLR",
+      "entities": {
+        "density": "8k",
+        "desc": "nomedialwall",
+        "hemi": "L",
+        "template": "fsLR"
+      },
+      "extension": ".label.gii",
+      "md5": "eb293f58b7a3fcde1844d9a467d94196",
+      "relpath": "tpl-fsLR_den-8k_hemi-L_desc-nomedialwall_dparc.label.gii",
+      "sha256": "c04974a1db611da8e84ec98cd6219b6b1716a53875e8045f9af489054ce23af8",
+      "suffix": "dparc"
+    },
+    {
+      "bytes": 43556,
+      "dataset": "tpl-fsLR",
+      "entities": {
+        "density": "8k",
+        "desc": "sulc",
+        "hemi": "L",
+        "template": "fsLR"
+      },
+      "extension": ".shape.gii",
+      "md5": "bfd552c40d45dfeeededb31b5a78fe68",
+      "relpath": "tpl-fsLR_den-8k_hemi-L_desc-sulc_midthickness.shape.gii",
+      "sha256": "2df7033cc0794c07df9c676bae0191e740c4aad2ab657627454e585b83985258",
+      "suffix": "midthickness"
+    },
+    {
+      "bytes": 24089,
+      "dataset": "tpl-fsLR",
+      "entities": {
+        "density": "8k",
+        "desc": "vaavg",
+        "hemi": "L",
+        "template": "fsLR"
+      },
+      "extension": ".shape.gii",
+      "md5": "13c78933713fc4d3a6b08ce6bca28bd4",
+      "relpath": "tpl-fsLR_den-8k_hemi-L_desc-vaavg_midthickness.shape.gii",
+      "sha256": "3c3ea6c7d8c414e3b8ee7c1d9d30c06b38bef8396e1a6bcd6b2032d5d5058bee",
+      "suffix": "midthickness"
+    },
+    {
+      "bytes": 186051,
+      "dataset": "tpl-fsLR",
+      "entities": {
+        "density": "8k",
+        "hemi": "L",
+        "template": "fsLR"
+      },
+      "extension": ".surf.gii",
+      "md5": "2af327f1c47d315c788a04a8c255ea49",
+      "relpath": "tpl-fsLR_den-8k_hemi-L_inflated.surf.gii",
+      "sha256": "e9035702fa22709f7703673a712b81873fc94e8e6a5c78d01409d1cb6a04b193",
+      "suffix": "inflated"
+    },
+    {
+      "bytes": 185978,
+      "dataset": "tpl-fsLR",
+      "entities": {
+        "density": "8k",
+        "hemi": "L",
+        "template": "fsLR"
+      },
+      "extension": ".surf.gii",
+      "md5": "361b48568c53c5ee4e624f26b036743c",
+      "relpath": "tpl-fsLR_den-8k_hemi-L_midthickness.surf.gii",
+      "sha256": "0112c1540eca3b2771fbace27b71ad5436037114f987c430f84d1b7a8938fcab",
+      "suffix": "midthickness"
+    },
+    {
+      "bytes": 129932,
+      "dataset": "tpl-fsLR",
+      "entities": {
+        "density": "8k",
+        "hemi": "L",
+        "template": "fsLR"
+      },
+      "extension": ".surf.gii",
+      "md5": "0323d221270e5cfc04ad11bb1def4402",
+      "relpath": "tpl-fsLR_den-8k_hemi-L_sphere.surf.gii",
+      "sha256": "bb7a7ba492e678c48f2a194059972e05b2585f719494711dabb5716d957f0706",
+      "suffix": "sphere"
+    },
+    {
+      "bytes": 1199,
+      "dataset": "tpl-fsLR",
+      "entities": {
+        "density": "8k",
+        "desc": "nomedialwall",
+        "hemi": "R",
+        "template": "fsLR"
+      },
+      "extension": ".label.gii",
+      "md5": "eb293f58b7a3fcde1844d9a467d94196",
+      "relpath": "tpl-fsLR_den-8k_hemi-R_desc-nomedialwall_dparc.label.gii",
+      "sha256": "c04974a1db611da8e84ec98cd6219b6b1716a53875e8045f9af489054ce23af8",
+      "suffix": "dparc"
+    },
+    {
+      "bytes": 43583,
+      "dataset": "tpl-fsLR",
+      "entities": {
+        "density": "8k",
+        "desc": "sulc",
+        "hemi": "R",
+        "template": "fsLR"
+      },
+      "extension": ".shape.gii",
+      "md5": "26df1ea3eb78f3108368aa24d353ed6a",
+      "relpath": "tpl-fsLR_den-8k_hemi-R_desc-sulc_midthickness.shape.gii",
+      "sha256": "04ea7c9808cfa0b6e9386e07eeedaccf27354c571e1b462a0c01aa648e5a8878",
+      "suffix": "midthickness"
+    },
+    {
+      "bytes": 24093,
+      "dataset": "tpl-fsLR",
+      "entities": {
+        "density": "8k",
+        "desc": "vaavg",
+        "hemi": "R",
+        "template": "fsLR"
+      },
+      "extension": ".shape.gii",
+      "md5": "fe90b1e936afaeb42b4aaefea8df7039",
+      "relpath": "tpl-fsLR_den-8k_hemi-R_desc-vaavg_midthickness.shape.gii",
+      "sha256": "da8aded5b82531dfa8ac20dc6a8b606c257249a5fc9a8713cf3a016fa65ae1e4",
+      "suffix": "midthickness"
+    },
+    {
+      "bytes": 177666,
+      "dataset": "tpl-fsLR",
+      "entities": {
+        "density": "8k",
+        "hemi": "R",
+        "template": "fsLR"
+      },
+      "extension": ".surf.gii",
+      "md5": "dc7c02ac9203a5ce1208e4813c19b280",
+      "relpath": "tpl-fsLR_den-8k_hemi-R_inflated.surf.gii",
+      "sha256": "5a9a2b2ba7d5baeed2de56112d3c91961ab88bfc8b9dbe03577b829aa3d9366d",
+      "suffix": "inflated"
+    },
+    {
+      "bytes": 177429,
+      "dataset": "tpl-fsLR",
+      "entities": {
+        "density": "8k",
+        "hemi": "R",
+        "template": "fsLR"
+      },
+      "extension": ".surf.gii",
+      "md5": "1d871e49bc69c7404622c2e1932c8a41",
+      "relpath": "tpl-fsLR_den-8k_hemi-R_midthickness.surf.gii",
+      "sha256": "c86ced41a3aeeb75070fa866064c98d0225dfa0d04cc9cfc18cecdac35d6e8ef",
+      "suffix": "midthickness"
+    },
+    {
+      "bytes": 120773,
+      "dataset": "tpl-fsLR",
+      "entities": {
+        "density": "8k",
+        "hemi": "R",
+        "template": "fsLR"
+      },
+      "extension": ".surf.gii",
+      "md5": "b7687376610a92557cbc79d7ee075253",
+      "relpath": "tpl-fsLR_den-8k_hemi-R_sphere.surf.gii",
+      "sha256": "94b06e37f35cc61c4889b031f67a260cf01cd3f90e12d269acf99a1faf140b44",
+      "suffix": "sphere"
+    },
+    {
+      "bytes": 3616474,
+      "dataset": "tpl-fsLR",
+      "entities": {
+        "density": "164k",
+        "hemi": "L",
+        "space": "fsaverage",
+        "template": "fsLR"
+      },
+      "extension": ".surf.gii",
+      "md5": "fc9c1edd14c139b44e66a9d68380a53a",
+      "relpath": "tpl-fsLR_space-fsaverage_den-164k_hemi-L_sphere.surf.gii",
+      "sha256": "1f3b09b813fe32c934a565264dccc357629834259fa34f39de5c8c00dc0fec92",
+      "suffix": "sphere"
+    },
+    {
+      "bytes": 3495547,
+      "dataset": "tpl-fsLR",
+      "entities": {
+        "density": "164k",
+        "hemi": "R",
+        "space": "fsaverage",
+        "template": "fsLR"
+      },
+      "extension": ".surf.gii",
+      "md5": "252e2c16865261ef200e9a13550a127f",
+      "relpath": "tpl-fsLR_space-fsaverage_den-164k_hemi-R_sphere.surf.gii",
+      "sha256": "f024337147073263dc11e56603afcb9dae2c48cf8869809388d5985eb95a585a",
+      "suffix": "sphere"
+    },
+    {
+      "bytes": 720487,
+      "dataset": "tpl-fsLR",
+      "entities": {
+        "density": "32k",
+        "hemi": "L",
+        "space": "fsaverage",
+        "template": "fsLR"
+      },
+      "extension": ".surf.gii",
+      "md5": "c1390ecd78b0f3bd7600dd655bbcf413",
+      "relpath": "tpl-fsLR_space-fsaverage_den-32k_hemi-L_sphere.surf.gii",
+      "sha256": "31987d139b6cdf1040188d1795bf23c213c57f8e84fb45f2c04823d996b0defc",
+      "suffix": "sphere"
+    },
+    {
+      "bytes": 707932,
+      "dataset": "tpl-fsLR",
+      "entities": {
+        "density": "32k",
+        "hemi": "R",
+        "space": "fsaverage",
+        "template": "fsLR"
+      },
+      "extension": ".surf.gii",
+      "md5": "2d02bca8d1b82cb06ce989528c913dcf",
+      "relpath": "tpl-fsLR_space-fsaverage_den-32k_hemi-R_sphere.surf.gii",
+      "sha256": "8c1f67fa8fb3024ad3b292be995d5c9bae07dc4dbdd53fbac48e511e1366553d",
+      "suffix": "sphere"
+    },
+    {
+      "bytes": 95707,
+      "dataset": "tpl-fsLR",
+      "entities": {
+        "density": "4k",
+        "hemi": "L",
+        "space": "fsaverage",
+        "template": "fsLR"
+      },
+      "extension": ".surf.gii",
+      "md5": "ea381807c1cdfd5fde4955b4f90b883d",
+      "relpath": "tpl-fsLR_space-fsaverage_den-4k_hemi-L_sphere.surf.gii",
+      "sha256": "f954d651b8054af54d863b5d12cf522064c89755eded83e1995972245b379abb",
+      "suffix": "sphere"
+    },
+    {
+      "bytes": 92772,
+      "dataset": "tpl-fsLR",
+      "entities": {
+        "density": "4k",
+        "hemi": "R",
+        "space": "fsaverage",
+        "template": "fsLR"
+      },
+      "extension": ".surf.gii",
+      "md5": "cec63f5e5f3d0b00f13c1a3f9d120867",
+      "relpath": "tpl-fsLR_space-fsaverage_den-4k_hemi-R_sphere.surf.gii",
+      "sha256": "fcb4f5813ec43541e549de6cfb66008b135003706d8838ba25cfab4c40b502f7",
+      "suffix": "sphere"
+    },
+    {
+      "bytes": 185452,
+      "dataset": "tpl-fsLR",
+      "entities": {
+        "density": "8k",
+        "hemi": "L",
+        "space": "fsaverage",
+        "template": "fsLR"
+      },
+      "extension": ".surf.gii",
+      "md5": "f804f4c618fd7533e10a1315c976a312",
+      "relpath": "tpl-fsLR_space-fsaverage_den-8k_hemi-L_sphere.surf.gii",
+      "sha256": "76c84d4e0cbf4c1123302e696cbc049e741396262c029008970b5eb4e63f72c7",
+      "suffix": "sphere"
+    },
+    {
+      "bytes": 176774,
+      "dataset": "tpl-fsLR",
+      "entities": {
+        "density": "8k",
+        "hemi": "R",
+        "space": "fsaverage",
+        "template": "fsLR"
+      },
+      "extension": ".surf.gii",
+      "md5": "d3d5b055bd11ef2cce46b57a025a36b8",
+      "relpath": "tpl-fsLR_space-fsaverage_den-8k_hemi-R_sphere.surf.gii",
+      "sha256": "3f5bca8c7d22eff439ed8cb33895d3e57879e104d52e51538226fcac8717af5b",
+      "suffix": "sphere"
+    },
+    {
+      "bytes": 908,
+      "dataset": "tpl-fsaverage",
+      "entities": {},
+      "extension": null,
+      "md5": "68939aac9adef235ce12307ea202986b",
+      "relpath": "template_description.json",
+      "sha256": "0b11d1e8748882c9d64229c1765fef0dcbb1f416956d835cbba0785905f24274",
+      "suffix": null
+    },
+    {
+      "bytes": 1408,
+      "dataset": "tpl-fsaverage",
+      "entities": {
+        "density": "10k",
+        "desc": "nomedialwall",
+        "hemi": "L",
+        "template": "fsaverage"
+      },
+      "extension": ".label.gii",
+      "md5": "93880eb3503859e778e6f6e0cd8a4ef4",
+      "relpath": "tpl-fsaverage_den-10k_hemi-L_desc-nomedialwall_dparc.label.gii",
+      "sha256": "9c6568b6861f00f5c89f5f50b906feb329c4f2a21e892b7ef87fb708b8e3c55e",
+      "suffix": "dparc"
+    },
+    {
+      "bytes": 51514,
+      "dataset": "tpl-fsaverage",
+      "entities": {
+        "density": "10k",
+        "desc": "sulc",
+        "hemi": "L",
+        "template": "fsaverage"
+      },
+      "extension": ".shape.gii",
+      "md5": "578de43c5936bf6af2db785449199e38",
+      "relpath": "tpl-fsaverage_den-10k_hemi-L_desc-sulc_midthickness.shape.gii",
+      "sha256": "0359edb0e0dbcaff5722e34bbdeb382b4065b0276b7b1fecdd1171947d0150f0",
+      "suffix": "midthickness"
+    },
+    {
+      "bytes": 49219,
+      "dataset": "tpl-fsaverage",
+      "entities": {
+        "density": "10k",
+        "desc": "vaavg",
+        "hemi": "L",
+        "template": "fsaverage"
+      },
+      "extension": ".shape.gii",
+      "md5": "135965f9703545aba81fedb6092fcead",
+      "relpath": "tpl-fsaverage_den-10k_hemi-L_desc-vaavg_midthickness.shape.gii",
+      "sha256": "d3c03ce6efe36e0bc85d85a6f24bdfcc51da7427b19e28b79783ae8062e88e02",
+      "suffix": "midthickness"
+    },
+    {
+      "bytes": 271423,
+      "dataset": "tpl-fsaverage",
+      "entities": {
+        "density": "10k",
+        "hemi": "L",
+        "template": "fsaverage"
+      },
+      "extension": ".surf.gii",
+      "md5": "2cd45c8fbe23cf8e772a7eb2df345e29",
+      "relpath": "tpl-fsaverage_den-10k_hemi-L_inflated.surf.gii",
+      "sha256": "35eab939deb5b66d628b801a46d5b82a0b2e69909c2ab683159c3b4cf4c5cde1",
+      "suffix": "inflated"
+    },
+    {
+      "bytes": 270956,
+      "dataset": "tpl-fsaverage",
+      "entities": {
+        "density": "10k",
+        "hemi": "L",
+        "template": "fsaverage"
+      },
+      "extension": ".surf.gii",
+      "md5": "c41d1e7c93c3db81e14c7b17eb58604a",
+      "relpath": "tpl-fsaverage_den-10k_hemi-L_pial.surf.gii",
+      "sha256": "e6c2c676bd048ad9a132cbb7745533a257abb8a2263adade5ca568be90e320a8",
+      "suffix": "pial"
+    },
+    {
+      "bytes": 204473,
+      "dataset": "tpl-fsaverage",
+      "entities": {
+        "density": "10k",
+        "hemi": "L",
+        "template": "fsaverage"
+      },
+      "extension": ".surf.gii",
+      "md5": "7b1e5c65df428cff5f199731adfa45ed",
+      "relpath": "tpl-fsaverage_den-10k_hemi-L_sphere.surf.gii",
+      "sha256": "96eee9ea13f4373d97e6edcc117147a7f5655eb6cc4833c33b44a56058759969",
+      "suffix": "sphere"
+    },
+    {
+      "bytes": 270867,
+      "dataset": "tpl-fsaverage",
+      "entities": {
+        "density": "10k",
+        "hemi": "L",
+        "template": "fsaverage"
+      },
+      "extension": ".surf.gii",
+      "md5": "3af22be1ddc56098c9365c471df02054",
+      "relpath": "tpl-fsaverage_den-10k_hemi-L_white.surf.gii",
+      "sha256": "37b20820885f98d4473f95495f4b6b6fcb99e097ae48f391b6d2708e691fd14a",
+      "suffix": "white"
+    },
+    {
+      "bytes": 1416,
+      "dataset": "tpl-fsaverage",
+      "entities": {
+        "density": "10k",
+        "desc": "nomedialwall",
+        "hemi": "R",
+        "template": "fsaverage"
+      },
+      "extension": ".label.gii",
+      "md5": "31bd888753f0c99410872f85bbebb85d",
+      "relpath": "tpl-fsaverage_den-10k_hemi-R_desc-nomedialwall_dparc.label.gii",
+      "sha256": "40ea0f85e75837f2f5c6f7ccc238436d2137c28a92baca194fd0db4113fd924d",
+      "suffix": "dparc"
+    },
+    {
+      "bytes": 51562,
+      "dataset": "tpl-fsaverage",
+      "entities": {
+        "density": "10k",
+        "desc": "sulc",
+        "hemi": "R",
+        "template": "fsaverage"
+      },
+      "extension": ".shape.gii",
+      "md5": "c4a8a112315c52f35fa2ddf479aeec16",
+      "relpath": "tpl-fsaverage_den-10k_hemi-R_desc-sulc_midthickness.shape.gii",
+      "sha256": "d167af76d6a7f4c9104abccb9fbac1d33334e3f69f828ecf62f128cf2b606112",
+      "suffix": "midthickness"
+    },
+    {
+      "bytes": 49228,
+      "dataset": "tpl-fsaverage",
+      "entities": {
+        "density": "10k",
+        "desc": "vaavg",
+        "hemi": "R",
+        "template": "fsaverage"
+      },
+      "extension": ".shape.gii",
+      "md5": "f816c5273380d5d31b8269f816f12aca",
+      "relpath": "tpl-fsaverage_den-10k_hemi-R_desc-vaavg_midthickness.shape.gii",
+      "sha256": "c039f3035e0730feb49774f8956c80ecd85288ad0a9fbc2706c538dc73ddde8a",
+      "suffix": "midthickness"
+    },
+    {
+      "bytes": 271464,
+      "dataset": "tpl-fsaverage",
+      "entities": {
+        "density": "10k",
+        "hemi": "R",
+        "template": "fsaverage"
+      },
+      "extension": ".surf.gii",
+      "md5": "67f61e732db7af229f1f319bf29e0864",
+      "relpath": "tpl-fsaverage_den-10k_hemi-R_inflated.surf.gii",
+      "sha256": "04a9eedae902d13926130da913c95c5cbb3fe4e67d659926945e7616abc50822",
+      "suffix": "inflated"
+    },
+    {
+      "bytes": 271009,
+      "dataset": "tpl-fsaverage",
+      "entities": {
+        "density": "10k",
+        "hemi": "R",
+        "template": "fsaverage"
+      },
+      "extension": ".surf.gii",
+      "md5": "033a26517a5ee915b15633a88df7fc0e",
+      "relpath": "tpl-fsaverage_den-10k_hemi-R_pial.surf.gii",
+      "sha256": "f4730cd7a8e9602fb7b2aa69fd6839c7c3175c28ed3749e564cbde7299eb6da0",
+      "suffix": "pial"
+    },
+    {
+      "bytes": 204474,
+      "dataset": "tpl-fsaverage",
+      "entities": {
+        "density": "10k",
+        "hemi": "R",
+        "template": "fsaverage"
+      },
+      "extension": ".surf.gii",
+      "md5": "8c726f8e1254f4b89d9813bb973208e3",
+      "relpath": "tpl-fsaverage_den-10k_hemi-R_sphere.surf.gii",
+      "sha256": "33f4c8c98ebb3ac0272a1bcbf5ad46a845b879ab72ab92eb3321fb22e11e24ce",
+      "suffix": "sphere"
+    },
+    {
+      "bytes": 270868,
+      "dataset": "tpl-fsaverage",
+      "entities": {
+        "density": "10k",
+        "hemi": "R",
+        "template": "fsaverage"
+      },
+      "extension": ".surf.gii",
+      "md5": "5d4a7a4951d20cfe9f0b74db2e5d0b51",
+      "relpath": "tpl-fsaverage_den-10k_hemi-R_white.surf.gii",
+      "sha256": "9556b433a88aec1f5cf44e9ea9f1a2206bbaa6d0cea419ce7f3aec72f93258c7",
+      "suffix": "white"
+    },
+    {
+      "bytes": 4553,
+      "dataset": "tpl-fsaverage",
+      "entities": {
+        "density": "164k",
+        "desc": "nomedialwall",
+        "hemi": "L",
+        "template": "fsaverage"
+      },
+      "extension": ".label.gii",
+      "md5": "3a3749e4e3b35192fa9147c4a6c39043",
+      "relpath": "tpl-fsaverage_den-164k_hemi-L_desc-nomedialwall_dparc.label.gii",
+      "sha256": "8fb7963a2c6a73741a8dc05f33eef82086ad08152ac09a51b22361e233173363",
+      "suffix": "dparc"
+    },
+    {
+      "bytes": 811163,
+      "dataset": "tpl-fsaverage",
+      "entities": {
+        "density": "164k",
+        "desc": "sulc",
+        "hemi": "L",
+        "template": "fsaverage"
+      },
+      "extension": ".shape.gii",
+      "md5": "ce98393085c337eafb94e0af1a1a40af",
+      "relpath": "tpl-fsaverage_den-164k_hemi-L_desc-sulc_midthickness.shape.gii",
+      "sha256": "470b2a60e152244431f8f8d4d8e60b6b1656245a2fecdaf654b613a84a1c6574",
+      "suffix": "midthickness"
+    },
+    {
+      "bytes": 771660,
+      "dataset": "tpl-fsaverage",
+      "entities": {
+        "density": "164k",
+        "desc": "vaavg",
+        "hemi": "L",
+        "template": "fsaverage"
+      },
+      "extension": ".shape.gii",
+      "md5": "388d7fe004901eae01b33ac6a3de2011",
+      "relpath": "tpl-fsaverage_den-164k_hemi-L_desc-vaavg_midthickness.shape.gii",
+      "sha256": "fbbccfe4bbcec0619fa6549cfe3f3460c761b0becc7097092379d98a684a52e0",
+      "suffix": "midthickness"
+    },
+    {
+      "bytes": 4349536,
+      "dataset": "tpl-fsaverage",
+      "entities": {
+        "density": "164k",
+        "hemi": "L",
+        "template": "fsaverage"
+      },
+      "extension": ".surf.gii",
+      "md5": "e80db9bc4ca8b24798c2a02fdd6eb202",
+      "relpath": "tpl-fsaverage_den-164k_hemi-L_inflated.surf.gii",
+      "sha256": "7c848d715f4a4759b8ada561420b9859cd407ad84e55c0314a6cde01cd0d198f",
+      "suffix": "inflated"
+    },
+    {
+      "bytes": 4342126,
+      "dataset": "tpl-fsaverage",
+      "entities": {
+        "density": "164k",
+        "hemi": "L",
+        "template": "fsaverage"
+      },
+      "extension": ".surf.gii",
+      "md5": "6e0c5f1da323334f1aedba53ee120e1d",
+      "relpath": "tpl-fsaverage_den-164k_hemi-L_pial.surf.gii",
+      "sha256": "7043eae5e37337e23d759bf5e57066bcd5663e8ac2c2de948bb6dfd2036f919f",
+      "suffix": "pial"
+    },
+    {
+      "bytes": 3511289,
+      "dataset": "tpl-fsaverage",
+      "entities": {
+        "density": "164k",
+        "hemi": "L",
+        "template": "fsaverage"
+      },
+      "extension": ".surf.gii",
+      "md5": "5ecaceee4471b1308c7ab5954c28306d",
+      "relpath": "tpl-fsaverage_den-164k_hemi-L_sphere.surf.gii",
+      "sha256": "2dec67a92f9aec1efe412b27e6c14bae93adfdfd8ae54c0ec6f1b46397f4a3f2",
+      "suffix": "sphere"
+    },
+    {
+      "bytes": 4339641,
+      "dataset": "tpl-fsaverage",
+      "entities": {
+        "density": "164k",
+        "hemi": "L",
+        "template": "fsaverage"
+      },
+      "extension": ".surf.gii",
+      "md5": "e6977fb911c1e4ebf76862e920d88f91",
+      "relpath": "tpl-fsaverage_den-164k_hemi-L_white.surf.gii",
+      "sha256": "2917e5f831bc09652d1baf2e62d11739aecda0b9c7b5b66aea9b13452a3355f3",
+      "suffix": "white"
+    },
+    {
+      "bytes": 4593,
+      "dataset": "tpl-fsaverage",
+      "entities": {
+        "density": "164k",
+        "desc": "nomedialwall",
+        "hemi": "R",
+        "template": "fsaverage"
+      },
+      "extension": ".label.gii",
+      "md5": "2ec28e683c7ba657f8ddda2df5ca74bc",
+      "relpath": "tpl-fsaverage_den-164k_hemi-R_desc-nomedialwall_dparc.label.gii",
+      "sha256": "c331658edbcf3e5f2abda9e9877085653a2fd056f9508580a5b8e5578357fea2",
+      "suffix": "dparc"
+    },
+    {
+      "bytes": 811039,
+      "dataset": "tpl-fsaverage",
+      "entities": {
+        "density": "164k",
+        "desc": "sulc",
+        "hemi": "R",
+        "template": "fsaverage"
+      },
+      "extension": ".shape.gii",
+      "md5": "901b20ffce0ca91287a0e82fc67dc490",
+      "relpath": "tpl-fsaverage_den-164k_hemi-R_desc-sulc_midthickness.shape.gii",
+      "sha256": "c5db5b88e2d9185182c48490d673bba751c022459eeeceeda2a0b2c20e22e742",
+      "suffix": "midthickness"
+    },
+    {
+      "bytes": 772033,
+      "dataset": "tpl-fsaverage",
+      "entities": {
+        "density": "164k",
+        "desc": "vaavg",
+        "hemi": "R",
+        "template": "fsaverage"
+      },
+      "extension": ".shape.gii",
+      "md5": "35fb0eb0c30b5d42a8c0c1cfb01c474b",
+      "relpath": "tpl-fsaverage_den-164k_hemi-R_desc-vaavg_midthickness.shape.gii",
+      "sha256": "2cda969b6295e96f510aad9d1df329afc36859aba7ee95564b1217b43f30ee03",
+      "suffix": "midthickness"
+    },
+    {
+      "bytes": 4350741,
+      "dataset": "tpl-fsaverage",
+      "entities": {
+        "density": "164k",
+        "hemi": "R",
+        "template": "fsaverage"
+      },
+      "extension": ".surf.gii",
+      "md5": "15047be362718e87b2e71dfe0c13ed36",
+      "relpath": "tpl-fsaverage_den-164k_hemi-R_inflated.surf.gii",
+      "sha256": "920ee7d759e0faad211f6ccd91807b6b6ffd13152610106a32517d42ae2eac43",
+      "suffix": "inflated"
+    },
+    {
+      "bytes": 4340498,
+      "dataset": "tpl-fsaverage",
+      "entities": {
+        "density": "164k",
+        "hemi": "R",
+        "template": "fsaverage"
+      },
+      "extension": ".surf.gii",
+      "md5": "411ab39a8ce1b96ca533a878eef2f57c",
+      "relpath": "tpl-fsaverage_den-164k_hemi-R_pial.surf.gii",
+      "sha256": "feb41ecc481d6c9fc7f8ae4db96b6e536c35f2be998ab8f42d71e0c0f3a6812d",
+      "suffix": "pial"
+    },
+    {
+      "bytes": 3511290,
+      "dataset": "tpl-fsaverage",
+      "entities": {
+        "density": "164k",
+        "hemi": "R",
+        "template": "fsaverage"
+      },
+      "extension": ".surf.gii",
+      "md5": "86943438237c39f249f7ae01d0a3b27b",
+      "relpath": "tpl-fsaverage_den-164k_hemi-R_sphere.surf.gii",
+      "sha256": "508947cb125da2a5a164a5dfb655069a96700eb9fd167cb0c0fb0784b80e1791",
+      "suffix": "sphere"
+    },
+    {
+      "bytes": 4339649,
+      "dataset": "tpl-fsaverage",
+      "entities": {
+        "density": "164k",
+        "hemi": "R",
+        "template": "fsaverage"
+      },
+      "extension": ".surf.gii",
+      "md5": "72a9b5a40231a81c6ad481d072da093e",
+      "relpath": "tpl-fsaverage_den-164k_hemi-R_white.surf.gii",
+      "sha256": "bc3b18375d3485b59f7487a9abb08fbdcb30509895a7b9aad5d63cbaee6726f0",
+      "suffix": "white"
+    },
+    {
+      "bytes": 1035,
+      "dataset": "tpl-fsaverage",
+      "entities": {
+        "density": "3k",
+        "desc": "nomedialwall",
+        "hemi": "L",
+        "template": "fsaverage"
+      },
+      "extension": ".label.gii",
+      "md5": "85dc64e437c978f25c4c42a3e88b274e",
+      "relpath": "tpl-fsaverage_den-3k_hemi-L_desc-nomedialwall_dparc.label.gii",
+      "sha256": "038a789ee5e59fe82224fb450903cbe2c8d9015d4a389efcc597e239c7c892f2",
+      "suffix": "dparc"
+    },
+    {
+      "bytes": 13517,
+      "dataset": "tpl-fsaverage",
+      "entities": {
+        "density": "3k",
+        "desc": "sulc",
+        "hemi": "L",
+        "template": "fsaverage"
+      },
+      "extension": ".shape.gii",
+      "md5": "115cf5153291cf1246f05d226c7e5bba",
+      "relpath": "tpl-fsaverage_den-3k_hemi-L_desc-sulc_midthickness.shape.gii",
+      "sha256": "d935ad110a85ef6292b409b9e103f136004b63563b3f0624f908bd2ee0608ff0",
+      "suffix": "midthickness"
+    },
+    {
+      "bytes": 13078,
+      "dataset": "tpl-fsaverage",
+      "entities": {
+        "density": "3k",
+        "desc": "vaavg",
+        "hemi": "L",
+        "template": "fsaverage"
+      },
+      "extension": ".shape.gii",
+      "md5": "25ebf13b8a9d17a38d536fc53048e72b",
+      "relpath": "tpl-fsaverage_den-3k_hemi-L_desc-vaavg_midthickness.shape.gii",
+      "sha256": "7c8f29373e1ad8a30f4159b743cf724cc01e4e601b7af0dfd7ff22bb560a23be",
+      "suffix": "midthickness"
+    },
+    {
+      "bytes": 66185,
+      "dataset": "tpl-fsaverage",
+      "entities": {
+        "density": "3k",
+        "hemi": "L",
+        "template": "fsaverage"
+      },
+      "extension": ".surf.gii",
+      "md5": "bb47092865d0d95612f31d5f12a9f009",
+      "relpath": "tpl-fsaverage_den-3k_hemi-L_inflated.surf.gii",
+      "sha256": "9230b19e59caafcd5113131204867130d8af155e9d5a8f578c8e704e22066d26",
+      "suffix": "inflated"
+    },
+    {
+      "bytes": 66138,
+      "dataset": "tpl-fsaverage",
+      "entities": {
+        "density": "3k",
+        "hemi": "L",
+        "template": "fsaverage"
+      },
+      "extension": ".surf.gii",
+      "md5": "b9ceeb5a2466cd9692982542c36a1f7b",
+      "relpath": "tpl-fsaverage_den-3k_hemi-L_pial.surf.gii",
+      "sha256": "30dacd65d54c4156fcf6ed5dac78fce9f0bfb67f76a1b1c177a015fa995d1c5b",
+      "suffix": "pial"
+    },
+    {
+      "bytes": 46967,
+      "dataset": "tpl-fsaverage",
+      "entities": {
+        "density": "3k",
+        "hemi": "L",
+        "template": "fsaverage"
+      },
+      "extension": ".surf.gii",
+      "md5": "182139020a5ae4357b55d7760e094247",
+      "relpath": "tpl-fsaverage_den-3k_hemi-L_sphere.surf.gii",
+      "sha256": "7ba7074a2140941222a57ccdab9da722db221b87ddc6dbe26ae37a4d3fe71f83",
+      "suffix": "sphere"
+    },
+    {
+      "bytes": 66129,
+      "dataset": "tpl-fsaverage",
+      "entities": {
+        "density": "3k",
+        "hemi": "L",
+        "template": "fsaverage"
+      },
+      "extension": ".surf.gii",
+      "md5": "95f2f58aa644e6f133fd2455fc389fe4",
+      "relpath": "tpl-fsaverage_den-3k_hemi-L_white.surf.gii",
+      "sha256": "05297859dbfd6b3546fe84346d886a654a166399325a298e87075799867056b8",
+      "suffix": "white"
+    },
+    {
+      "bytes": 1031,
+      "dataset": "tpl-fsaverage",
+      "entities": {
+        "density": "3k",
+        "desc": "nomedialwall",
+        "hemi": "R",
+        "template": "fsaverage"
+      },
+      "extension": ".label.gii",
+      "md5": "f8d0b82ef83891b462b3a726c854c74f",
+      "relpath": "tpl-fsaverage_den-3k_hemi-R_desc-nomedialwall_dparc.label.gii",
+      "sha256": "81fde27dc5baa1234dc32bd9e6e3c3efa358dd28297326bcae35943debffd4c4",
+      "suffix": "dparc"
+    },
+    {
+      "bytes": 13521,
+      "dataset": "tpl-fsaverage",
+      "entities": {
+        "density": "3k",
+        "desc": "sulc",
+        "hemi": "R",
+        "template": "fsaverage"
+      },
+      "extension": ".shape.gii",
+      "md5": "c9a2a265b8334dbb2dbfbab461af2ba1",
+      "relpath": "tpl-fsaverage_den-3k_hemi-R_desc-sulc_midthickness.shape.gii",
+      "sha256": "0ea073ac3bf0ee94a9f034b4e4451a8b6762a721f9948908367816700132512e",
+      "suffix": "midthickness"
+    },
+    {
+      "bytes": 13103,
+      "dataset": "tpl-fsaverage",
+      "entities": {
+        "density": "3k",
+        "desc": "vaavg",
+        "hemi": "R",
+        "template": "fsaverage"
+      },
+      "extension": ".shape.gii",
+      "md5": "d01783ee32f8d6fc4c9cae614c7d9ab4",
+      "relpath": "tpl-fsaverage_den-3k_hemi-R_desc-vaavg_midthickness.shape.gii",
+      "sha256": "fe6da9656d50de88b3177db6864b9b88478859471c4966fa7a58ae45b1ab9e52",
+      "suffix": "midthickness"
+    },
+    {
+      "bytes": 66198,
+      "dataset": "tpl-fsaverage",
+      "entities": {
+        "density": "3k",
+        "hemi": "R",
+        "template": "fsaverage"
+      },
+      "extension": ".surf.gii",
+      "md5": "64c12b2af91b4b9a7723e80a398b15fd",
+      "relpath": "tpl-fsaverage_den-3k_hemi-R_inflated.surf.gii",
+      "sha256": "f942a1fea8fc7de4de583faea8faa220314273acb6215c6e3594c5f77a978fe6",
+      "suffix": "inflated"
+    },
+    {
+      "bytes": 66175,
+      "dataset": "tpl-fsaverage",
+      "entities": {
+        "density": "3k",
+        "hemi": "R",
+        "template": "fsaverage"
+      },
+      "extension": ".surf.gii",
+      "md5": "e4f779a0e53c0d3ed8333d1ba6445aa7",
+      "relpath": "tpl-fsaverage_den-3k_hemi-R_pial.surf.gii",
+      "sha256": "222dc95078d0bc572b5624e502b8778e1581a637f74fbc419d269db0d9993b0e",
+      "suffix": "pial"
+    },
+    {
+      "bytes": 46968,
+      "dataset": "tpl-fsaverage",
+      "entities": {
+        "density": "3k",
+        "hemi": "R",
+        "template": "fsaverage"
+      },
+      "extension": ".surf.gii",
+      "md5": "c6cf674d30384b212cfad9af0d3e3878",
+      "relpath": "tpl-fsaverage_den-3k_hemi-R_sphere.surf.gii",
+      "sha256": "1bb71c52b0938ada3da67ca042b3fce9d5219e9273c263c8aea985df8ae5f4b7",
+      "suffix": "sphere"
+    },
+    {
+      "bytes": 66150,
+      "dataset": "tpl-fsaverage",
+      "entities": {
+        "density": "3k",
+        "hemi": "R",
+        "template": "fsaverage"
+      },
+      "extension": ".surf.gii",
+      "md5": "dccf35de500b55a5338ca0291b74ceb0",
+      "relpath": "tpl-fsaverage_den-3k_hemi-R_white.surf.gii",
+      "sha256": "c22f8827bee8d3e6f9ac566ac37b6a1ae840f8a8cd6a3ec1eb746e7a496d88d2",
+      "suffix": "white"
+    },
+    {
+      "bytes": 1074075,
+      "dataset": "tpl-fsaverage",
+      "entities": {
+        "density": "41k",
+        "desc": "enigma",
+        "hemi": "L",
+        "template": "fsaverage"
+      },
+      "extension": ".surf.gii",
+      "md5": "3953d62b8246a08a6ae629335b1b702a",
+      "relpath": "tpl-fsaverage_den-41k_hemi-L_desc-enigma_pial.surf.gii",
+      "sha256": "784c93d30ef9de7832f77d7f4b23e7226046ef0d90213bc213b0a23c7f781b86",
+      "suffix": "pial"
+    },
+    {
+      "bytes": 2256,
+      "dataset": "tpl-fsaverage",
+      "entities": {
+        "density": "41k",
+        "desc": "nomedialwall",
+        "hemi": "L",
+        "template": "fsaverage"
+      },
+      "extension": ".label.gii",
+      "md5": "b6106341f94342d4e0c8e0424e36fb16",
+      "relpath": "tpl-fsaverage_den-41k_hemi-L_desc-nomedialwall_dparc.label.gii",
+      "sha256": "5744f02fda52c1e1ced813862631f48fd3e653b1762b445d64f41646bcc0b9b5",
+      "suffix": "dparc"
+    },
+    {
+      "bytes": 203522,
+      "dataset": "tpl-fsaverage",
+      "entities": {
+        "density": "41k",
+        "desc": "sulc",
+        "hemi": "L",
+        "template": "fsaverage"
+      },
+      "extension": ".shape.gii",
+      "md5": "ff5a165fa1e5c2be0651b2b9ce4513c7",
+      "relpath": "tpl-fsaverage_den-41k_hemi-L_desc-sulc_midthickness.shape.gii",
+      "sha256": "fa7e34c73a13a714eb1caf9c751b0d0fd4242bf2ba81a70293d700b8bb107ae5",
+      "suffix": "midthickness"
+    },
+    {
+      "bytes": 193823,
+      "dataset": "tpl-fsaverage",
+      "entities": {
+        "density": "41k",
+        "desc": "vaavg",
+        "hemi": "L",
+        "template": "fsaverage"
+      },
+      "extension": ".shape.gii",
+      "md5": "71f4deca727074261e231294aab2fefc",
+      "relpath": "tpl-fsaverage_den-41k_hemi-L_desc-vaavg_midthickness.shape.gii",
+      "sha256": "0b757ddcb61fa9570220a655977a3c3eaab53eee323331c832bec979ad35add4",
+      "suffix": "midthickness"
+    },
+    {
+      "bytes": 1069763,
+      "dataset": "tpl-fsaverage",
+      "entities": {
+        "density": "41k",
+        "hemi": "L",
+        "template": "fsaverage"
+      },
+      "extension": ".surf.gii",
+      "md5": "5ec6a6cbebc606cc64e5b5a00652236c",
+      "relpath": "tpl-fsaverage_den-41k_hemi-L_inflated.surf.gii",
+      "sha256": "74cccd724eafc67d6ef027ea76ad7068f51302662c108d22266d454f511a1277",
+      "suffix": "inflated"
+    },
+    {
+      "bytes": 1067920,
+      "dataset": "tpl-fsaverage",
+      "entities": {
+        "density": "41k",
+        "hemi": "L",
+        "template": "fsaverage"
+      },
+      "extension": ".surf.gii",
+      "md5": "cbdf0881cd4ade3d100442d637ad3bfd",
+      "relpath": "tpl-fsaverage_den-41k_hemi-L_pial.surf.gii",
+      "sha256": "623013c0c92c129c6c7b9868f040a28585b81073c5171a011133a40d6b1d7624",
+      "suffix": "pial"
+    },
+    {
+      "bytes": 839197,
+      "dataset": "tpl-fsaverage",
+      "entities": {
+        "density": "41k",
+        "hemi": "L",
+        "template": "fsaverage"
+      },
+      "extension": ".surf.gii",
+      "md5": "008feb66a8558ee15c741ad1d648119b",
+      "relpath": "tpl-fsaverage_den-41k_hemi-L_sphere.surf.gii",
+      "sha256": "9dc01c38c254b3db1704e12c0f89a3c6fd842dea69f54558a2c1c2108aa4a79a",
+      "suffix": "sphere"
+    },
+    {
+      "bytes": 1067447,
+      "dataset": "tpl-fsaverage",
+      "entities": {
+        "density": "41k",
+        "hemi": "L",
+        "template": "fsaverage"
+      },
+      "extension": ".surf.gii",
+      "md5": "2e5695ba589108423127b376522dd61a",
+      "relpath": "tpl-fsaverage_den-41k_hemi-L_white.surf.gii",
+      "sha256": "6cbad668c09a729e28e3ada750d96df1902bc73844021249cfe8b6296a30630d",
+      "suffix": "white"
+    },
+    {
+      "bytes": 1070306,
+      "dataset": "tpl-fsaverage",
+      "entities": {
+        "density": "41k",
+        "desc": "enigma",
+        "hemi": "R",
+        "template": "fsaverage"
+      },
+      "extension": ".surf.gii",
+      "md5": "e9962800f77d5c5c9a7d1f13527b6e33",
+      "relpath": "tpl-fsaverage_den-41k_hemi-R_desc-enigma_pial.surf.gii",
+      "sha256": "4319024954c5537f48d0d23fe9d92d3b3074608d93703b3a35773c0282616dd8",
+      "suffix": "pial"
+    },
+    {
+      "bytes": 2288,
+      "dataset": "tpl-fsaverage",
+      "entities": {
+        "density": "41k",
+        "desc": "nomedialwall",
+        "hemi": "R",
+        "template": "fsaverage"
+      },
+      "extension": ".label.gii",
+      "md5": "9d2312e3fef2a36c698923ef98c31b19",
+      "relpath": "tpl-fsaverage_den-41k_hemi-R_desc-nomedialwall_dparc.label.gii",
+      "sha256": "36243569538b273e50d4b732730f972688ed153c9f443769200c30d5ef752928",
+      "suffix": "dparc"
+    },
+    {
+      "bytes": 203454,
+      "dataset": "tpl-fsaverage",
+      "entities": {
+        "density": "41k",
+        "desc": "sulc",
+        "hemi": "R",
+        "template": "fsaverage"
+      },
+      "extension": ".shape.gii",
+      "md5": "ef778d473508501e17f2d2725e3ff4e5",
+      "relpath": "tpl-fsaverage_den-41k_hemi-R_desc-sulc_midthickness.shape.gii",
+      "sha256": "dbdc00ca7c8861ce792d2636f7348fde22fae9a5f34623a7162e305823f8acd7",
+      "suffix": "midthickness"
+    },
+    {
+      "bytes": 193800,
+      "dataset": "tpl-fsaverage",
+      "entities": {
+        "density": "41k",
+        "desc": "vaavg",
+        "hemi": "R",
+        "template": "fsaverage"
+      },
+      "extension": ".shape.gii",
+      "md5": "77c8c54c84ae4832b072e724b977c4d9",
+      "relpath": "tpl-fsaverage_den-41k_hemi-R_desc-vaavg_midthickness.shape.gii",
+      "sha256": "56495d5114d9b31c0a58bddfd5a961ed51c974c96ca745afeb119406aca18384",
+      "suffix": "midthickness"
+    },
+    {
+      "bytes": 1069692,
+      "dataset": "tpl-fsaverage",
+      "entities": {
+        "density": "41k",
+        "hemi": "R",
+        "template": "fsaverage"
+      },
+      "extension": ".surf.gii",
+      "md5": "81c3647dae1d3672411a7b033a355c5d",
+      "relpath": "tpl-fsaverage_den-41k_hemi-R_inflated.surf.gii",
+      "sha256": "c94f5d35da35d46fe96f77acf14f40f8d0016dfb8e6d9cbb4a91dc5df23a2cb6",
+      "suffix": "inflated"
+    },
+    {
+      "bytes": 1067633,
+      "dataset": "tpl-fsaverage",
+      "entities": {
+        "density": "41k",
+        "hemi": "R",
+        "template": "fsaverage"
+      },
+      "extension": ".surf.gii",
+      "md5": "18063d8a9325799b6e9c0444a621b85b",
+      "relpath": "tpl-fsaverage_den-41k_hemi-R_pial.surf.gii",
+      "sha256": "102724bc6a1a1c86fcf4d2c22aa940f361124c2b88d58b49d50b14e33dc014f2",
+      "suffix": "pial"
+    },
+    {
+      "bytes": 839198,
+      "dataset": "tpl-fsaverage",
+      "entities": {
+        "density": "41k",
+        "hemi": "R",
+        "template": "fsaverage"
+      },
+      "extension": ".surf.gii",
+      "md5": "1d4ac77ecf996c230b0b5161264bec54",
+      "relpath": "tpl-fsaverage_den-41k_hemi-R_sphere.surf.gii",
+      "sha256": "ec20d04587587d513dc66cf0072202202ad2d46ca1462bf3c25ca845d29b5d32",
+      "suffix": "sphere"
+    },
+    {
+      "bytes": 1067264,
+      "dataset": "tpl-fsaverage",
+      "entities": {
+        "density": "41k",
+        "hemi": "R",
+        "template": "fsaverage"
+      },
+      "extension": ".surf.gii",
+      "md5": "eb5186fda000562b2b2f695fec2f7c30",
+      "relpath": "tpl-fsaverage_den-41k_hemi-R_white.surf.gii",
+      "sha256": "bfa1b6a27fc476dda7f0c9ae059d8ae1a74be0f2315083c3c4a5cf06fd6bf610",
+      "suffix": "white"
+    },
+    {
+      "bytes": 674,
+      "dataset": "tpl-hippunfold",
+      "entities": {},
+      "extension": null,
+      "md5": "101657f86c5b5f7c759d7bc3db5b4b5d",
+      "relpath": "template_description.json",
+      "sha256": "a34d1bd8aa58103bba8f80fe1f4d1b11d58f763f59b2e8a407b6c68e04b8042b",
+      "suffix": null
+    },
+    {
+      "bytes": 232043,
+      "dataset": "tpl-hippunfold",
+      "entities": {
+        "density": "0p5mm",
+        "label": "hipp",
+        "space": "canonical",
+        "template": "hippunfold"
+      },
+      "extension": ".surf.gii",
+      "md5": "ca054948874bf222c2291a6c7c3ca2ed",
+      "relpath": "tpl-hippunfold_space-canonical_den-0p5mm_label-hipp_midthickness.surf.gii",
+      "sha256": "43e244532fed81fce2ef9fda723bbd5b0c871c2d4792e3fa7694e090a52597b0",
+      "suffix": "midthickness"
+    },
+    {
+      "bytes": 3014,
+      "dataset": "tpl-hippunfold",
+      "entities": {
+        "density": "2mm",
+        "label": "dentate",
+        "space": "canonical",
+        "template": "hippunfold"
+      },
+      "extension": ".surf.gii",
+      "md5": "82a0a5e9bc76d17dfe8406c831d26321",
+      "relpath": "tpl-hippunfold_space-canonical_den-2mm_label-dentate_midthickness.surf.gii",
+      "sha256": "324e3ef581c7a7f16eb32a864d2349314faa4556b287688dafd0a09a2c708c23",
+      "suffix": "midthickness"
+    },
+    {
+      "bytes": 12309,
+      "dataset": "tpl-hippunfold",
+      "entities": {
+        "density": "2mm",
+        "label": "hipp",
+        "space": "canonical",
+        "template": "hippunfold"
+      },
+      "extension": ".surf.gii",
+      "md5": "a2c4e96bd9e4386821d1b98f269e4498",
+      "relpath": "tpl-hippunfold_space-canonical_den-2mm_label-hipp_midthickness.surf.gii",
+      "sha256": "48e40b4883fc643b0fd88b2467d70ddf88df4f114113682aeb08c40a655a6815",
+      "suffix": "midthickness"
+    },
+    {
+      "bytes": 871,
+      "dataset": "xfm-regfusion",
+      "entities": {},
+      "extension": null,
+      "md5": "d8425dad99ea48c9984e4c36d9286d00",
+      "relpath": "template_description.json",
+      "sha256": "d2ade6266a5b2a5eb3ecdbbea66866f3b8503438ba277d10e7e22b267b955811",
+      "suffix": null
+    },
+    {
+      "bytes": 1521096,
+      "dataset": "xfm-regfusion",
+      "entities": {
+        "density": "41k",
+        "hemi": "L",
+        "space": "civet",
+        "template": "MNI152"
+      },
+      "extension": ".txt",
+      "md5": "57131d9f791a29ab0051c302c0a16c74",
+      "relpath": "tpl-MNI152_space-civet_den-41k_hemi-L_regfusion.txt",
+      "sha256": "8d7ea812ddc5fc358b05ff01e27ef347cf73f663e865b3352ae8a8f37432063a",
+      "suffix": "regfusion"
+    },
+    {
+      "bytes": 1482869,
+      "dataset": "xfm-regfusion",
+      "entities": {
+        "density": "41k",
+        "hemi": "R",
+        "space": "civet",
+        "template": "MNI152"
+      },
+      "extension": ".txt",
+      "md5": "bac5993e2ffca1f1bb64bce931c9e939",
+      "relpath": "tpl-MNI152_space-civet_den-41k_hemi-R_regfusion.txt",
+      "sha256": "656467f3f1881b2696448c64dcfb1874d40ff0e0a126e7e8e100de55693888d7",
+      "suffix": "regfusion"
+    },
+    {
+      "bytes": 7040761,
+      "dataset": "xfm-regfusion",
+      "entities": {
+        "density": "164k",
+        "hemi": "L",
+        "space": "fsLR",
+        "template": "MNI152"
+      },
+      "extension": ".txt",
+      "md5": "66d041175391d503be5d61d28095ecb3",
+      "relpath": "tpl-MNI152_space-fsLR_den-164k_hemi-L_regfusion.txt",
+      "sha256": "cf1622952fdcde1af839244c521fe66e3c606b19013f55e8d2b8084da366452d",
+      "suffix": "regfusion"
+    },
+    {
+      "bytes": 6893861,
+      "dataset": "xfm-regfusion",
+      "entities": {
+        "density": "164k",
+        "hemi": "R",
+        "space": "fsLR",
+        "template": "MNI152"
+      },
+      "extension": ".txt",
+      "md5": "50503164a08e5d06c07c60ceedcc6e03",
+      "relpath": "tpl-MNI152_space-fsLR_den-164k_hemi-R_regfusion.txt",
+      "sha256": "d2b839cb3250192da8a16a49575ab04797bc866121628ff135b543128b870aa5",
+      "suffix": "regfusion"
+    },
+    {
+      "bytes": 1397889,
+      "dataset": "xfm-regfusion",
+      "entities": {
+        "density": "32k",
+        "hemi": "L",
+        "space": "fsLR",
+        "template": "MNI152"
+      },
+      "extension": ".txt",
+      "md5": "4c5c40a0cc4d38768ecd65e339c2e94d",
+      "relpath": "tpl-MNI152_space-fsLR_den-32k_hemi-L_regfusion.txt",
+      "sha256": "c12adc7bbdf7f0806973ce2aa5ac6f67dce633bc8abc656fa6a84571017b5abb",
+      "suffix": "regfusion"
+    },
+    {
+      "bytes": 1368576,
+      "dataset": "xfm-regfusion",
+      "entities": {
+        "density": "32k",
+        "hemi": "R",
+        "space": "fsLR",
+        "template": "MNI152"
+      },
+      "extension": ".txt",
+      "md5": "c573bdbb94230af27b8e295db92c57e4",
+      "relpath": "tpl-MNI152_space-fsLR_den-32k_hemi-R_regfusion.txt",
+      "sha256": "832943043d61fd970acedf8e602631bc60b7ccd6d200f7f3ebf35ea8d10eacba",
+      "suffix": "regfusion"
+    },
+    {
+      "bytes": 379040,
+      "dataset": "xfm-regfusion",
+      "entities": {
+        "density": "10k",
+        "hemi": "L",
+        "space": "fsaverage",
+        "template": "MNI152"
+      },
+      "extension": ".txt",
+      "md5": "2e4456ee61fc468df8aa734687f1694b",
+      "relpath": "tpl-MNI152_space-fsaverage_den-10k_hemi-L_regfusion.txt",
+      "sha256": "916278f4346e76a9c1c08262acb237ead38b60343c1b98c8810162c83147ae4a",
+      "suffix": "regfusion"
+    },
+    {
+      "bytes": 369762,
+      "dataset": "xfm-regfusion",
+      "entities": {
+        "density": "10k",
+        "hemi": "R",
+        "space": "fsaverage",
+        "template": "MNI152"
+      },
+      "extension": ".txt",
+      "md5": "d608ead89ebff4a5e8274f2b11868a69",
+      "relpath": "tpl-MNI152_space-fsaverage_den-10k_hemi-R_regfusion.txt",
+      "sha256": "dbc270fcbe2c63045286f00e9b16a37e877b170db4a664fd718529ee31d89902",
+      "suffix": "regfusion"
+    },
+    {
+      "bytes": 6063929,
+      "dataset": "xfm-regfusion",
+      "entities": {
+        "density": "164k",
+        "hemi": "L",
+        "space": "fsaverage",
+        "template": "MNI152"
+      },
+      "extension": ".txt",
+      "md5": "6fb6274650ba74e6e932fa550a0b9bf1",
+      "relpath": "tpl-MNI152_space-fsaverage_den-164k_hemi-L_regfusion.txt",
+      "sha256": "266d17b0aa4e90b8ba1612e0167642c2929aa440db0b1abbc1e19819058f3318",
+      "suffix": "regfusion"
+    },
+    {
+      "bytes": 5914699,
+      "dataset": "xfm-regfusion",
+      "entities": {
+        "density": "164k",
+        "hemi": "R",
+        "space": "fsaverage",
+        "template": "MNI152"
+      },
+      "extension": ".txt",
+      "md5": "797a2fa78a8bf857370b1cf8827954e1",
+      "relpath": "tpl-MNI152_space-fsaverage_den-164k_hemi-R_regfusion.txt",
+      "sha256": "d2956ea31ac813839da86a66d387477663dbd01ef5d80c7fbdd3f000b1e08950",
+      "suffix": "regfusion"
+    },
+    {
+      "bytes": 94758,
+      "dataset": "xfm-regfusion",
+      "entities": {
+        "density": "3k",
+        "hemi": "L",
+        "space": "fsaverage",
+        "template": "MNI152"
+      },
+      "extension": ".txt",
+      "md5": "88a5e42396b78a7b76f198cdd55e0106",
+      "relpath": "tpl-MNI152_space-fsaverage_den-3k_hemi-L_regfusion.txt",
+      "sha256": "abfcf5378abcc1b76ae6808e3417a9a2c07b3fa805824b54cd23664665a48193",
+      "suffix": "regfusion"
+    },
+    {
+      "bytes": 92447,
+      "dataset": "xfm-regfusion",
+      "entities": {
+        "density": "3k",
+        "hemi": "R",
+        "space": "fsaverage",
+        "template": "MNI152"
+      },
+      "extension": ".txt",
+      "md5": "cfedb6dfd1cf9ba2570885fcc7e6090a",
+      "relpath": "tpl-MNI152_space-fsaverage_den-3k_hemi-R_regfusion.txt",
+      "sha256": "d0cf62a8ad3875b66b5bd9cc9412164a4cef879ba33ff5b21b630a923f6c4b07",
+      "suffix": "regfusion"
+    },
+    {
+      "bytes": 1516023,
+      "dataset": "xfm-regfusion",
+      "entities": {
+        "density": "41k",
+        "hemi": "L",
+        "space": "fsaverage",
+        "template": "MNI152"
+      },
+      "extension": ".txt",
+      "md5": "1a7978227ccbe4e256de97d7a1b948d5",
+      "relpath": "tpl-MNI152_space-fsaverage_den-41k_hemi-L_regfusion.txt",
+      "sha256": "e01d3dc4f1531874e86fcb1deb4b892ed157dfd076aa7f439e28c362557ee70e",
+      "suffix": "regfusion"
+    },
+    {
+      "bytes": 1478794,
+      "dataset": "xfm-regfusion",
+      "entities": {
+        "density": "41k",
+        "hemi": "R",
+        "space": "fsaverage",
+        "template": "MNI152"
+      },
+      "extension": ".txt",
+      "md5": "5a80a25f1a5a455f36c3bf88525b3b89",
+      "relpath": "tpl-MNI152_space-fsaverage_den-41k_hemi-R_regfusion.txt",
+      "sha256": "7c0440719b467d20cae2167baa88aa5297198e38604864fd0e2ee1e0b8938056",
+      "suffix": "regfusion"
+    }
+  ]
+}

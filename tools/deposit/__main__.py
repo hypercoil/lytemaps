@@ -9,6 +9,7 @@ Five host-agnostic subcommands replace the dead Heroku upload service:
     push-dataverse  deposit to Harvard Dataverse (primary)   [auth]
     mirror-zenodo   mirror to Zenodo                          [auth]
     verify          pooch-round-trip both DOIs against the registry
+    build-index     bake the shipped in-package index (M4)
 
 ``stage`` / ``checksum`` are pure-local. The ``[auth]`` commands read host
 tokens from the environment and never run without ``--dry-run`` unless a
@@ -22,7 +23,14 @@ import argparse
 import sys
 from typing import Optional
 
-from . import checksum, mirror_zenodo, push_dataverse, stage, verify
+from . import (
+    build_package_index,
+    checksum,
+    mirror_zenodo,
+    push_dataverse,
+    stage,
+    verify,
+)
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -37,6 +45,7 @@ def build_parser() -> argparse.ArgumentParser:
         (push_dataverse, "push-dataverse"),
         (mirror_zenodo, "mirror-zenodo"),
         (verify, "verify"),
+        (build_package_index, "build-index"),
     ]:
         mod.add_parser(sub.add_parser(name, help=mod.__doc__ or name))
     return p
