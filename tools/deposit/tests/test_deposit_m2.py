@@ -15,6 +15,7 @@ Run:  .venv/bin/python -m pytest tools/deposit/tests
 from __future__ import annotations
 
 import json
+import types
 
 from tools.deposit import (
     common,
@@ -308,6 +309,57 @@ def test_published_md5s_strips_records_api_prefix(monkeypatch):
     assert mirror_zenodo._published_md5s("s", "t", _PUBLISHED) == {
         "a.gii": "aaa", "b.gii": "bbb"
     }
+
+
+def test_execute_persists_trailing_skipped_shard(tmp_path, monkeypatch):
+    # Regression: shard 0 re-deposits, shard 1 (the LAST) is skipped by the
+    # unchanged-guard. The skip path only appends to ``records`` -- it does
+    # not persist -- so without the post-loop persist the final dois.json
+    # would drop shard 1 entirely (exactly what corrupted the live ledger).
+    root = tmp_path / "annotations"
+    root.mkdir()
+    (root / "template_description.json").write_text("{}")
+
+    prior0 = {"shard": 0, "zenodo_concept_doi": "c0",
+              "zenodo_deposition_id": 1, "zenodo_doi": "d0"}
+    prior1 = {"shard": 1, "zenodo_concept_doi": "c1",
+              "zenodo_deposition_id": 2, "zenodo_doi": "d1"}
+    existing = {"zenodo_shards": [prior0, prior1]}
+
+    monkeypatch.setattr(
+        mirror_zenodo, "_partition",
+        lambda want, m: ({"a": 0, "b": 1}, {0: ["a"], 1: ["b"]}),
+    )
+    monkeypatch.setattr(mirror_zenodo, "_local_md5_map", lambda r: {})
+    # only the trailing shard (1) is unchanged; shard 0 re-deposits
+    monkeypatch.setattr(
+        mirror_zenodo, "_shard_unchanged",
+        lambda s, t, prior, rels, md5: prior.get("shard") == 1,
+    )
+    monkeypatch.setattr(
+        mirror_zenodo, "_deposit_one",
+        lambda *a, **k: {"zenodo_concept_doi": "c0",
+                         "zenodo_deposition_id": 99, "zenodo_doi": "d0-new"},
+    )
+
+    persisted: dict = {}
+
+    def _capture(dataset, **fields):
+        # deep-copy: the real record_doi serialises to disk, so a later
+        # ``records.append`` must NOT retroactively mutate a prior snapshot
+        # (aliasing here would mask the very bug this test guards).
+        persisted.update(json.loads(json.dumps(fields)))
+
+    monkeypatch.setattr(common, "record_doi", _capture)
+
+    args = types.SimpleNamespace(dataset="annotations")
+    records = mirror_zenodo._execute("t", "s", root, existing, args)
+
+    # both shards returned, shard 1 carried forward verbatim
+    assert [r["shard"] for r in records] == [0, 1]
+    assert records[1]["zenodo_doi"] == "d1"
+    # and the LAST persisted state retains shard 1 -- the bug dropped it
+    assert [s["shard"] for s in persisted["zenodo_shards"]] == [0, 1]
 
 
 # --------------------------------------------------------------------------- #

@@ -528,6 +528,12 @@ def _execute(
         common.record_doi(
             args.dataset, zenodo_shards=records, zenodo_shard_map=shard_map
         )
+    # Final persist covers the skip path: a shard carried forward via the
+    # unchanged-guard appends to ``records`` without depositing, so without
+    # this the last skipped shard would never reach dois.json.
+    common.record_doi(
+        args.dataset, zenodo_shards=records, zenodo_shard_map=shard_map
+    )
     return records
 
 
