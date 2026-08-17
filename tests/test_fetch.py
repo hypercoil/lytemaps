@@ -366,14 +366,6 @@ class TestHypercoilColormaps:
         assert len(modal) == 2  # one per template
         assert len(network) == 2
 
-    @pytest.mark.xfail(
-        reason="hypercoil lost its 'colormap' tag in the migration "
-        "corpus (provenance/hypercoil.json had Tags:null). Root cause "
-        "fixed in the provenance template; the shipped/deposited "
-        "annotations.json still needs an M2 re-stage + annotations "
-        "shard-0 re-deposit to restore it.",
-        strict=False,
-    )
     def test_filtering_by_tag(self):
         # Every hypercoil entry carries the 'colormap' tag.
         from lytemaps.datasets import available_annotations

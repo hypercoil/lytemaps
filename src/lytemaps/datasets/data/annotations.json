@@ -1053,7 +1053,9 @@
       "RequiresAcceptance": false,
       "SourceCommit": "5928f87fc6808cb81d5b59ae4a69327d3e4d9c45",
       "SourceRepository": "https://github.com/hypercoil/hyve",
-      "Tags": null,
+      "Tags": [
+        "colormap"
+      ],
       "files": [
         {
           "den": "32k",
