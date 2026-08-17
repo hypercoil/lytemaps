@@ -104,7 +104,9 @@ def _shard_plan(
     n = len(shards)
     calls = [
         f"# {n} shard record(s): Zenodo caps 100 files/record; Dataverse "
-        f"hosts the deposit whole. Assignment is append-only (frozen)."
+        f"hosts the deposit whole. Assignment is append-only (frozen).",
+        "# a 'newversion' shard already holding these exact bytes is skipped "
+        "at execute time (verified against Zenodo) — no redundant version.",
     ]
     for idx in sorted(shards):
         verb = "newversion" if idx in known else "create"
@@ -202,11 +204,28 @@ def run(args: argparse.Namespace) -> int:
             f"(concept {rec['zenodo_concept_doi']}) recorded in dois.json"
         )
     else:
-        print(f"  published {len(records)} shard record(s):")
+        prior_doi = {
+            s["shard"]: s.get("zenodo_doi")
+            for s in existing.get("zenodo_shards", [])
+        }
+        kept = sum(
+            1 for r in records
+            if prior_doi.get(r["shard"]) == r.get("zenodo_doi")
+        )
+        print(
+            f"  {len(records)} shard record(s) "
+            f"({len(records) - kept} re-versioned, {kept} unchanged):"
+        )
         for rec in records:
+            tag = (
+                " (unchanged, kept)"
+                if prior_doi.get(rec["shard"]) == rec.get("zenodo_doi")
+                else ""
+            )
             print(
                 f"    shard {rec['shard'] + 1}/{len(records)}: "
-                f"{rec['zenodo_doi']} (concept {rec['zenodo_concept_doi']})"
+                f"{rec['zenodo_doi']} "
+                f"(concept {rec['zenodo_concept_doi']}){tag}"
             )
         print("  recorded in dois.json")
     return 0
@@ -258,27 +277,102 @@ def _metadata(desc: dict, title_suffix: Optional[str] = None) -> dict:
     return md
 
 
+def _resolve_deposition_id(server: str, token: str, existing: dict) -> object:
+    """The published deposition id for ``existing`` (direct or via concept)."""
+    dep_id = existing.get("zenodo_deposition_id")
+    if dep_id:
+        return dep_id
+    concept = existing.get("zenodo_concept_doi")
+    found = _api(
+        "GET", f"{server}/api/deposit/depositions", token,
+        params={"q": f"conceptdoi:{concept}", "size": 1,
+                "sort": "mostrecent"},
+    )
+    if not found:
+        raise RuntimeError(
+            f"no Zenodo deposition found for concept {concept}"
+        )
+    return found[0]["id"]
+
+
 def _new_version_draft(server: str, token: str, existing: dict) -> dict:
     """Open a fresh draft under the concept and return its deposition."""
-    dep_id = existing.get("zenodo_deposition_id")
-    if not dep_id:
-        concept = existing.get("zenodo_concept_doi")
-        found = _api(
-            "GET", f"{server}/api/deposit/depositions", token,
-            params={"q": f"conceptdoi:{concept}", "size": 1,
-                    "sort": "mostrecent"},
-        )
-        if not found:
-            raise RuntimeError(
-                f"no Zenodo deposition found for concept {concept}"
-            )
-        dep_id = found[0]["id"]
+    dep_id = _resolve_deposition_id(server, token, existing)
     started = _api(
         "POST",
         f"{server}/api/deposit/depositions/{dep_id}/actions/newversion",
         token,
     )
     return _api("GET", started["links"]["latest_draft"], token)
+
+
+def _local_md5_map(dataset_root: Path) -> dict[str, str]:
+    """``relpath -> md5`` for the staged payload.
+
+    Reads the md5 the ``checksum`` step already computed into
+    ``mirror_index.partial.json`` (instant, exact); falls back to hashing
+    the tree if that sidecar is absent.
+    """
+    idx = dataset_root / "mirror_index.partial.json"
+    if idx.is_file():
+        data = json.loads(idx.read_text(encoding="utf-8"))
+        return {f["relpath"]: f["md5"] for f in data["files"]}
+    return {
+        str(p.relative_to(dataset_root)): common.dual_hash(p)[1]
+        for p in sorted(dataset_root.rglob("*"))
+        if _is_payload(p)
+    }
+
+
+def _published_md5s(server: str, token: str, existing: dict) -> dict[str, str]:
+    """``filename -> md5`` for the record published under ``existing``.
+
+    The deposit files API returns a bare md5 hex; the records API prefixes
+    it ``md5:``. Strip the prefix so either shape compares cleanly.
+    """
+    dep_id = _resolve_deposition_id(server, token, existing)
+    files = _api(
+        "GET", f"{server}/api/deposit/depositions/{dep_id}/files", token
+    )
+    out: dict[str, str] = {}
+    for f in files:
+        chk = f.get("checksum") or ""
+        if chk.startswith("md5:"):
+            chk = chk[4:]
+        out[f.get("filename")] = chk
+    return out
+
+
+def _shard_unchanged(
+    server: str,
+    token: str,
+    existing: dict,
+    relpaths: list[str],
+    local_md5: dict[str, str],
+) -> bool:
+    """True iff the published record already holds exactly ``relpaths`` with
+    byte-identical content, so opening a new version would be a pure no-op.
+
+    Any doubt — nothing published yet, an unreachable record, a filename set
+    that differs, or a missing/mismatched md5 — returns False so the shard is
+    re-deposited rather than silently skipped.
+    """
+    if not (
+        existing.get("zenodo_concept_doi")
+        or existing.get("zenodo_deposition_id")
+    ):
+        return False
+    try:
+        published = _published_md5s(server, token, existing)
+    except Exception:
+        return False
+    if set(published) != set(relpaths):
+        return False
+    for rel in relpaths:
+        want = local_md5.get(rel)
+        if not want or published.get(rel) != want:
+            return False
+    return True
 
 
 def _deposit_one(
@@ -403,11 +497,30 @@ def _execute(
     existing_shards = {
         s["shard"]: s for s in existing.get("zenodo_shards", [])
     }
+    local_md5 = _local_md5_map(dataset_root)
     records: list[dict] = []
     for idx in sorted(shards):
+        prior = existing_shards.get(idx, {})
+        # Skip a shard Zenodo already holds byte-for-byte: re-versioning it
+        # would mint a redundant version DOI with identical content. The
+        # prior DOIs are carried forward verbatim so hosts.json is unchanged.
+        if _shard_unchanged(
+            server, token, prior, shards[idx], local_md5
+        ):
+            records.append(
+                {
+                    "shard": idx,
+                    "zenodo_doi": prior.get("zenodo_doi"),
+                    "zenodo_concept_doi": prior.get("zenodo_concept_doi"),
+                    "zenodo_deposition_id": prior.get(
+                        "zenodo_deposition_id"
+                    ),
+                }
+            )
+            continue
         dep = _deposit_one(
             server, token, dataset_root, shards[idx],
-            existing_shards.get(idx, {}), descriptor,
+            prior, descriptor,
             title_suffix=f"(part {idx + 1}/{len(shards)})",
         )
         records.append({"shard": idx, **dep})

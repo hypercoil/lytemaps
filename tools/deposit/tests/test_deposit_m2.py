@@ -224,6 +224,93 @@ def test_partition_reserves_dropped_slots():
 
 
 # --------------------------------------------------------------------------- #
+# mirror-zenodo: skip-unchanged-shard guard                                   #
+# --------------------------------------------------------------------------- #
+
+_PUBLISHED = {"zenodo_concept_doi": "10.5281/zenodo.1", "zenodo_doi": "…2"}
+
+
+def test_local_md5_map_reads_partial_index(tmp_path):
+    root = tmp_path / "annotations"
+    root.mkdir()
+    (root / "mirror_index.partial.json").write_text(json.dumps({
+        "files": [
+            {"relpath": "a.gii", "md5": "aaa"},
+            {"relpath": "b.gii", "md5": "bbb"},
+        ]
+    }))
+    assert mirror_zenodo._local_md5_map(root) == {"a.gii": "aaa",
+                                                  "b.gii": "bbb"}
+
+
+def test_shard_unchanged_true_when_md5s_match(monkeypatch):
+    monkeypatch.setattr(
+        mirror_zenodo, "_published_md5s",
+        lambda *a, **k: {"a.gii": "aaa", "b.gii": "bbb"},
+    )
+    local = {"a.gii": "aaa", "b.gii": "bbb"}
+    assert mirror_zenodo._shard_unchanged(
+        "s", "t", _PUBLISHED, ["a.gii", "b.gii"], local
+    ) is True
+
+
+def test_shard_unchanged_false_on_md5_mismatch(monkeypatch):
+    monkeypatch.setattr(
+        mirror_zenodo, "_published_md5s",
+        lambda *a, **k: {"a.gii": "aaa", "b.gii": "DIFFERENT"},
+    )
+    local = {"a.gii": "aaa", "b.gii": "bbb"}
+    assert mirror_zenodo._shard_unchanged(
+        "s", "t", _PUBLISHED, ["a.gii", "b.gii"], local
+    ) is False
+
+
+def test_shard_unchanged_false_on_filename_set_diff(monkeypatch):
+    # published has an extra file the local shard no longer wants
+    monkeypatch.setattr(
+        mirror_zenodo, "_published_md5s",
+        lambda *a, **k: {"a.gii": "aaa", "b.gii": "bbb", "old.gii": "ccc"},
+    )
+    local = {"a.gii": "aaa", "b.gii": "bbb"}
+    assert mirror_zenodo._shard_unchanged(
+        "s", "t", _PUBLISHED, ["a.gii", "b.gii"], local
+    ) is False
+
+
+def test_shard_unchanged_false_when_nothing_published():
+    # empty ``existing`` (first publish) -> never treat as unchanged
+    assert mirror_zenodo._shard_unchanged(
+        "s", "t", {}, ["a.gii"], {"a.gii": "aaa"}
+    ) is False
+
+
+def test_shard_unchanged_false_when_record_unreachable(monkeypatch):
+    def _boom(*a, **k):
+        raise RuntimeError("Zenodo 502")
+    monkeypatch.setattr(mirror_zenodo, "_published_md5s", _boom)
+    # an unverifiable record errs toward re-depositing, never skipping
+    assert mirror_zenodo._shard_unchanged(
+        "s", "t", _PUBLISHED, ["a.gii"], {"a.gii": "aaa"}
+    ) is False
+
+
+def test_published_md5s_strips_records_api_prefix(monkeypatch):
+    monkeypatch.setattr(
+        mirror_zenodo, "_resolve_deposition_id", lambda *a, **k: 42
+    )
+    monkeypatch.setattr(
+        mirror_zenodo, "_api",
+        lambda *a, **k: [
+            {"filename": "a.gii", "checksum": "md5:aaa"},  # records shape
+            {"filename": "b.gii", "checksum": "bbb"},      # deposit shape
+        ],
+    )
+    assert mirror_zenodo._published_md5s("s", "t", _PUBLISHED) == {
+        "a.gii": "aaa", "b.gii": "bbb"
+    }
+
+
+# --------------------------------------------------------------------------- #
 # corpus: annotations.json aggregation                                        #
 # --------------------------------------------------------------------------- #
 
