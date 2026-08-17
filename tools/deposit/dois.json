@@ -143,6 +143,46 @@
           "zenodo_doi": "10.5281/zenodo.21971471"
         }
       ]
+    },
+    "tpl-ENIGMA": {
+      "zenodo_concept_doi": "10.5281/zenodo.21971658",
+      "zenodo_deposition_id": 21971659,
+      "zenodo_doi": "10.5281/zenodo.21971659"
+    },
+    "tpl-MNI152": {
+      "zenodo_concept_doi": "10.5281/zenodo.21971700",
+      "zenodo_deposition_id": 21971701,
+      "zenodo_doi": "10.5281/zenodo.21971701"
+    },
+    "tpl-SUIT": {
+      "zenodo_concept_doi": "10.5281/zenodo.21971710",
+      "zenodo_deposition_id": 21971711,
+      "zenodo_doi": "10.5281/zenodo.21971711"
+    },
+    "tpl-civet": {
+      "zenodo_concept_doi": "10.5281/zenodo.21971638",
+      "zenodo_deposition_id": 21971639,
+      "zenodo_doi": "10.5281/zenodo.21971639"
+    },
+    "tpl-fsLR": {
+      "zenodo_concept_doi": "10.5281/zenodo.21971671",
+      "zenodo_deposition_id": 21971672,
+      "zenodo_doi": "10.5281/zenodo.21971672"
+    },
+    "tpl-fsaverage": {
+      "zenodo_concept_doi": "10.5281/zenodo.21971660",
+      "zenodo_deposition_id": 21971661,
+      "zenodo_doi": "10.5281/zenodo.21971661"
+    },
+    "tpl-hippunfold": {
+      "zenodo_concept_doi": "10.5281/zenodo.21971690",
+      "zenodo_deposition_id": 21971691,
+      "zenodo_doi": "10.5281/zenodo.21971691"
+    },
+    "xfm-regfusion": {
+      "zenodo_concept_doi": "10.5281/zenodo.21971611",
+      "zenodo_deposition_id": 21971612,
+      "zenodo_doi": "10.5281/zenodo.21971612"
     }
   }
 }
