@@ -18,10 +18,16 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Literal, Mapping, Optional
 
-Source = Literal["templateflow", "osf", "user"]
-"""Which backend produced this spec. ``"user"`` is reserved for
-specs the caller constructed directly (e.g., for a local file
-they want to feed into a lytemaps function)."""
+Source = Literal["templateflow", "mirror", "osf", "user"]
+"""Which backend produced this spec. ``"templateflow"`` is the
+byte-authoritative primary; ``"mirror"`` is the Dataverse+Zenodo
+mirror (served either because templateflow doesn't index the
+resource, or as a fetch-time fallback when templateflow is
+unreachable — see :mod:`lytemaps.datasets.mirror`). ``"osf"`` is
+the retired legacy host, kept in the vocabulary for one release.
+``"user"`` is reserved for specs the caller constructed directly
+(e.g., for a local file they want to feed into a lytemaps
+function)."""
 
 
 @dataclass(frozen=True)

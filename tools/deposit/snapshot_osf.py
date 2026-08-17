@@ -49,7 +49,9 @@ INCLUDE_PROJECTS = ("4mw3a", "qpjx6")
 EXCLUDE_PROJECTS = ("grh4d",)  # D3: neuromapsLab-internal-only, not migrated
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-OSF_JSON = REPO_ROOT / "src" / "lytemaps" / "datasets" / "data" / "osf.json"
+OSF_JSON = (
+    REPO_ROOT / "src" / "lytemaps" / "datasets" / "data" / "osf-legacy.json"
+)
 DEFAULT_SNAPSHOT_DIR = Path("~/.cache/lytemaps-migration/snapshot")
 
 CHUNK = 1 << 16  # 64 KiB

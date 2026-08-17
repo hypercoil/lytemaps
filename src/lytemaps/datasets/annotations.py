@@ -3,22 +3,58 @@
 Functions for fetching annotations (from the internet, if necessary)
 """
 
+import json
 import re
 import warnings
 from collections import defaultdict
+from importlib.resources import files
 from typing import List, Mapping, Optional, Sequence, Tuple, Union
 
 import numpy as np
 
-from .utils import (
-    ANNOTATIONS,
-    ANNOTATIONS_FNAMES,
-    get_dataset_info,
-)
+from . import mirror
 
 MATCH = re.compile(
     r'source-(\S+)_desc-(\S+)_space-(\S+)_(?:den|res)-(\d+[k|m]{1,2})_'
 )
+_RES = re.compile(r'_res-([^_]+)_')
+
+
+def _load_annotation_info() -> List[Mapping]:
+    """The flat per-file annotation index, from ``annotations.json``.
+
+    Rebuilds the neuromaps-era ``get_dataset_info('annotations')`` shape
+    — one dict per file with ``source``/``desc``/``space``/``den``/
+    ``res``/``hemi``/``tags``/``format``/``fname``/``checksum`` — from
+    the shipped corpus provenance index (per-source ``files`` blocks +
+    per-source ``Tags``). ``fname`` is the deposit relpath the mirror
+    fetches by; ``checksum`` is the sha256. ``res`` (volumes only, where
+    the source records ``den: null``) is read back from the filename.
+    """
+    fn = files('lytemaps').joinpath('datasets/data/annotations.json')
+    sources = json.loads(fn.read_text(encoding='utf-8'))['sources']
+    info: List[Mapping] = []
+    for source, meta in sources.items():
+        tags = list(meta.get('Tags') or [])
+        for f in meta.get('files', []):
+            relpath = f['relpath']
+            res = None
+            if f.get('format') == 'volume':
+                hit = _RES.search(relpath)
+                res = hit.group(1) if hit else None
+            info.append({
+                'source': source,
+                'desc': f.get('desc'),
+                'space': f.get('space'),
+                'den': f.get('den'),
+                'res': res,
+                'hemi': f.get('hemi'),
+                'tags': tags,
+                'format': f.get('format'),
+                'fname': relpath,
+                'checksum': f.get('sha256'),
+            })
+    return info
 
 
 def _groupby_match(
@@ -139,7 +175,7 @@ def available_annotations(
         List of available annotations
     """
 
-    info = _match_annot(get_dataset_info('annotations', return_restricted),
+    info = _match_annot(_load_annotation_info(),
                         source=source, desc=desc, space=space, den=den,
                         res=res, hemi=hemi, tags=tags, format=format)
     fnames = [dset['fname'] for dset in info]
@@ -165,7 +201,7 @@ def available_tags(return_restricted: bool = False) -> List[str]:
     """
 
     tags = set()
-    for dset in get_dataset_info('annotations', return_restricted):
+    for dset in _load_annotation_info():
         if dset['tags'] is not None:
             tags.update(dset['tags'])
     return sorted(tags)
@@ -224,12 +260,12 @@ def fetch_annotation(
                          'match annotations. If you want to fetch all '
                          'annotations set any of the parameters to "all".')
 
-    # TODO: We've removed support for tokens in our "lytemaps" fork of
-    #       neuromaps, but in principle it should be easy to add back in
-    #       as a simple header argument to Pooch.fetch(). The logistically
-    #       annoying part is creating a test dataset that requires a token to
-    #       access.
-    info = _match_annot(get_dataset_info('annotations'), #, return_restricted),
+    # NB: the neuromaps token flow (restricted OSF annotations) is gone
+    #     with the OSF backend. The mirror publishes the open corpus only;
+    #     ``token`` / ``return_restricted`` are retained as no-op signature
+    #     compatibility. A future gated-annotation set would route through
+    #     the M6 licence gate, not a bearer token.
+    info = _match_annot(_load_annotation_info(),
                         source=source, desc=desc, space=space, den=den,
                         res=res, hemi=hemi, tags=tags, format=format)
     if verbose > 1:
@@ -237,15 +273,7 @@ def fetch_annotation(
 
     data = []
     for dset in info:
-        fname = ANNOTATIONS_FNAMES[(
-            dset.get('source'),
-            dset.get('desc'),
-            dset.get('space'),
-            dset.get('den'),
-            dset.get('res'),
-            dset.get('hemi'),
-        )]
-        fn = ANNOTATIONS.fetch(fname=str(fname))
+        fn = mirror.fetch_file('annotations', dset['fname'], verbose=verbose)
         data.append(str(fn))
 
     # warning for specific maps

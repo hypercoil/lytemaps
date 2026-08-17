@@ -44,7 +44,6 @@ from .atlases import (  # noqa: F401
     get_atlas_dir,
 )
 from .atlases import fetch_atlas as _legacy_fetch_atlas
-from .contributions import upload_annotation  # noqa: F401
 from .fetch import (  # noqa: F401
     available_atlases,
     available_templates,
@@ -111,7 +110,6 @@ __all__ = [
     "fetch_mni152",
     "fetch_regfusion",
     "get_atlas_dir",
-    "upload_annotation",
     # New templateflow-first surface
     "available_atlases",
     "available_templates",

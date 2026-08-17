@@ -1,19 +1,23 @@
-"""The unified fetcher: templateflow first, OSF fallback.
+"""The unified fetcher: templateflow first, mirror fallback.
 
 Every new lytemaps public fetcher routes through :func:`fetch`.
 The routing rules (per SPEC §7):
 
 1. Annotation queries (``context='annotation'``, ``source=`` is
-   discriminating) go straight to the OSF backend — templateflow
-   doesn't carry the neuromaps annotation corpus.
+   discriminating) go straight to the mirror backend —
+   templateflow doesn't carry the neuromaps annotation corpus.
 2. Template / atlas / surface / transform queries try
    templateflow first (offline ``ls``). On match, fetch from
-   templateflow's S3. On no match, fall back to OSF.
+   templateflow's S3. On an index miss *or* a fetch-time download
+   failure (S3 outage), fall back to the Dataverse+Zenodo mirror.
 3. If neither backend matches, raise ``FileNotFoundError`` with
    a diagnostic naming what was tried.
 
 Each backend's match-attempt is offline (consults its index, not
-the network); only the chosen backend actually downloads.
+the network); only the chosen backend actually downloads. A query
+served by the mirror is tagged ``source='mirror'`` — the honesty
+signal that its bytes may differ from templateflow's for a
+redundancy-copy space (§4.2).
 """
 from __future__ import annotations
 
@@ -30,6 +34,7 @@ from ..types import (
     TemplateSpec,
     TransformSpec,
 )
+from . import mirror as mirror_backend
 from . import templateflow as tf_backend
 
 FetchReturn = Path | list[Path] | Spec | list[Spec]
@@ -95,36 +100,35 @@ def _shape_return(
 
 
 # ---------------------------------------------------------------------------
-# OSF backend stub
+# Fallback plumbing
 # ---------------------------------------------------------------------------
-#
-# Phase B intentionally keeps the OSF backend as a thin stub —
-# the existing ``atlases.py`` / ``annotations.py`` modules
-# already handle OSF fetches via pooch, and we'll route through
-# them in Phase D's compat-shim work. For now, the unified
-# fetcher delegates only to the templateflow backend; OSF
-# fallback raises a clear "use the legacy fetch_* function for
-# now" message.
 
 
-class _OSFMatchResult:
-    """Sentinel match result for the OSF backend.
+def _log_fallback(
+    query: Mapping[str, Any], exc: Exception, verbose: int,
+) -> None:
+    """Note a templateflow fetch failure before dropping to the mirror.
 
-    Phase B doesn't yet teach the unified fetcher how to query
-    OSF directly — the existing per-resource fetchers
-    (``fetch_atlas``, ``fetch_annotation``, ``fetch_civet``,
-    ``fetch_regfusion``) still own that path. The unified
-    fetcher delegates to them in Phase D.
+    Emitted only when ``verbose`` — a templateflow S3 outage is not an
+    error the caller needs to see if the mirror then serves the file.
     """
+    if verbose:
+        print(
+            f"templateflow fetch failed for {dict(query)} "
+            f"({type(exc).__name__}: {exc}); falling back to the "
+            f"Dataverse+Zenodo mirror."
+        )
 
-    found: bool = False
 
+def _license_gate(query: Mapping[str, Any], match: Any) -> None:
+    """Licence-acceptance gate for gated mirror resources.
 
-def _try_osf(query: Mapping[str, Any], context: Context) -> _OSFMatchResult:
-    """Stub: returns "not found" until Phase D unifies OSF
-    access through the new entry points.
+    A no-op placeholder wired into the fetch path now; M6 fills it in
+    (:mod:`lytemaps.datasets.licenses`) to raise
+    ``LicenseAcceptanceRequired`` for HCP-lineage groups without a
+    recorded acceptance.
     """
-    return _OSFMatchResult()
+    return None
 
 
 # ---------------------------------------------------------------------------
@@ -176,40 +180,43 @@ def fetch(
     q = normalise(query, context=context)
     validate_query(q, fetch_type=context)
 
-    # 1. Annotation queries skip templateflow entirely.
+    # 1. Non-annotation queries try templateflow first (the
+    #    byte-authoritative primary). A positive offline match downloads
+    #    from templateflow's S3; a fetch-time failure (S3 outage) drops
+    #    through to the mirror rather than surfacing to the caller.
     if context != "annotation":
         tf_match = tf_backend.try_match(q)
         if tf_match.found:
-            paths = tf_backend.fetch(q)
-            return _shape_return(
-                paths,
-                query=q,
-                source="templateflow",
-                context=context,
-                as_spec=as_spec,
-            )
+            try:
+                paths = tf_backend.fetch(q)
+                return _shape_return(
+                    paths,
+                    query=q,
+                    source="templateflow",
+                    context=context,
+                    as_spec=as_spec,
+                )
+            except Exception as exc:
+                _log_fallback(q, exc, verbose)
 
-    # 2. OSF fallback (Phase B stub).
-    osf_match = _try_osf(q, context)
-    if osf_match.found:
-        # Phase D wires this through; the stub never reports found.
-        raise NotImplementedError(
-            "OSF unified-fetcher path lands in Phase D. Use the "
-            "legacy fetch_atlas/fetch_annotation/fetch_civet/"
-            "fetch_regfusion entry points for now."
+    # 2. Mirror fallback: a templateflow index miss OR a templateflow
+    #    fetch failure both land here (Dataverse -> Zenodo).
+    mirror_match = mirror_backend.try_match(q)
+    if mirror_match.found:
+        _license_gate(q, mirror_match)
+        paths = mirror_backend.fetch(q, verbose=verbose)
+        return _shape_return(
+            paths,
+            query=q,
+            source="mirror",
+            context=context,
+            as_spec=as_spec,
         )
 
     # 3. Nothing matched.
-    if context == "annotation":
-        tried = "templateflow and OSF"
-    else:
-        tried = (
-            "templateflow (OSF skipped for non-annotation "
-            "contexts in Phase B)"
-        )
     raise FileNotFoundError(
         f"No backend matched query {dict(q)} for context "
-        f"{context!r}. Tried: {tried}."
+        f"{context!r}. Tried: templateflow, Dataverse, and Zenodo."
     )
 
 
@@ -398,11 +405,11 @@ def available_templates(species: str | None = None) -> list[str]:
     """List templates known to lytemaps.
 
     Includes every templateflow template (filterable by
-    ``species``) plus lytemaps's OSF-only templates (currently
+    ``species``) plus lytemaps's mirror-only templates (currently
     just ``civet``).
     """
     out = list(tf_backend.available_templates(species=species))
-    # The OSF-only set: CIVET is the only one not in templateflow.
+    # The mirror-only set: CIVET is the only one not in templateflow.
     if species is None or species.lower() in {"human", "homo sapiens"}:
         if "civet" not in out:
             out.append("civet")

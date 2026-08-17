@@ -5,9 +5,8 @@ Functions for working with data/osf.json file
 
 import json
 import os
-from importlib.resources import files
 
-from .utils import _get_session, _md5_sum_file
+from .utils import _md5_sum_file
 
 # uniquely identify each item ('hemi' can be None)
 FNAME_KEYS = ['source', 'desc', 'space', 'den', 'res', 'hemi']
@@ -21,9 +20,6 @@ MINIMAL_KEYS = FNAME_KEYS + AUTO_KEYS + COND_KEYS
 REDIR_KEYS = ['space', 'den']
 # keys for more metadata (unique for each source)
 INFO_KEYS = ['source', 'refs', 'comments', 'demographics']
-
-# distribution JSON
-OSFJSON = str(files('lytemaps').joinpath('datasets/data/osf.json'))
 
 
 def parse_filename(fname, return_ext=True, verbose=False):
@@ -359,80 +355,3 @@ def clean_minimal_keys(item):
         item.pop(key, None)
 
     return item
-
-
-def get_url(fname, project, token=None):
-    """
-    Gets OSF API URL path for `fname` in `project`
-
-    Parameters
-    ----------
-    fname : str
-        Filepath as it exists on OSF
-    project : str
-        Project ID on OSF
-    token : str, optional
-        OSF personal access token for accessing restricted annotations. Will
-        also check the environmental variable 'NEUROMAPS_OSF_TOKEN' if not
-        provided; if that is not set no token will be provided and restricted
-        annotations will be inaccessible. Default: None
-
-    Returns
-    -------
-    path : str
-        Path to `fname` on OSF project `project`
-    """
-
-    url = f'https://files.osf.io/v1/resources/{project}/providers/osfstorage/'
-    session = _get_session(token=token)
-    path = ''
-    for pathpart in fname.strip('/').split('/'):
-        out = session.get(url + path)
-        out.raise_for_status()
-        for item in out.json()['data']:
-            if item['attributes']['name'] == pathpart:
-                break
-        path = item['attributes']['path'][1:]
-
-    return path
-
-
-def generate_release_json(fname, output=OSFJSON, root='annotations',
-                          project=None, token=None):
-    """
-    Generates distribution-ready JSON file for fetching annotation data
-
-    Parameters
-    ----------
-    fname : str or os.PathLike
-        Path to filename where manually-edited JSON information is stored
-    output : str or os.PathLike
-        Path to filename where output JSON should be saved
-    root : str, optional
-        Key in `fname` where relevant data are stored. Default: 'annotations'
-    project : str, optional
-        Project ID on OSF where data files are stored. If not specified then
-        the URL for the generated data will not be set. Default: None
-    token : str, optional
-        OSF personal access token for accessing restricted annotations. Will
-        also check the environmental variable 'NEUROMAPS_OSF_TOKEN' if not
-        provided; if that is not set no token will be provided and restricted
-        annotations will be inaccessible. Default: None
-
-    Returns
-    -------
-    output : str
-        Path to filename where output JSON was saved
-    """
-
-    info = []
-    for item in parse_json(fname, root=root):
-        item = clean_minimal_keys(generate_auto_keys(item))
-        # fetch URL for file if needed (and project is specified)
-        if (item.get('fname') is not None and item.get('url') is None
-                and project is not None):
-            fn = os.path.join(root, item['rel_path'], item['fname'])
-            item['url'] = [project, get_url(fn, project=project, token=token)]
-        info.append({key: item[key] for key in MINIMAL_KEYS if key in item})
-    fname = write_json(info, output, root='annotations')
-    return fname

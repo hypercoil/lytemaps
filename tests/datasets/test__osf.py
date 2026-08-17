@@ -28,7 +28,9 @@ def test_parse_fname_list():
 
 
 def test_parse_json():
-    osf = resource_filename('lytemaps', 'datasets/data/osf.json')
+    # osf.json retired to osf-legacy.json in M5 (kept one release);
+    # _osf's pure JSON helpers still parse the legacy layout.
+    osf = resource_filename('lytemaps', 'datasets/data/osf-legacy.json')
     out = _osf.parse_json(osf)
     assert isinstance(out, list) and all(isinstance(i, dict) for i in out)
 

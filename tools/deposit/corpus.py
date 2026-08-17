@@ -31,7 +31,7 @@ from typing import Optional
 from . import common, stage
 
 # Legacy annotation index (source of the derivable Name/Tags/coverage).
-_OSF_JSON = common.REPO_ROOT / "src/lytemaps/datasets/data/osf.json"
+_OSF_JSON = common.REPO_ROOT / "src/lytemaps/datasets/data/osf-legacy.json"
 
 # Vendored authoritative citation metadata (see vendor/README.md). The
 # generator *derives* per-source provenance from these — Authors from the

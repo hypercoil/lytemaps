@@ -4,194 +4,12 @@ Utilites for loading / creating datasets
 """
 
 import hashlib
-import json
 import os
 import warnings
-from importlib.resources import files
-from pathlib import Path
-from typing import Any, List, Mapping, Optional, Tuple, Union
+from typing import Optional
 
 import pooch
 import requests
-
-RESTRICTED = ["grh4d"]
-BASE_URL = 'https://files.osf.io/v1/resources/' # Not currently used
-
-
-def _osfify_urls(data: Any, return_restricted: bool = True) -> Any:
-    """
-    Formats `data` object with OSF API URL
-
-    Parameters
-    ----------
-    data : object
-        If dict with a `url` key, will format OSF_API with relevant values
-    return_restricted : bool, optional
-        Whether to return restricted annotations. These will only be accesible
-        with a valid OSF token. Default: True
-
-    Returns
-    -------
-    data : object
-        Input data with all `url` dict keys formatted
-    """
-
-    OSF_API = "https://files.osf.io/v1/resources/{}/providers/osfstorage/{}"
-
-    if isinstance(data, str) or data is None:
-        return data
-    elif 'url' in data:
-        # if url is None then we this is a malformed entry and we should ignore
-        if data['url'] is None:
-            return
-        # if the url isn't a string assume we're supposed to format it
-        elif not isinstance(data['url'], str):
-            if data['url'][0] in RESTRICTED and not return_restricted:
-                return
-            data['url'] = OSF_API.format(*data['url'])
-
-    try:
-        for key, value in data.items():
-            data[key] = _osfify_urls(value, return_restricted)
-    except AttributeError:
-        for n, value in enumerate(data):
-            data[n] = _osfify_urls(value, return_restricted)
-        # drop the invalid entries
-        data = [d for d in data if d is not None]
-
-    return data
-
-
-def _disaggregate_resources(return_restricted: bool = False) -> Tuple[
-    Mapping[str, str],
-    Mapping[str, str],
-    Mapping[str, str],
-    Mapping[str, str],
-    Mapping[str, str],
-]:
-    fn = str(files('lytemaps').joinpath('datasets/data/osf.json'))
-    with open(fn) as src:
-        atlas_resources = _osfify_urls(json.load(src), return_restricted)
-
-    annotations_resources = atlas_resources.pop('annotations')
-    annotations_fnames = {
-        (
-            e.get('source'),
-            e.get('desc'),
-            e.get('space'),
-            e.get('den'),
-            e.get('res'),
-            e.get('hemi'),
-        ): str(Path(e['rel_path']) / e['fname'])
-        for e in annotations_resources
-    }
-    annotations_registry = {
-        fname: f"md5:{e['checksum']}"
-        for (fname, e) in zip(
-            annotations_fnames.values(),
-            annotations_resources,
-        )
-    }
-    annotations_urls = {
-        fname: e['url']
-        for (fname, e) in zip(
-            annotations_fnames.values(),
-            annotations_resources,
-        )
-    }
-
-    atlas_registry = {}
-    atlas_urls = {}
-
-    for atlas, data in atlas_resources.items():
-        try:
-            for granularity, info in data.items():
-                key = f'tpl-{atlas}_granularity-{granularity}.tar.gz'
-                url = info['url']
-                md5 = f"md5:{info['md5']}"
-                atlas_registry[key] = md5
-                atlas_urls[key] = url
-        except (AttributeError, TypeError):
-            key = f'{atlas}.tar.gz'
-            url = data['url']
-            md5 = f"md5:{data['md5']}"
-            atlas_registry[key] = md5
-            atlas_urls[key] = url
-
-    return (
-        atlas_registry,
-        atlas_urls,
-        annotations_registry,
-        annotations_urls,
-        annotations_fnames,
-    )
-
-(
-    _ATLAS_REGISTRY,
-    _ATLAS_URLS,
-    _ANNOTATIONS_REGISTRY,
-    _ANNOTATIONS_URLS,
-    ANNOTATIONS_FNAMES,
-) = _disaggregate_resources()
-
-ATLASES = pooch.create(
-    path=pooch.os_cache('neuromaps'),
-    base_url=BASE_URL,
-    # TODO: Set version number -- i.e,
-    # version='0.1.0',
-    # This will also require forgoing the custom URL scheme above.
-    # See https://www.fatiando.org/pooch/latest/multiple-urls.html
-    # for more details.
-    registry=_ATLAS_REGISTRY,
-    urls=_ATLAS_URLS,
-    env='NEUROMAPS_DATA',
-)
-ANNOTATIONS = pooch.create(
-    path=pooch.os_cache('neuromaps/annotations'),
-    base_url=BASE_URL,
-    # TODO: Set version number -- i.e,
-    # version='0.1.0',
-    # This will also require forgoing the custom URL scheme above.
-    # See https://www.fatiando.org/pooch/latest/multiple-urls.html
-    # for more details.
-    registry=_ANNOTATIONS_REGISTRY,
-    urls=_ANNOTATIONS_URLS,
-    env='NEUROMAPS_DATA',
-)
-
-
-def get_dataset_info(
-    name: str,
-    return_restricted: bool = True,
-) -> Union[Mapping, List[Mapping]]:
-    """
-    Returns information for requested dataset `name`
-
-    Parameters
-    ----------
-    name : str
-        Name of dataset
-    return_restricted : bool, optional
-        Whether to return restricted annotations. These will only be accesible
-        with a valid OSF token. Default: True
-
-    Returns
-    -------
-    dataset : dict or list-of-dict
-        Information on requested data
-    """
-
-    fn = str(files('lytemaps').joinpath('datasets/data/osf.json'))
-    with open(fn) as src:
-        osf_resources = _osfify_urls(json.load(src), return_restricted)
-
-    try:
-        resource = osf_resources[name]
-    except KeyError:
-        raise KeyError("Provided dataset '{}' is not valid. Must be one of: {}"
-                       .format(name, sorted(osf_resources.keys())))
-
-    return resource
 
 
 def get_data_dir(data_dir: Optional[str] = None) -> str:
@@ -230,7 +48,7 @@ def _get_token(token: Optional[str] = None) -> Optional[str]:
     Parameters
     ----------
     token : str, optional
-        OSF personal access token for accessing restricted annotations. Will
+        Personal access token for accessing restricted annotations. Will
         also check the environmental variable 'NEUROMAPS_OSF_TOKEN' if not
         provided; if that is not set no token will be provided and restricted
         annotations will be inaccessible. Default: None
@@ -238,7 +56,7 @@ def _get_token(token: Optional[str] = None) -> Optional[str]:
     Returns
     -------
     token : str
-        OSF token
+        Access token
     """
 
     if token is None:
@@ -254,10 +72,8 @@ def _get_session(token: Optional[str] = None) -> requests.Session:
     Parameters
     ----------
     token : str, optional
-        OSF personal access token for accessing restricted annotations. Will
-        also check the environmental variable 'NEUROMAPS_OSF_TOKEN' if not
-        provided; if that is not set no token will be provided and restricted
-        annotations will be inaccessible. Default: None
+        Personal access token. Will also check the environmental variable
+        'NEUROMAPS_OSF_TOKEN' if not provided. Default: None
 
     Returns
     -------
@@ -280,6 +96,23 @@ def _md5_sum_file(path: str) -> str:
     """
     with open(path, 'rb') as f:
         m = hashlib.md5()
+        while True:
+            data = f.read(8192)
+            if not data:
+                break
+            m.update(data)
+    return m.hexdigest()
+
+
+def _sha256_sum_file(path: str) -> str:
+    """
+    Calculates the SHA-256 sum of a file.
+
+    The forward-primary hash for the mirror registry (D5 dual-hash);
+    the ``pooch`` cache verifies fetched files against it.
+    """
+    with open(path, 'rb') as f:
+        m = hashlib.sha256()
         while True:
             data = f.read(8192)
             if not data:

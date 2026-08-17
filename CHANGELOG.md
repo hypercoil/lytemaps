@@ -2,6 +2,37 @@
 
 ## Unreleased
 
+### Changed
+
+- **Data host migration (M5): OSF → Dataverse + Zenodo mirror.**
+  The fetch layer now resolves lytemaps-hosted data through the
+  new `lytemaps.datasets.mirror` backend, a structural twin of the
+  templateflow adapter. It answers "do you have this?" offline from
+  the committed in-package index (`data/mirror_index.json` +
+  `data/hosts.json`, baked by `tools/deposit build-index`) and, only
+  on an actual fetch, downloads each file via `pooch`'s DOI
+  downloader (Dataverse first, Zenodo fallback; the >100-file
+  annotations deposit resolves per file across two Zenodo shards).
+  Templateflow stays the byte-authoritative primary for the spaces
+  it indexes; a query the mirror serves is tagged `source='mirror'`.
+- **Fetch-time fallback.** A templateflow S3 download failure (not
+  only an index miss) now drops through to the mirror instead of
+  surfacing to the caller.
+- Legacy `fetch_civet` / `fetch_fsaverage` / `fetch_fslr` /
+  `fetch_mni152` / `fetch_regfusion` / `fetch_annotation` now fetch
+  individual files from the mirror rather than OSF `.tar.gz`
+  bundles; return shapes are unchanged.
+- `pooch` pinned to `>=1.7` (DOI downloader support).
+- `data/osf.json` retired to `data/osf-legacy.json` (kept one
+  release; removed at cutover, M8).
+
+### Removed
+
+- **`upload_annotation`** (the dead Heroku `neuromaps-web` upload
+  path, SPEC §NG6) is removed from `lytemaps.datasets`. Contributing
+  a new annotation is now a deposit-tooling operation
+  (`tools/deposit`), not a runtime call.
+
 ### Added
 
 - **Hypercoil RGBA colormaps** registered under

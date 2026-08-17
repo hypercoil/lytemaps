@@ -3,15 +3,12 @@
 Functions for fetching datasets (from the internet, if necessary)
 """
 
-import os
 from collections import namedtuple
 from pathlib import Path
 from typing import Any, Mapping, Sequence
 
-from pooch import Untar
-
+from . import mirror
 from .utils import (
-    ATLASES,
     Bunch,
     get_data_dir,
 )
@@ -26,6 +23,16 @@ DENSITIES = dict(
     fsaverage=['3k', '10k', '41k', '164k'],
     fsLR=['4k', '8k', '32k', '164k'],
     MNI152=['1mm', '2mm', '3mm'],
+)
+# Each legacy atlas maps to one deposited mirror dataset; the per-file
+# relpaths the fetchers construct below are exactly that dataset's
+# deposited filenames.
+_DATASET = dict(
+    civet='tpl-civet',
+    fsaverage='tpl-fsaverage',
+    fsLR='tpl-fsLR',
+    MNI152='tpl-MNI152',
+    regfusion='xfm-regfusion',
 )
 
 
@@ -89,11 +96,6 @@ def _fetch_atlas(
         raise ValueError(f'Invalid density: {density}. Must be one of '
                          f'{densities}')
 
-    resource_name = f'tpl-{atlas}_granularity-{density}.tar.gz'
-    ATLASES.fetch(
-        resource_name, processor=Untar(extract_dir='.')
-    )
-
     if atlas == 'MNI152':
         filenames = [
             f'tpl-MNI152NLin2009cAsym_res-{density}{suff}.nii.gz'
@@ -123,8 +125,10 @@ def _fetch_atlas(
         ]
         keys += ['medial', 'sulc', 'vaavg']
 
-    filenames = [os.path.join('atlases', atlas, fn) for fn in filenames]
-    data = [Path(get_data_dir()) / fn for fn in filenames]
+    dataset = _DATASET[atlas]
+    data = [
+        mirror.fetch_file(dataset, fn, verbose=verbose) for fn in filenames
+    ]
 
     return _bunch_outputs(keys, data, atlas != 'MNI152')
 
@@ -230,18 +234,16 @@ def fetch_regfusion(atlas: str, verbose: int = 1) -> Bunch:
     for remove in invalid.get(atlas, []):
         densities.remove(remove)
 
-    ATLASES.fetch(
-        'regfusion.tar.gz', processor=Untar(extract_dir='.')
-    )
-
     filenames = [
         'tpl-MNI152_space-{}_den-{}_hemi-{}_regfusion.txt'
         .format(atlas, density, hemi)
         for density in densities
         for hemi in ['L', 'R']
     ]
-    filenames = [os.path.join('atlases', 'regfusion', fn) for fn in filenames]
-    data = [Path(get_data_dir()) / fn for fn in filenames]
+    data = [
+        mirror.fetch_file('xfm-regfusion', fn, verbose=verbose)
+        for fn in filenames
+    ]
     return _bunch_outputs(densities, data)
 
 
@@ -318,7 +320,7 @@ def get_atlas_dir(atlas: str) -> Path:
     except ValueError as err:
         if atlas != 'regfusion':
             raise err
-    return Path(get_data_dir()) / 'atlases' / atlas
+    return Path(get_data_dir()) / _DATASET[atlas]
 
 
 get_atlas_dir.__doc__ = """
