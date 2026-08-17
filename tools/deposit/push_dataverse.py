@@ -32,6 +32,15 @@ DEFAULT_SERVER = "https://dataverse.harvard.edu"
 DEFAULT_SUBJECT = "Medicine, Health and Life Sciences"
 _HTTP_TIMEOUT = 600  # s; large surface meshes upload slowly
 
+# Harvard Dataverse sits behind a bot-mitigation layer that intercepts the
+# default ``python-requests`` User-Agent — the create POST comes back as an
+# empty ``202 [text/html]`` from the proxy instead of the JSON API. A named
+# UA gets the request through to Dataverse itself. Overridable via env for
+# hosts that want a different string.
+_USER_AGENT = os.environ.get(
+    "DATAVERSE_USER_AGENT", "lytemaps-deposit/1.0"
+)
+
 # M4 build inputs, not dataset payload — never uploaded to a host.
 _NON_PAYLOAD = {
     "registry.partial.txt",
@@ -150,7 +159,8 @@ def _api(method: str, url: str, token: str, **kw):
 
     kw.setdefault("allow_redirects", False)
     r = requests.request(
-        method, url, headers={"X-Dataverse-key": token},
+        method, url,
+        headers={"X-Dataverse-key": token, "User-Agent": _USER_AGENT},
         timeout=_HTTP_TIMEOUT, **kw
     )
     ct = r.headers.get("Content-Type", "?")
