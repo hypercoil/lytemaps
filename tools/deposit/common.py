@@ -175,7 +175,10 @@ def record_doi(dataset: str, **fields: object) -> None:
 
 _DOIS_SCHEMA = (
     "dataset -> {dataverse_doi, zenodo_doi, zenodo_concept_doi, "
-    "published_utc}"
+    "published_utc}; a >100-file deposit mirrors to Zenodo as shards: "
+    "{zenodo_shards:[{shard, zenodo_doi, zenodo_concept_doi, "
+    "zenodo_deposition_id}], zenodo_shard_map:{relpath->shard}} (Dataverse "
+    "stays whole under one dataverse_doi)"
 )
 
 

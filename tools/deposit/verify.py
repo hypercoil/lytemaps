@@ -42,13 +42,23 @@ def _doi_url(doi: str, relpath: str) -> str:
 
 
 def _verify_host(
-    label: str, doi: str, registry: dict[str, str]
+    label: str, doi_for, registry: dict[str, str]
 ) -> tuple[int, int]:
-    """Fetch + re-hash every registry file from one host. Returns (ok, bad)."""
+    """Fetch + re-hash every registry file from one host. Returns (ok, bad).
+
+    ``doi_for(relpath)`` yields the DOI hosting that file — a constant for a
+    whole-deposit host (Dataverse, single-record Zenodo) or a per-file lookup
+    for a sharded Zenodo mirror.
+    """
     import pooch  # deferred: only needed on the live path
 
     ok = bad = 0
     for relpath, expected in registry.items():
+        doi = doi_for(relpath)
+        if not doi:
+            print(f"  FAIL [{label}] {relpath}: no DOI (unmapped shard)")
+            bad += 1
+            continue
         try:
             fetched = pooch.retrieve(
                 url=_doi_url(doi, relpath),
@@ -82,13 +92,28 @@ def run(args: argparse.Namespace) -> int:
     registry = _load_registry(registry_path)
 
     dois = common.load_dois().get(args.dataset, {})
-    host_keys = (
-        ("dataverse", "dataverse_doi"),
-        ("zenodo", "zenodo_doi"),
-    )
-    live = [
-        (name, dois[key]) for name, key in host_keys if dois.get(key)
-    ]
+    # (label, doi_for(relpath), display) per live host. Dataverse hosts the
+    # whole deposit under one DOI; Zenodo is one DOI, or — for a >100-file
+    # deposit — a per-file lookup over the shard map.
+    live: list[tuple[str, object, str]] = []
+    if dois.get("dataverse_doi"):
+        dv = dois["dataverse_doi"]
+        live.append(("dataverse", lambda rel, d=dv: d, dv))
+    if dois.get("zenodo_shards"):
+        shard_doi = {
+            s["shard"]: s.get("zenodo_doi")
+            for s in dois["zenodo_shards"]
+        }
+        smap = dois.get("zenodo_shard_map", {})
+        live.append((
+            "zenodo",
+            lambda rel: shard_doi.get(smap.get(rel)),
+            f"{len(shard_doi)} shard(s)",
+        ))
+    elif dois.get("zenodo_doi"):
+        zd = dois["zenodo_doi"]
+        live.append(("zenodo", lambda rel, d=zd: d, zd))
+
     if not live:
         print(
             f"verify {args.dataset}: no DOIs recorded yet — deposit in M3 "
@@ -101,10 +126,10 @@ def run(args: argparse.Namespace) -> int:
         f"verify {args.dataset}: {len(registry)} files "
         f"x {len(live)} host(s)"
     )
-    for label, doi in live:
-        ok, bad = _verify_host(label, doi, registry)
+    for label, doi_for, display in live:
+        ok, bad = _verify_host(label, doi_for, registry)
         total_bad += bad
-        print(f"  {label} ({doi}): {ok} ok, {bad} bad")
+        print(f"  {label} ({display}): {ok} ok, {bad} bad")
     return 1 if total_bad else 0
 
 

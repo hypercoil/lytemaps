@@ -181,6 +181,49 @@ def test_build_annotations_json_ignores_its_own_output(tmp_path):
 
 
 # --------------------------------------------------------------------------- #
+# mirror-zenodo: append-only, cap-bounded shard partition                     #
+# --------------------------------------------------------------------------- #
+
+def test_partition_caps_and_covers():
+    rels = [f"f{i:03d}" for i in range(250)]
+    shard_map, shards = mirror_zenodo._partition(rels, {})
+    assigned = [r for v in shards.values() for r in v]
+    assert sorted(assigned) == sorted(rels)      # every file, exactly once
+    assert set(shard_map) == set(rels)
+    assert all(len(v) <= mirror_zenodo._SHARD_CAP for v in shards.values())
+    assert len(shards) == 3                       # ceil(250/95)
+
+
+def test_partition_is_deterministic_regardless_of_order():
+    rels = [f"src-{i}" for i in range(120)]
+    a_map, _ = mirror_zenodo._partition(rels, {})
+    b_map, _ = mirror_zenodo._partition(list(reversed(rels)), {})
+    assert a_map == b_map                          # sorted assignment order
+
+
+def test_partition_is_append_only_and_stable():
+    first = [f"f{i:03d}" for i in range(mirror_zenodo._SHARD_CAP)]
+    m1, s1 = mirror_zenodo._partition(first, {})
+    assert set(s1) == {0} and len(s1[0]) == mirror_zenodo._SHARD_CAP
+    more = first + [f"g{i:02d}" for i in range(10)]
+    m2, s2 = mirror_zenodo._partition(more, m1)
+    for r in first:
+        assert m2[r] == 0                          # frozen: no file moved
+    assert all(m2[g] == 1 for g in more if g.startswith("g"))
+    assert len(s2[0]) == mirror_zenodo._SHARD_CAP and len(s2[1]) == 10
+
+
+def test_partition_reserves_dropped_slots():
+    rels = [f"f{i:03d}" for i in range(mirror_zenodo._SHARD_CAP)]
+    m1, _ = mirror_zenodo._partition(rels, {})
+    # A file dropped from the set keeps its reserved slot, so a NEW file opens
+    # the next shard rather than reusing the gap (keeps shard 0 immutable).
+    m2, s2 = mirror_zenodo._partition(rels[:-1] + ["new"], m1)
+    assert m2["new"] == 1
+    assert "new" in s2[1]
+
+
+# --------------------------------------------------------------------------- #
 # corpus: annotations.json aggregation                                        #
 # --------------------------------------------------------------------------- #
 

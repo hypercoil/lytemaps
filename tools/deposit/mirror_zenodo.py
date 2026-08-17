@@ -15,6 +15,7 @@ calls and mutates nothing — the real upload is the maintainer's to run (M3).
 from __future__ import annotations
 
 import argparse
+import collections
 import json
 import os
 from pathlib import Path
@@ -24,6 +25,17 @@ from . import common
 
 DEFAULT_SERVER = "https://zenodo.org"
 _HTTP_TIMEOUT = 600  # s; large surface meshes upload slowly
+
+# Zenodo caps a single record at 100 files. A deposit larger than that (the
+# annotation corpus) is mirrored as several records ("shards"); Dataverse, with
+# no such cap, still hosts the deposit whole — the shard split is a Zenodo-only
+# concern that never touches staging or the Dataverse hierarchy. Assignment is
+# append-only and cap-bounded (persisted in dois.json), so a file already
+# published in a shard keeps its shard — and thus its per-file DOI — as the
+# corpus grows. New files fill the lowest-indexed shard with room, opening new
+# shards only when needed; no rehash ever moves a published file.
+_ZENODO_MAX_FILES = 100
+_SHARD_CAP = 95  # headroom under the hard 100/record limit
 
 # Descriptor SPDX-ish licence string -> Zenodo licence id (best-effort; an
 # unmapped licence is simply left for the maintainer to set on the draft).
@@ -49,16 +61,76 @@ def _is_payload(path: Path) -> bool:
     return path.is_file() and path.name not in _NON_PAYLOAD
 
 
+def _partition(
+    relpaths: list[str], existing_map: dict[str, int]
+) -> tuple[dict[str, int], dict[int, list[str]]]:
+    """Assign ``relpaths`` to shard indices: append-only, <= ``_SHARD_CAP``.
+
+    Frozen assignments win: any relpath already in ``existing_map`` keeps its
+    shard, so a published shard's per-file DOIs never change. New relpaths, in
+    deterministic (sorted) order, fill the lowest-indexed shard with room,
+    opening new shards as needed. A relpath dropped from ``relpaths`` keeps its
+    reserved slot in the returned map (so re-adding it lands in the same shard)
+    but is absent from the returned shard lists. Returns
+    ``(updated_map, {shard: sorted[relpaths]})``.
+    """
+    shard_map = dict(existing_map)
+    fill: collections.Counter = collections.Counter(shard_map.values())
+    want = set(relpaths)
+    for rel in sorted(want - set(shard_map)):
+        shard = 0
+        while fill[shard] >= _SHARD_CAP:
+            shard += 1
+        shard_map[rel] = shard
+        fill[shard] += 1
+    shards: dict[int, list[str]] = {}
+    for rel in sorted(want):
+        shards.setdefault(shard_map[rel], []).append(rel)
+    return shard_map, shards
+
+
 def _credentials() -> tuple[Optional[str], str]:
     token = os.environ.get("ZENODO_TOKEN")
     server = os.environ.get("ZENODO_SERVER", DEFAULT_SERVER).rstrip("/")
     return token, server
 
 
+def _shard_plan(
+    server: str, want: list[str], existing: dict
+) -> list[str]:
+    """Dry-run plan for a >100-file deposit mirrored as shard records."""
+    shard_map, shards = _partition(want, existing.get("zenodo_shard_map", {}))
+    known = {s["shard"] for s in existing.get("zenodo_shards", [])}
+    n = len(shards)
+    calls = [
+        f"# {n} shard record(s): Zenodo caps 100 files/record; Dataverse "
+        f"hosts the deposit whole. Assignment is append-only (frozen)."
+    ]
+    for idx in sorted(shards):
+        verb = "newversion" if idx in known else "create"
+        calls.append(
+            f"POST {server}/api/deposit/depositions "
+            f"(shard {idx + 1}/{n}: {len(shards[idx])} files, {verb})"
+        )
+        for rel in shards[idx]:
+            calls.append(f"PUT  {server}/api/files/<bucket-{idx}>/{rel}")
+        calls.append(
+            f"PUT  {server}/api/deposit/depositions/<id-{idx}> (metadata)"
+        )
+        calls.append(
+            f"POST {server}/api/deposit/depositions/<id-{idx}>/actions/publish"
+        )
+    return calls
+
+
 def _planned_calls(
     server: str, dataset_root: Path, existing: dict
 ) -> list[str]:
     files = [p for p in sorted(dataset_root.rglob("*")) if _is_payload(p)]
+    want = [str(f.relative_to(dataset_root)) for f in files]
+    if len(want) > _ZENODO_MAX_FILES or existing.get("zenodo_shards"):
+        return _shard_plan(server, want, existing)
+
     calls: list[str] = []
     concept = existing.get("zenodo_concept_doi")
     if concept:
@@ -68,8 +140,7 @@ def _planned_calls(
         )
     else:
         calls.append(f"POST {server}/api/deposit/depositions (create)")
-    for f in files:
-        rel = f.relative_to(dataset_root)
+    for rel in want:
         calls.append(
             f"PUT  {server}/api/files/<bucket>/{rel}  (upload)"
         )
@@ -119,21 +190,25 @@ def run(args: argparse.Namespace) -> int:
         return 2
 
     try:
-        version_doi, concept_doi = _execute(
-            token, server, dataset_root, existing, args
-        )
+        records = _execute(token, server, dataset_root, existing, args)
     except Exception as exc:  # network / host / config — surface cleanly
         print(f"  error: {exc}")
         return 2
-    common.record_doi(
-        args.dataset,
-        zenodo_doi=version_doi,
-        zenodo_concept_doi=concept_doi,
-    )
-    print(
-        f"  published: {version_doi} (concept {concept_doi}) "
-        f"recorded in dois.json"
-    )
+    # _execute persists every DOI to dois.json as it goes; run() only reports.
+    if len(records) == 1 and records[0].get("shard") is None:
+        rec = records[0]
+        print(
+            f"  published: {rec['zenodo_doi']} "
+            f"(concept {rec['zenodo_concept_doi']}) recorded in dois.json"
+        )
+    else:
+        print(f"  published {len(records)} shard record(s):")
+        for rec in records:
+            print(
+                f"    shard {rec['shard'] + 1}/{len(records)}: "
+                f"{rec['zenodo_doi']} (concept {rec['zenodo_concept_doi']})"
+            )
+        print("  recorded in dois.json")
     return 0
 
 
@@ -157,7 +232,7 @@ def _api(method: str, url: str, token: str, **kw):
     return r.json() if r.content else {}
 
 
-def _metadata(desc: dict) -> dict:
+def _metadata(desc: dict, title_suffix: Optional[str] = None) -> dict:
     authors = desc.get("Authors") or []
     creators = [{"name": a} for a in authors] or [{"name": "lytemaps"}]
     parts = [desc.get("Name") or desc.get("Identifier") or ""]
@@ -167,8 +242,11 @@ def _metadata(desc: dict) -> dict:
     src = desc.get("SourceRepository")
     if src:
         parts.append(f"Source: {src} @ {desc.get('SourceCommit')}")
+    title = desc.get("Name") or desc.get("Identifier")
+    if title_suffix:
+        title = f"{title} {title_suffix}"
     md: dict = {
-        "title": desc.get("Name") or desc.get("Identifier"),
+        "title": title,
         "upload_type": "dataset",
         "description": " ".join(p for p in parts if p),
         "creators": creators,
@@ -203,28 +281,33 @@ def _new_version_draft(server: str, token: str, existing: dict) -> dict:
     return _api("GET", started["links"]["latest_draft"], token)
 
 
-def _execute(
-    token: str,
+def _deposit_one(
     server: str,
+    token: str,
     dataset_root: Path,
+    relpaths: list[str],
     existing: dict,
-    args: argparse.Namespace,
-) -> tuple[str, str]:
-    """Create/version a deposition, sync files, publish; return both DOIs."""
-    descriptor = json.loads(
-        (dataset_root / "template_description.json").read_text(
-            encoding="utf-8"
-        )
-    )
-    payload = [p for p in sorted(dataset_root.rglob("*")) if _is_payload(p)]
-    want = {str(p.relative_to(dataset_root)) for p in payload}
+    descriptor: dict,
+    *,
+    title_suffix: Optional[str] = None,
+    on_draft=None,
+) -> dict:
+    """Create/version one Zenodo record holding exactly ``relpaths``.
 
+    ``existing`` carries the prior ``zenodo_concept_doi`` /
+    ``zenodo_deposition_id`` for this record (empty on first publish). Files
+    inherited from a prior version but no longer wanted are pruned.
+    ``on_draft`` (if given) is called with the fresh deposition id before
+    uploads, so the caller can persist resume state. Returns ``{zenodo_doi,
+    zenodo_concept_doi, zenodo_deposition_id}``.
+    """
+    want = set(relpaths)
     if existing.get("zenodo_concept_doi") or existing.get(
         "zenodo_deposition_id"
     ):
         dep = _new_version_draft(server, token, existing)
-        # A new version inherits the prior files; drop any no longer staged
-        # (e.g. the ENIGMA meshes removed in the M3 audit).
+        # A new version inherits the prior files; drop any no longer wanted
+        # (e.g. ENIGMA meshes removed in the M3 audit, or a file reassigned).
         for fmeta in _api(
             "GET",
             f"{server}/api/deposit/depositions/{dep['id']}/files", token,
@@ -242,13 +325,13 @@ def _execute(
 
     dep_id = dep["id"]
     bucket = dep["links"]["bucket"]
-    common.record_doi(args.dataset, zenodo_deposition_id=dep_id)
+    if on_draft is not None:
+        on_draft(dep_id)
 
     import requests
 
-    for p in payload:
-        rel = str(p.relative_to(dataset_root))
-        with open(p, "rb") as fh:
+    for rel in relpaths:
+        with open(dataset_root / rel, "rb") as fh:
             r = requests.put(
                 f"{bucket}/{rel}", data=fh,
                 headers={"Authorization": f"Bearer {token}"},
@@ -261,16 +344,78 @@ def _execute(
 
     _api(
         "PUT", f"{server}/api/deposit/depositions/{dep_id}", token,
-        json={"metadata": _metadata(descriptor)},
+        json={"metadata": _metadata(descriptor, title_suffix)},
     )
     published = _api(
         "POST",
         f"{server}/api/deposit/depositions/{dep_id}/actions/publish", token,
     )
     meta = published.get("metadata", {})
-    version_doi = published.get("doi") or meta.get("doi")
-    concept_doi = published.get("conceptdoi") or meta.get("conceptdoi")
-    return version_doi, concept_doi
+    return {
+        "zenodo_deposition_id": dep_id,
+        "zenodo_doi": published.get("doi") or meta.get("doi"),
+        "zenodo_concept_doi": (
+            published.get("conceptdoi") or meta.get("conceptdoi")
+        ),
+    }
+
+
+def _execute(
+    token: str,
+    server: str,
+    dataset_root: Path,
+    existing: dict,
+    args: argparse.Namespace,
+) -> list[dict]:
+    """Mirror the deposit; return the published record(s), persisting DOIs.
+
+    A deposit within Zenodo's 100-file cap is one record (``shard`` None).
+    A larger one is split into shard records by :func:`_partition` — a
+    Zenodo-only concern; Dataverse still hosts the deposit whole.
+    """
+    descriptor = json.loads(
+        (dataset_root / "template_description.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    payload = [p for p in sorted(dataset_root.rglob("*")) if _is_payload(p)]
+    want = [str(p.relative_to(dataset_root)) for p in payload]
+
+    if len(want) <= _ZENODO_MAX_FILES and not existing.get("zenodo_shards"):
+        dep = _deposit_one(
+            server, token, dataset_root, want, existing, descriptor,
+            on_draft=lambda i: common.record_doi(
+                args.dataset, zenodo_deposition_id=i
+            ),
+        )
+        common.record_doi(
+            args.dataset,
+            zenodo_doi=dep["zenodo_doi"],
+            zenodo_concept_doi=dep["zenodo_concept_doi"],
+            zenodo_deposition_id=dep["zenodo_deposition_id"],
+        )
+        return [{"shard": None, **dep}]
+
+    shard_map, shards = _partition(
+        want, existing.get("zenodo_shard_map", {})
+    )
+    common.record_doi(args.dataset, zenodo_shard_map=shard_map)
+    existing_shards = {
+        s["shard"]: s for s in existing.get("zenodo_shards", [])
+    }
+    records: list[dict] = []
+    for idx in sorted(shards):
+        dep = _deposit_one(
+            server, token, dataset_root, shards[idx],
+            existing_shards.get(idx, {}), descriptor,
+            title_suffix=f"(part {idx + 1}/{len(shards)})",
+        )
+        records.append({"shard": idx, **dep})
+        # Persist after each shard so an interrupted run resumes cleanly.
+        common.record_doi(
+            args.dataset, zenodo_shards=records, zenodo_shard_map=shard_map
+        )
+    return records
 
 
 def add_parser(p: argparse.ArgumentParser) -> None:
