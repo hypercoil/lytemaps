@@ -109,16 +109,16 @@ def sample_volume_onto_surface(
 
     Parameters
     ----------
-    volume : Nifti1Image or path
+    volume
         The volumetric image. Paths are coerced via :func:`nib.load`.
         3-D volumes return shape ``(N,)``; 4-D volumes return
         ``(T, N)`` — one row per timepoint along the volume's
         4th axis.
-    vertices : np.ndarray
+    vertices
         ``(N, 3)`` array of vertex positions in
         ``surface_frame`` (or whatever frame the caller intends
         when ``surface_frame=None``).
-    faces : np.ndarray
+    faces
         ``(M, 3)`` integer face indices. Required by the
         underlying :class:`nitransforms.surface.SurfaceMesh`
         constructor (not used for sampling, but the mesh API
@@ -126,7 +126,7 @@ def sample_volume_onto_surface(
     method : {'nearest', 'linear'}
         Interpolation kernel — ``'nearest'`` for label volumes,
         ``'linear'`` (trilinear) for continuous values.
-    volume_frame, surface_frame : str, optional
+    volume_frame, surface_frame
         Coordinate-frame labels. ``surface_frame=None`` means
         "trust the caller." ``volume_frame=None`` triggers an
         automatic fallback that reads the NIfTI's ``sform_code``
@@ -139,21 +139,21 @@ def sample_volume_onto_surface(
         composition isn't yet implemented; the caller should
         re-frame the surface vertices into the volume's frame
         first. Disable the check with ``check_frames=False``.
-    fill_value : float
+    fill_value
         Returned for vertices that fall outside the volume's
         bounding box (passed through to nitransforms's ``cval``).
         Default ``0.0``.
-    mask : np.ndarray, optional
+    mask
         Boolean (or 0/1) mask with the volume's spatial shape;
         ``True`` (or non-zero) voxels are kept, ``False``
         voxels are zeroed before sampling. Cheap pre-filter for
         e.g. "skull-stripped data only."
-    threshold : float, optional
+    threshold
         Convenience alternative to ``mask`` — voxels with
         absolute value ``<= threshold`` are zeroed before
         sampling. If both ``mask`` and ``threshold`` are
         supplied, ``mask`` wins and ``threshold`` is ignored.
-    check_frames : bool
+    check_frames
         Whether to enforce frame compatibility. Default
         ``True``; set to ``False`` for legacy callers that
         manage frames externally.

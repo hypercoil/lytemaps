@@ -30,9 +30,9 @@ def _groupby_match(
 
     Parameters
     ----------
-    fnames : list-of-str
+    fnames
         Filenames to be grouped
-    return_single : bool, optional
+    return_single
         If there is only group of filenames return a list instead of a dict.
         Default: False
 
@@ -61,7 +61,7 @@ def _match_annot(info: Mapping, **kwargs) -> List[Mapping]:
 
     Parameters
     ----------
-    info : list-of-dict
+    info
         Information on annotations
     kwargs : key-value pairs
         Values of data in `info` on which to match
@@ -126,10 +126,10 @@ def available_annotations(
 
     Parameters
     ----------
-    source, desc, space, den, res, hemi, tags, format : str or list-of-str
+    source, desc, space, den, res, hemi, tags, format
         Values on which to match annotations. If not specified annotations with
         any value for the relevant key will be matched. Default: None
-    return_restricted : bool, optional
+    return_restricted
         Whether to return restricted annotations. These will only be accesible
         with a valid OSF token. Default: True
 
@@ -153,7 +153,7 @@ def available_tags(return_restricted: bool = False) -> List[str]:
 
     Parameters
     ----------
-    return_restricted : bool, optional
+    return_restricted
         Whether to return restricted annotations. These will only be accesible
         with a valid OSF token. Default: True
 
@@ -190,18 +190,18 @@ def fetch_annotation(
 
     Parameters
     ----------
-    source, desc, space, den, res, hemi, tags, format : str or list-of-str
+    source, desc, space, den, res, hemi, tags, format
         Values on which to match annotations. If not specified annotations with
         any value for the relevant key will be matched. Default: None
-    return_single : bool, optional
+    return_single
         If only one annotation is found matching input parameters return the
         list of filepaths instead of the standard dictionary. Default: True
-    token : str, optional
+    token
         OSF personal access token for accessing restricted annotations. Will
         also check the environmental variable 'NEUROMAPS_OSF_TOKEN' if not
         provided; if that is not set no token will be provided and restricted
         annotations will be inaccessible. Default: None
-    verbose : int, optional
+    verbose
         Modifies verbosity of download, where higher numbers mean more updates.
         Default: 1
 

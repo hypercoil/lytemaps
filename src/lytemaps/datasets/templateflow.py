@@ -25,10 +25,10 @@ class MatchResult:
 
     Attributes
     ----------
-    found : bool
+    found
         True if at least one file in templateflow's skel matches
         the query.
-    paths : tuple[Path, ...]
+    paths
         The matching paths, drawn from the skel. These are
         always real paths on disk (the skel makes them zero-byte
         placeholders until ``fetch`` triggers the real download).
@@ -112,7 +112,7 @@ def to_templateflow_kwargs(query: Mapping[str, Any]) -> dict[str, Any]:
 
     Parameters
     ----------
-    query : Mapping[str, Any]
+    query
         A query already canonicalised by
         :func:`lytemaps.entities.normalise`.
 

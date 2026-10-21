@@ -24,9 +24,9 @@ def _osfify_urls(data: Any, return_restricted: bool = True) -> Any:
 
     Parameters
     ----------
-    data : object
+    data
         If dict with a `url` key, will format OSF_API with relevant values
-    return_restricted : bool, optional
+    return_restricted
         Whether to return restricted annotations. These will only be accesible
         with a valid OSF token. Default: True
 
@@ -169,9 +169,9 @@ def get_dataset_info(
 
     Parameters
     ----------
-    name : str
+    name
         Name of dataset
-    return_restricted : bool, optional
+    return_restricted
         Whether to return restricted annotations. These will only be accesible
         with a valid OSF token. Default: True
 
@@ -200,7 +200,7 @@ def get_data_dir(data_dir: Optional[str] = None) -> str:
 
     Parameters
     ----------
-    data_dir : str, optional
+    data_dir
         Path to use as data directory. If not specified, will check for
         environmental variable 'NEUROMAPS_DATA'; if that is not set, will
         use `~/neuromaps-data` instead. Default: None
@@ -229,7 +229,7 @@ def _get_token(token: Optional[str] = None) -> Optional[str]:
 
     Parameters
     ----------
-    token : str, optional
+    token
         OSF personal access token for accessing restricted annotations. Will
         also check the environmental variable 'NEUROMAPS_OSF_TOKEN' if not
         provided; if that is not set no token will be provided and restricted
@@ -253,7 +253,7 @@ def _get_session(token: Optional[str] = None) -> requests.Session:
 
     Parameters
     ----------
-    token : str, optional
+    token
         OSF personal access token for accessing restricted annotations. Will
         also check the environmental variable 'NEUROMAPS_OSF_TOKEN' if not
         provided; if that is not set no token will be provided and restricted

@@ -61,7 +61,7 @@ def resample_surface_metric(
 
     Parameters
     ----------
-    metric : np.ndarray
+    metric
         Source per-vertex metric of shape ``(..., n_src)``. The
         last axis is the vertex axis; leading axes are
         preserved (so a ``(T, n_src)`` time-series resamples to
@@ -135,14 +135,14 @@ def resample_metric_between(
 
     Parameters
     ----------
-    metric : np.ndarray
+    metric
         Source per-vertex metric, shape ``(..., n_src)``.
-    src_template, trg_template : str
+    src_template, trg_template
         Template IDs (``'fsLR'``, ``'fsaverage'``, …).
-    src_density, trg_density : str
+    src_density, trg_density
         Vertex densities (``'32k'``, ``'164k'``, …) — must match
         the templates' published densities.
-    hemi : str
+    hemi
         ``'L'`` or ``'R'``.
     method : {'barycentric'}
         Interpolation kernel. nitransforms 25.x ships only
@@ -150,10 +150,10 @@ def resample_metric_between(
     normalize : {'element', 'sum', 'none'}
         Per :func:`resample_surface_metric`. Default
         ``'element'`` (correct for scalars / palettes).
-    data_dir : path, optional
+    data_dir
         Templateflow cache override. Defaults to templateflow's
         usual ``$TEMPLATEFLOW_HOME`` / ``~/.cache/templateflow``.
-    verbose : int
+    verbose
         Templateflow fetch verbosity (default ``0`` — silent).
 
     Returns

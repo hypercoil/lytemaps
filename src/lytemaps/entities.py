@@ -180,9 +180,9 @@ def normalise(
 
     Parameters
     ----------
-    query : Mapping[str, Any]
+    query
         The raw user query.
-    context : Context
+    context
         Disambiguates context-sensitive aliasing. Defaults to
         ``'template'``, the templateflow-flavoured idiom.
 
@@ -243,9 +243,9 @@ def validate_query(
 
     Parameters
     ----------
-    query : Mapping[str, Any]
+    query
         A *canonicalised* query (use :func:`normalise` first).
-    fetch_type : Context
+    fetch_type
         Which fetch is being performed.
 
     Raises

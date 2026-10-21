@@ -149,9 +149,9 @@ def get_coor(
 
     Parameters
     ----------
-    vol : array_like
+    vol
         3D volumetric data
-    affine : array_like
+    affine
         4x4 affine matrix
     threshold : float (default: 0.0)
         Threshold for `vol`. Default: 0

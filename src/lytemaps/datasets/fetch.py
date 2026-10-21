@@ -144,19 +144,19 @@ def fetch(
 
     Parameters
     ----------
-    query : Mapping[str, Any]
+    query
         Free-form query; aliases (``den=``, ``res=``, ``space=``)
         are accepted and normalised.
-    context : Context
+    context
         Disambiguates the query: ``'template'``, ``'surface'``,
         ``'atlas'``, ``'annotation'``, or ``'transform'``.
-    as_spec : bool
+    as_spec
         When True, return typed :class:`~lytemaps.types.Spec`
         objects instead of bare paths.
-    data_dir : Path, optional
+    data_dir
         Override for the OSF cache directory. Templateflow's
         cache obeys ``$TEMPLATEFLOW_HOME`` regardless of this.
-    verbose : int
+    verbose
         Verbosity passed through to the chosen backend.
 
     Returns

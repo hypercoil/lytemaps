@@ -177,11 +177,11 @@ def _vol_to_surf(
 
     Parameters
     ----------
-    img : niimg_like, str, or os.PathLike
+    img
         Image to be projected to the surface
     den : str
         Density of desired output space
-    space : str
+    space
         Desired output space
     method : {'nearest', 'linear'}, optional
         Method for projection. Default: 'linear'
@@ -255,7 +255,7 @@ def mni152_to_fsaverage(
 
     Parameters
     ----------
-    img : str or os.PathLike or niimg_like
+    img
         Image in MNI152 space to be projected
     fsavg_density : {'3k', '10k', '41k', '164k'}, optional
         Desired output density of fsaverage surface. Default: '41k'
@@ -291,7 +291,7 @@ def mni152_to_fslr(
 
     Parameters
     ----------
-    img : str or os.PathLike or niimg_like
+    img
         Image in MNI152 space to be projected
     fslr_density : {'32k', '164k'}, optional
         Desired output density of fsLR surface. Default: '32k'

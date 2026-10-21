@@ -64,21 +64,21 @@ class TemplateSpec(Spec):
 
     Attributes
     ----------
-    template : str
+    template
         The template ID (``"fsLR"``, ``"MNI152NLin2009cAsym"``).
-    suffix : str, optional
+    suffix
         The file suffix (``"T1w"``, ``"midthickness"``).
-    hemi : str, optional
+    hemi
         Hemisphere code (``"L"``/``"R"``), if surface.
-    density : str, optional
+    density
         Surface vertex density (``"32k"``, ``"164k"``).
-    resolution : int, optional
+    resolution
         Volume voxel size in mm.
-    desc : str, optional
+    desc
         Free-form descriptor.
-    cohort : int, optional
+    cohort
         Developmental cohort index.
-    extension : str, optional
+    extension
         File extension including the leading dot.
     """
 
@@ -110,14 +110,14 @@ class AtlasSpec(TemplateSpec):
 
     Attributes
     ----------
-    atlas : str
+    atlas
         The atlas name (``"Schaefer2018"``, ``"HCP"``, ...).
-    scale : int, optional
+    scale
         Scale parameter for atlases that ship at multiple
         resolutions (Schaefer, Lausanne).
-    segmentation : str, optional
+    segmentation
         Variant identifier (``"7n"``, ``"17n"``, ``"aparc"``).
-    label : str, optional
+    label
         Single-label / tissue extractor.
     """
 
@@ -137,21 +137,21 @@ class AnnotationSpec(Spec):
 
     Attributes
     ----------
-    source : str
+    source
         Provenance -- the toolbox or author+year (``"abagen"``,
         ``"hcps1200"``, ``"neurosynth"``).
-    desc : str
+    desc
         Feature within source (``"genepc1"``, ``"thickness"``).
-    space : str
+    space
         The template the annotation lives in (``"fsLR"``,
         ``"MNI152"``).
-    density : str, optional
+    density
         Surface density if ``space`` is a surface.
-    resolution : int, optional
+    resolution
         Volume resolution if ``space`` is volumetric.
-    hemi : str, optional
+    hemi
         Hemisphere if the annotation is surface-and-split.
-    tags : tuple[str, ...]
+    tags
         Annotation tags (modality, system, frequency band, ...).
     """
 
@@ -170,16 +170,16 @@ class TransformSpec(Spec):
 
     Attributes
     ----------
-    from_template : str
+    from_template
         Source template ID.
-    to_template : str
+    to_template
         Target template ID.
-    mode : str
+    mode
         ``"image"`` or ``"points"`` -- what the transform applies
         to.
-    suffix : str
+    suffix
         Always ``"xfm"`` for templateflow transform files.
-    extension : str, optional
+    extension
         File extension (``".h5"``, ``".mat"``, ``".txt"``).
     """
 
