@@ -67,6 +67,24 @@ def fetch_atlas(*args: Any, **kwargs: Any) -> Any:
        where ``atlas`` is one of ``'civet'``, ``'fsaverage'``, ``'fsLR'``
        and ``'MNI152'``. This form is deprecated and warns with
        ``DeprecationWarning``.
+
+    Parameters
+    ----------
+    *args
+        Positional arguments of the neuromaps-compatible form.
+    **kwargs
+        Keyword arguments of either form.
+
+    Returns
+    -------
+    Any
+        The return of the fetcher called.
+
+    Raises
+    ------
+    TypeError
+        If neither positional arguments nor an ``atlas`` or ``template``
+        keyword is given.
     """
     if "template" in kwargs:
         return fetch_atlas_keyword(**kwargs)

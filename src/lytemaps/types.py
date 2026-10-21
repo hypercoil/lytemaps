@@ -150,21 +150,18 @@ def template_metadata_from_description(
 ) -> dict[str, Any]:
     """Extract metadata from a templateflow ``template_description.json``.
 
-    The descriptor keys we care about:
+    Parameters
+    ----------
+    description
+        Parsed template description.
 
-    - ``Name`` -- long template name
-    - ``Identifier`` -- canonical template ID
-    - ``License`` -- license string
-    - ``Authors`` -- list of authors
-    - ``ReferencesAndLinks`` -- list of citations or DOI URLs
-    - ``Species`` -- species string (``"Human"``, ``"Macaque"``)
-    - ``Resolution`` -- list of resolution values
-    - ``RRID`` -- research resource identifier
-
-    Returns a flat dict suitable for stuffing into
-    ``Spec.metadata``. Citation-shaped entries are *not*
-    extracted here (use the dedicated ``citation=`` field on the
-    spec for those).
+    Returns
+    -------
+    dict[str, Any]
+        The entries ``Name``, ``Identifier``, ``License``, ``Authors``,
+        ``Species``, ``Resolution`` and ``RRID`` that are present. Citations
+        (``ReferencesAndLinks``) are returned by
+        :func:`citations_from_description`.
     """
     return {
         k: description[k]
@@ -184,7 +181,7 @@ def template_metadata_from_description(
 def citations_from_description(
     description: Mapping[str, Any],
 ) -> tuple[str, ...]:
-    """Extract the citation tuple from a templateflow descriptor."""
+    """Return the ``ReferencesAndLinks`` of `description` as a tuple."""
     refs = description.get("ReferencesAndLinks", ())
     if isinstance(refs, str):
         return (refs,)
