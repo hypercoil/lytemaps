@@ -8,9 +8,9 @@ another via spherical correspondence. Wraps
 The kernel expects **registered spheres**: ``src_sphere`` and
 ``trg_sphere`` must be spherical projections that share the
 same coordinate convention. Within-template cross-density
-(fsLR-32k → fsLR-164k) uses the bare
+(fsLR-32k -> fsLR-164k) uses the bare
 ``tpl-X_hemi-Y_den-Z_sphere.surf.gii`` from templateflow.
-Cross-template (fsaverage → fsLR) uses the registered
+Cross-template (fsaverage -> fsLR) uses the registered
 ``tpl-fsaverage_space-fsLR_hemi-Y_den-Z_sphere.surf.gii``
 counterparts.
 
@@ -121,12 +121,12 @@ def resample_metric_between(
 
     Two paths:
 
-    - **Same template, different densities** (e.g. fsLR-32k →
+    - **Same template, different densities** (e.g. fsLR-32k ->
       fsLR-164k). Bare spheres are fetched at both densities;
       since they share the same registration convention,
       barycentric interpolation between them is direct.
 
-    - **Different templates** (e.g. fsaverage → fsLR). The
+    - **Different templates** (e.g. fsaverage -> fsLR). The
       *source* sphere is fetched in the target's space via the
       registered counterpart (``tpl-fsaverage_space-fsLR_
       hemi-L_den-Z_sphere.surf.gii``). The target sphere is
@@ -138,9 +138,9 @@ def resample_metric_between(
     metric
         Source per-vertex metric, shape ``(..., n_src)``.
     src_template, trg_template
-        Template IDs (``'fsLR'``, ``'fsaverage'``, …).
+        Template IDs (``'fsLR'``, ``'fsaverage'``, ...).
     src_density, trg_density
-        Vertex densities (``'32k'``, ``'164k'``, …) — must match
+        Vertex densities (``'32k'``, ``'164k'``, ...) -- must match
         the templates' published densities.
     hemi
         ``'L'`` or ``'R'``.
@@ -154,7 +154,7 @@ def resample_metric_between(
         Templateflow cache override. Defaults to templateflow's
         usual ``$TEMPLATEFLOW_HOME`` / ``~/.cache/templateflow``.
     verbose
-        Templateflow fetch verbosity (default ``0`` — silent).
+        Templateflow fetch verbosity (default ``0`` -- silent).
 
     Returns
     -------
@@ -163,7 +163,7 @@ def resample_metric_between(
 
     Examples
     --------
-    fsLR-32k → fsLR-164k (cross-density):
+    fsLR-32k -> fsLR-164k (cross-density):
 
     >>> metric = ...  # shape (32492,)
     >>> upsampled = resample_metric_between(
@@ -173,7 +173,7 @@ def resample_metric_between(
     ...     hemi='L',
     ... )
 
-    fsaverage-41k → fsLR-32k (cross-template):
+    fsaverage-41k -> fsLR-32k (cross-template):
 
     >>> metric = ...  # shape (40962,)
     >>> downsampled = resample_metric_between(

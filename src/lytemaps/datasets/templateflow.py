@@ -216,7 +216,7 @@ def get_metadata(template: str) -> dict[str, Any]:
 
 
 _SPECIES_ALIASES: Mapping[str, tuple[str, ...]] = {
-    # Common name → substrings that should match in the
+    # Common name -> substrings that should match in the
     # descriptor's ``Species`` field (case-insensitive).
     "human":     ("homo sapiens", "human"),
     "macaque":   ("macaca", "macaque", "rhesus"),

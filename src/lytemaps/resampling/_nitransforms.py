@@ -11,7 +11,7 @@ Verified against nitransforms 25.1.0:
 
 - ``nt.apply(Affine(np.eye(4)), volume, reference=mesh, order=k)``
   samples ``volume`` at ``mesh``'s vertex positions. ``order=0``
-  → nearest neighbour, ``order=1`` → trilinear. Returns a plain
+  -> nearest neighbour, ``order=1`` -> trilinear. Returns a plain
   ``np.ndarray`` of shape ``(npoints,)`` for 3-D volumes or
   ``(..., npoints)`` for higher-D inputs.
 - ``ns.SurfaceResampler(reference=ref_mesh, moving=mov_mesh)``
@@ -107,7 +107,7 @@ def _surf2surf_via_nt(
     ``SurfaceResampler`` only implements barycentric interpolation;
     method=`'barycentric'` is implicit.
 
-    ``metric`` of shape ``(..., n_src)`` → ``(..., n_trg)``.
+    ``metric`` of shape ``(..., n_src)`` -> ``(..., n_trg)``.
     """
     from nitransforms.surface import SurfaceResampler
 

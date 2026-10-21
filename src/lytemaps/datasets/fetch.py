@@ -87,10 +87,10 @@ def _shape_return(
 ) -> FetchReturn:
     """Collapse a list of paths to the conventional return shape.
 
-    - 1 path, ``as_spec=False`` → ``Path``
-    - 1 path, ``as_spec=True`` → single Spec
-    - N paths, ``as_spec=False`` → ``list[Path]``
-    - N paths, ``as_spec=True`` → ``list[Spec]``
+    - 1 path, ``as_spec=False`` -> ``Path``
+    - 1 path, ``as_spec=True`` -> single Spec
+    - N paths, ``as_spec=False`` -> ``list[Path]``
+    - N paths, ``as_spec=True`` -> ``list[Spec]``
     """
     if as_spec:
         specs = [_build_spec(p, query, source, context) for p in paths]

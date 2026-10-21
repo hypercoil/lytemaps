@@ -20,16 +20,16 @@ import numpy as np
 from ._nitransforms import _vol2surf_via_nt
 
 
-# NIFTI xform-code → coord-frame label. Same mapping
+# NIFTI xform-code -> coord-frame label. Same mapping
 # ``hyve_neuro._gifti`` uses for GIfTI coordsys; duplicated here
 # to keep lytemaps a leaf in the package graph (no hyve import).
 _XFORM_CODE_TO_FRAME: dict[int, str] = {
-    0: "",         # NIFTI_XFORM_UNKNOWN → caller decides
+    0: "",         # NIFTI_XFORM_UNKNOWN -> caller decides
     1: "scanner",  # NIFTI_XFORM_SCANNER_ANAT
     2: "RAS",      # NIFTI_XFORM_ALIGNED_ANAT
     3: "MNI",      # NIFTI_XFORM_TALAIRACH (legacy alias for atlas-aligned)
     4: "MNI",      # NIFTI_XFORM_MNI_152
-    5: "RAS",      # NIFTI_XFORM_TEMPLATE_OTHER → generic atlas
+    5: "RAS",      # NIFTI_XFORM_TEMPLATE_OTHER -> generic atlas
 }
 
 
@@ -47,7 +47,7 @@ _RAS_LIKE = frozenset({"RAS", "MNI"})
 def _infer_volume_frame(
     volume: nib.Nifti1Image,
 ) -> Optional[str]:
-    """Read the NIfTI header's xform code → coord-frame label.
+    """Read the NIfTI header's xform code -> coord-frame label.
 
     The ``sform``, usually set by registration, takes precedence; the
     ``qform`` is used when the sform code is 0. Return ``None`` when
@@ -106,7 +106,7 @@ def sample_volume_onto_surface(
     volume
         The volumetric image. Paths are coerced via :func:`nib.load`.
         3-D volumes return shape ``(N,)``; 4-D volumes return
-        ``(T, N)`` — one row per timepoint along the volume's
+        ``(T, N)`` -- one row per timepoint along the volume's
         4th axis.
     vertices
         ``(N, 3)`` array of vertex positions in
@@ -118,18 +118,18 @@ def sample_volume_onto_surface(
         constructor (not used for sampling, but the mesh API
         demands them).
     method : {'nearest', 'linear'}
-        Interpolation kernel — ``'nearest'`` for label volumes,
+        Interpolation kernel -- ``'nearest'`` for label volumes,
         ``'linear'`` (trilinear) for continuous values.
     volume_frame, surface_frame
         Coordinate-frame labels. ``surface_frame=None`` means
         "trust the caller." ``volume_frame=None`` triggers an
         automatic fallback that reads the NIfTI's ``sform_code``
         (or ``qform_code`` if sform is unset) and maps it via
-        :data:`_XFORM_CODE_TO_FRAME` — header reads are O(1)
+        :data:`_XFORM_CODE_TO_FRAME` -- header reads are O(1)
         and don't materialise the image data. When both labels
         resolve and they're incompatible (and not both in the
         RAS-like alias set ``{'RAS', 'MNI'}``), this raises
-        :class:`NotImplementedError` — cross-frame affine
+        :class:`NotImplementedError` -- cross-frame affine
         composition isn't yet implemented; the caller should
         re-frame the surface vertices into the volume's frame
         first. Disable the check with ``check_frames=False``.
@@ -143,7 +143,7 @@ def sample_volume_onto_surface(
         voxels are zeroed before sampling. Cheap pre-filter for
         e.g. "skull-stripped data only."
     threshold
-        Convenience alternative to ``mask`` — voxels with
+        Convenience alternative to ``mask`` -- voxels with
         absolute value ``<= threshold`` are zeroed before
         sampling. If both ``mask`` and ``threshold`` are
         supplied, ``mask`` wins and ``threshold`` is ignored.
@@ -284,7 +284,7 @@ def _sanity_check_frames(
             f"Surface centroid {tuple(centroid)} sits far outside "
             f"the volume's bounding box {tuple(bbox_min)}..."
             f"{tuple(bbox_max)}. The vertices and volume may be in "
-            f"incompatible coordinate frames — most samples will "
+            f"incompatible coordinate frames -- most samples will "
             f"return ``fill_value``.",
             stacklevel=3,
         )

@@ -290,7 +290,7 @@ def gen_spinsamples(coords, hemiid, n_rotate=1000, check_duplicates=True,
        structure and function. NeuroImage, 178, 540-51.
 
     .. [ST2] Blaser, R., & Fryzlewicz, P. (2016). Random Rotation Ensembles.
-       Journal of Machine Learning Research, 17(4), 1–26.
+       Journal of Machine Learning Research, 17(4), 1-26.
 
     .. [ST3] Lefèvre, J., Pepe, A., Muscato, J., De Guio, F., Girard, N.,
        Auzias, G., & Germanaud, D. (2018). SPANOL (SPectral ANalysis of Lobes):

@@ -168,8 +168,8 @@ def normalise(
     """Normalise a free-form query to canonical entity names.
 
     - ``None``-valued entries are dropped.
-    - Aliases (``den`` → ``density``, ``res`` → ``resolution``,
-      ``from`` → ``from_template``, ``to`` → ``to_template``)
+    - Aliases (``den`` -> ``density``, ``res`` -> ``resolution``,
+      ``from`` -> ``from_template``, ``to`` -> ``to_template``)
       are rewritten.
     - Context-sensitive aliases apply on top: in template/atlas/
       surface contexts, ``space=`` is treated as
