@@ -1,27 +1,24 @@
-"""Thin nitransforms adapter for vol2surf and surf2surf kernels.
+"""Adapter between the resampling kernels and nitransforms.
 
-Internal -- public callers go through
-:mod:`lytemaps.resampling.volume_to_surface` and
-:mod:`lytemaps.resampling.surface_to_surface`. The split exists
-so the nitransforms import stays *lazy* (deferred to first call)
-and isolated to one module, mirroring the templateflow lazy-
-import pattern in :mod:`lytemaps.datasets.templateflow`.
+The public entry points are in :mod:`lytemaps.resampling.volume_to_surface`
+and :mod:`lytemaps.resampling.surface_to_surface`. nitransforms is imported
+on first call, as templateflow is in :mod:`lytemaps.datasets.templateflow`.
 
-Verified against nitransforms 25.1.0:
+With nitransforms 25.1.0:
 
 - ``nt.apply(Affine(np.eye(4)), volume, reference=mesh, order=k)``
-  samples ``volume`` at ``mesh``'s vertex positions. ``order=0``
-  -> nearest neighbour, ``order=1`` -> trilinear. Returns a plain
-  ``np.ndarray`` of shape ``(npoints,)`` for 3-D volumes or
-  ``(..., npoints)`` for higher-D inputs.
-- ``ns.SurfaceResampler(reference=ref_mesh, moving=mov_mesh)``
-  + ``.apply(x, normalize='element')`` resamples a per-vertex
-  metric across two spherical correspondences. ``x`` of shape
-  ``(..., npoints_mov)`` returns ``(..., npoints_ref)``.
+  samples ``volume`` at the vertex positions of ``mesh``: ``order=0`` is
+  nearest neighbour, ``order=1`` trilinear. The result is an
+  ``np.ndarray`` of shape ``(npoints,)`` for a 3-D volume, and
+  ``(..., npoints)`` otherwise.
+- ``SurfaceResampler(reference=ref_mesh, moving=mov_mesh).apply(x,
+  normalize='element')`` resamples a per-vertex metric between two
+  registered spheres: ``x`` of shape ``(..., npoints_mov)`` gives
+  ``(..., npoints_ref)``.
 
-Both ``reference`` and ``moving`` are :class:`nitransforms.surface.SurfaceMesh`
-instances. The :func:`_to_surface_mesh` coercion below accepts
-the array-pair and GiftiImage forms our public APIs take.
+:func:`_to_surface_mesh` converts the surface inputs of the public
+functions (``(vertices, faces)`` pairs and ``GiftiImage`` objects) to
+``nitransforms.surface.SurfaceMesh``.
 """
 from __future__ import annotations
 
@@ -39,11 +36,15 @@ SurfaceLike = Union[VerticesAndFaces, nib.gifti.gifti.GiftiImage, "SurfaceMesh"]
 
 
 def _to_surface_mesh(surface: SurfaceLike) -> "SurfaceMesh":
-    """Coerce a surface input into a nitransforms ``SurfaceMesh``.
+    """Convert `surface` to a nitransforms ``SurfaceMesh``.
 
-    Accepts a ``(vertices, faces)`` tuple, a
-    :class:`nibabel.GiftiImage`, or a pass-through
-    ``SurfaceMesh``.
+    `surface` is a ``(vertices, faces)`` pair, a ``GiftiImage``, or a
+    ``SurfaceMesh``, which is returned as is.
+
+    Raises
+    ------
+    TypeError
+        If `surface` is none of these.
     """
     from nitransforms.surface import SurfaceMesh
 
@@ -70,16 +71,13 @@ def _vol2surf_via_nt(
     method: Literal["nearest", "linear"] = "linear",
     fill_value: float = 0.0,
 ) -> np.ndarray:
-    """Sample ``volume`` at ``vertices`` via nitransforms.
+    """Sample `volume` at `vertices` with nitransforms.
 
-    Identity-affine resample: the mesh's vertex positions are
-    interpreted as RAS+ coordinates in the volume's frame.
-    Frame translation, if needed, is the caller's responsibility
-    -- apply the inverse mapping to ``vertices`` before calling.
-    ``fill_value`` is plumbed through nitransforms's ``cval`` --
-    vertices outside the volume's bounding box receive that
-    value (with the default ``mode='constant'`` boundary
-    handling).
+    The vertex positions are taken as RAS+ coordinates in the frame of
+    `volume`, with an identity transform; the caller transforms `vertices`
+    first if needed. Vertices outside the bounding box of the volume take
+    `fill_value` (the ``cval`` of nitransforms, with constant boundary
+    mode).
     """
     from nitransforms import apply
     from nitransforms.linear import Affine
@@ -100,14 +98,11 @@ def _surf2surf_via_nt(
     *,
     normalize: Literal["element", "sum", "none"] = "element",
 ) -> np.ndarray:
-    """Resample ``metric`` from ``src_surface`` onto ``trg_surface``.
+    """Resample `metric` from `src_surface` to `trg_surface` with nitransforms.
 
-    Both surfaces must be **spherical** (vertices on a sphere
-    that registers the two coordinate systems). nitransforms's
-    ``SurfaceResampler`` only implements barycentric interpolation;
-    method=`'barycentric'` is implicit.
-
-    ``metric`` of shape ``(..., n_src)`` -> ``(..., n_trg)``.
+    Both surfaces must be registered spheres. ``SurfaceResampler``
+    interpolates barycentrically, its only method; `metric` of shape
+    ``(..., n_src)`` gives ``(..., n_trg)``.
     """
     from nitransforms.surface import SurfaceResampler
 

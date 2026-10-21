@@ -218,7 +218,7 @@ def resample_images(src, trg, src_space, trg_space, method='linear',
     src_space = ALIAS.get(src_space, src_space)
     trg_space = ALIAS.get(trg_space, trg_space)
 
-    # all this input handling just to deal with volumetric images :face_palm:
+    # MNI152 volumes can be resampled only to MNI152 or projected to a surface
     opts, err = {}, None
     if resampling == 'transform_to_alt':
         opts['alt_space'], opts['alt_density'] = _check_altspec(alt_spec)
@@ -241,7 +241,7 @@ def resample_images(src, trg, src_space, trg_space, method='linear',
     if err is not None:
         raise ValueError(err)
 
-    # handling volumetric data is annoying...
+    # MNI152 volumes are projected with mni_transform
     if ((src_space == "MNI152" or trg_space == "MNI152")
             and resampling == 'transform_to_alt'):
         func = mni_transform if src_space == 'MNI152' else transform_to_trg

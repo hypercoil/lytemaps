@@ -324,14 +324,12 @@ def gen_spinsamples(coords, hemiid, n_rotate=1000, check_duplicates=True,
                 if len(coor) == 0:
                     continue
 
-                # if we need an "exact" mapping (i.e., each node needs to be
-                # assigned EXACTLY once) then we have to calculate the full
-                # distance matrix which is a nightmare with respect to memory
-                # for anything that isn't parcellated data.
-                # that is, don't do this with vertex coordinates!
+                # an exact mapping (each node assigned exactly once) needs the
+                # full (N, N) distance matrix, which is impractical in memory
+                # for vertex-level data
                 if method == 'vasa':
                     dist = spatial.distance_matrix(coor, coor @ rot)
-                    # min of max a la Vasa et al., 2018
+                    # min of max, after Vasa et al., 2018
                     col = np.zeros(len(coor), dtype='int32')
                     for r in range(len(dist)):
                         # find parcel whose closest neighbor is farthest away
@@ -342,19 +340,15 @@ def gen_spinsamples(coords, hemiid, n_rotate=1000, check_duplicates=True,
                         # set to -inf and inf so they can't be assigned again
                         dist[row] = -np.inf
                         dist[:, col[row]] = np.inf
-                # optimization of total cost using Hungarian algorithm. this
-                # may result in certain parcels having higher cost than with
-                # `method='vasa'` but should always result in the total cost
-                # being lower #tradeoffs
+                # minimum total cost (Hungarian algorithm): some parcels can
+                # cost more than with `method='vasa'`, but the total is lower
                 elif method == 'hungarian':
                     dist = spatial.distance_matrix(coor, coor @ rot)
                     row, col = optimize.linear_sum_assignment(dist)
                     cost[hinds, n] = dist[row, col]
-                # if nodes can be assigned multiple targets, we can simply use
-                # the absolute minimum of the distances (no optimization
-                # required) which is _much_ lighter on memory
-                # huge thanks to https://stackoverflow.com/a/47779290 for this
-                # memory-efficient method
+                # nodes can share a target: a k-d tree nearest-neighbour query
+                # avoids the (N, N) distance matrix
+                # (https://stackoverflow.com/a/47779290)
                 elif method == 'original':
                     dist, col = spatial.cKDTree(coor @ rot).query(coor, 1)
                     cost[hinds, n] = dist

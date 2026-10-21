@@ -230,11 +230,8 @@ def fetch_annotation(
                          'match annotations. If you want to fetch all '
                          'annotations set any of the parameters to "all".')
 
-    # TODO: We've removed support for tokens in our "lytemaps" fork of
-    #       neuromaps, but in principle it should be easy to add back in
-    #       as a simple header argument to Pooch.fetch(). The logistically
-    #       annoying part is creating a test dataset that requires a token to
-    #       access.
+    # TODO: support `token` by passing it as a header to Pooch.fetch(); this
+    #       needs a test dataset that requires a token.
     info = _match_annot(get_dataset_info('annotations'), #, return_restricted),
                         source=source, desc=desc, space=space, den=den,
                         res=res, hemi=hemi, tags=tags, format=format)

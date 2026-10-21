@@ -43,7 +43,7 @@ _RAS_LIKE = frozenset({"RAS", "MNI"})
 def _infer_volume_frame(
     volume: nib.Nifti1Image,
 ) -> Optional[str]:
-    """Read the NIfTI header's xform code -> coord-frame label.
+    """Return the coordinate-frame label of the NIfTI header's xform code.
 
     The ``sform``, usually set by registration, takes precedence; the
     ``qform`` is used when the sform code is 0. Return ``None`` when
