@@ -1,28 +1,29 @@
-"""Resampling -- volume-to-surface, surface-to-surface, and orchestration.
+"""Volume-to-surface and surface-to-surface resampling.
 
-The legacy orchestrator (``resample_images``, ``downsample_only``,
-``transform_to_src``, ...) is preserved in :mod:`_orchestrate` and
-re-exported here so existing user code that imports from
-``lytemaps.resampling`` continues to work.
+Kernels backed by nitransforms:
 
-The Phase C addition is a nitransforms-backed kernel for direct
-vol2surf and surf2surf operations. Public entry points:
-
-- :func:`sample_volume_onto_surface` -- sample a NIfTI at the
+- :func:`sample_volume_onto_surface` samples a NIfTI image at the vertex
   positions of a cortical mesh.
-- :func:`resample_surface_metric` -- barycentric interpolation of
-  a per-vertex metric across spherical correspondences.
+- :func:`resample_surface_metric` and :func:`resample_metric_between`
+  interpolate a per-vertex metric barycentrically across spherical
+  correspondences.
 
-The kernels take primitive types (paths, GiftiImage, ndarray,
-``(vertices, faces)`` pairs) -- no upstream hyve / hyve-core
-typing -- so lytemaps stays a leaf in the package graph.
+The kernels take paths, ``GiftiImage`` and ``Nifti1Image`` objects, arrays
+and ``(vertices, faces)`` pairs, and depend on no other federation package.
+
+Resampling of a pair of maps to a common space for comparison:
+
+- :func:`resample_images` resamples two maps to a shared space by the
+  chosen strategy.
+- :func:`downsample_only`, :func:`transform_to_src`,
+  :func:`transform_to_trg` and :func:`transform_to_alt` implement those
+  strategies.
+- :func:`mni_transform` projects an MNI152 volume to a surface space.
 """
 from __future__ import annotations
 
-# Re-export the legacy orchestrator surface (private helpers
-# included so callers / tests that reached into ``resampling``
-# as a flat module continue to work after the file→package
-# rename).
+# ``_check_altspec`` is re-exported for callers that import it from
+# ``lytemaps.resampling``.
 from ._orchestrate import (  # noqa: F401
     _check_altspec,
     downsample_only,
@@ -33,7 +34,6 @@ from ._orchestrate import (  # noqa: F401
     transform_to_trg,
 )
 
-# Phase C kernels.
 from .surface_to_surface import (  # noqa: F401
     resample_metric_between,
     resample_surface_metric,

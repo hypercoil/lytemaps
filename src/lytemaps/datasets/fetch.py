@@ -1,19 +1,23 @@
-"""The unified fetcher: templateflow first, OSF fallback.
+"""Unified fetcher over the templateflow and OSF backends.
 
-Every new lytemaps public fetcher routes through :func:`fetch`.
-The routing rules (per SPEC §7):
+:func:`fetch` routes a query by its context:
 
-1. Annotation queries (``context='annotation'``, ``source=`` is
-   discriminating) go straight to the OSF backend -- templateflow
-   doesn't carry the neuromaps annotation corpus.
-2. Template / atlas / surface / transform queries try
-   templateflow first (offline ``ls``). On match, fetch from
-   templateflow's S3. On no match, fall back to OSF.
-3. If neither backend matches, raise ``FileNotFoundError`` with
-   a diagnostic naming what was tried.
+1. Annotation queries (``context='annotation'``) skip templateflow, which
+   does not index the neuromaps annotation corpus, and go to the OSF
+   backend.
+2. Template, surface, atlas and transform queries are matched against
+   templateflow's local index. On a match, the files are downloaded from
+   templateflow's S3 store; otherwise the query goes to the OSF backend.
+3. A query that no backend matches raises ``FileNotFoundError``.
 
-Each backend's match-attempt is offline (consults its index, not
-the network); only the chosen backend actually downloads.
+Matching is offline; only the matched backend downloads.
+
+The OSF backend of the unified fetcher is not currently implemented and
+matches no query. OSF resources are fetched with
+:func:`~lytemaps.datasets.fetch_atlas`,
+:func:`~lytemaps.datasets.fetch_annotation`,
+:func:`~lytemaps.datasets.fetch_civet` and
+:func:`~lytemaps.datasets.fetch_regfusion`.
 """
 from __future__ import annotations
 
@@ -98,32 +102,18 @@ def _shape_return(
 # OSF backend stub
 # ---------------------------------------------------------------------------
 #
-# Phase B intentionally keeps the OSF backend as a thin stub --
-# the existing ``atlases.py`` / ``annotations.py`` modules
-# already handle OSF fetches via pooch, and we'll route through
-# them in Phase D's compat-shim work. For now, the unified
-# fetcher delegates only to the templateflow backend; OSF
-# fallback raises a clear "use the legacy fetch_* function for
-# now" message.
+# OSF fetches are handled by pooch in ``atlases.py`` and
+# ``annotations.py``; the unified fetcher does not yet route to them.
 
 
 class _OSFMatchResult:
-    """Sentinel match result for the OSF backend.
-
-    Phase B doesn't yet teach the unified fetcher how to query
-    OSF directly -- the existing per-resource fetchers
-    (``fetch_atlas``, ``fetch_annotation``, ``fetch_civet``,
-    ``fetch_regfusion``) still own that path. The unified
-    fetcher delegates to them in Phase D.
-    """
+    """Match result of the OSF backend stub, which matches no query."""
 
     found: bool = False
 
 
 def _try_osf(query: Mapping[str, Any], context: Context) -> _OSFMatchResult:
-    """Stub: returns "not found" until Phase D unifies OSF
-    access through the new entry points.
-    """
+    """Return a result that matches no query."""
     return _OSFMatchResult()
 
 
@@ -189,14 +179,13 @@ def fetch(
                 as_spec=as_spec,
             )
 
-    # 2. OSF fallback (Phase B stub).
+    # 2. OSF fallback; the stub matches no query.
     osf_match = _try_osf(q, context)
     if osf_match.found:
-        # Phase D wires this through; the stub never reports found.
         raise NotImplementedError(
-            "OSF unified-fetcher path lands in Phase D. Use the "
-            "legacy fetch_atlas/fetch_annotation/fetch_civet/"
-            "fetch_regfusion entry points for now."
+            "The unified fetcher does not fetch from OSF. Use "
+            "fetch_atlas, fetch_annotation, fetch_civet or "
+            "fetch_regfusion."
         )
 
     # 3. Nothing matched.
@@ -204,8 +193,7 @@ def fetch(
         tried = "templateflow and OSF"
     else:
         tried = (
-            "templateflow (OSF skipped for non-annotation "
-            "contexts in Phase B)"
+            "templateflow (the OSF backend is not implemented)"
         )
     raise FileNotFoundError(
         f"No backend matched query {dict(q)} for context "
