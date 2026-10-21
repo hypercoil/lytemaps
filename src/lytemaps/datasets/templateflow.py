@@ -59,7 +59,7 @@ def _api():
 # ---------------------------------------------------------------------------
 #
 # Most lytemaps canonical entities have matching templateflow
-# keyword names — but a few don't. ``space`` is a separate
+# keyword names -- but a few don't. ``space`` is a separate
 # templateflow entity (it can co-exist with ``template``);
 # annotation/neuromaps-only entities (``source``, ``tags``) are
 # stripped because templateflow doesn't index them.
@@ -79,7 +79,7 @@ _LYTEMAPS_TO_TF: Mapping[str, str] = {
     "scale": "scale",
     "segmentation": "segmentation",
     "space": "space",
-    # Transform entities — templateflow uses ``from`` / ``to``,
+    # Transform entities -- templateflow uses ``from`` / ``to``,
     # but the keyword args accept underscore-prefixed names too.
     # We translate to the unambiguous keyword names that pyBIDS
     # accepts. ``from`` is a Python reserved word so the
@@ -129,14 +129,14 @@ def to_templateflow_kwargs(query: Mapping[str, Any]) -> dict[str, Any]:
         if key in _LYTEMAPS_ONLY:
             continue
         # Drop ``to_template`` when ``template`` is already
-        # supplied — templateflow's xfm filenames don't encode
+        # supplied -- templateflow's xfm filenames don't encode
         # a ``to-`` entity (it's implicit in the parent dir).
         if key == "to_template" and has_template:
             continue
         tf_key = _LYTEMAPS_TO_TF.get(key)
         if tf_key is None:
             # An entity templateflow doesn't recognise. Skip
-            # silently — the unified fetcher's templateflow path
+            # silently -- the unified fetcher's templateflow path
             # is offered first; if templateflow can't match, the
             # fetcher falls back to OSF.
             continue
@@ -157,7 +157,7 @@ def try_match(query: Mapping[str, Any]) -> MatchResult:
     matching paths (zero-byte placeholders until fetched).
 
     If the query mentions any lytemaps-only entity
-    (``source``, ``tags``) we skip templateflow entirely —
+    (``source``, ``tags``) we skip templateflow entirely --
     the templateflow corpus doesn't carry that information
     so any match would be coincidental.
     """
@@ -173,7 +173,7 @@ def try_match(query: Mapping[str, Any]) -> MatchResult:
         paths = api.ls(**tf_kwargs)
     except Exception:
         # pyBIDS occasionally raises when given an unknown
-        # template name. Treat as a no-match — let the next
+        # template name. Treat as a no-match -- let the next
         # backend in the chain handle it.
         return MatchResult(found=False)
     if not paths:

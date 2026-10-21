@@ -3,7 +3,7 @@
 Reads a NIfTI image and samples its voxel values at the vertex
 positions of a cortical mesh, producing a 1-D (or higher)
 per-vertex array. Wraps :mod:`nitransforms` for the actual
-interpolation — see :mod:`._nitransforms` for the adapter.
+interpolation -- see :mod:`._nitransforms` for the adapter.
 
 The public entry point is :func:`sample_volume_onto_surface`.
 """
@@ -54,10 +54,10 @@ def _infer_volume_frame(
     Prefers the ``sform`` (typically the higher-precedence
     affine, set by registration steps); falls back to ``qform``
     if sform is unset (code 0). Returns ``None`` when neither
-    affine is labelled — the caller's explicit
+    affine is labelled -- the caller's explicit
     ``volume_frame`` should win in that case.
 
-    Header reads are O(1) — nibabel's ``get_sform(coded=True)``
+    Header reads are O(1) -- nibabel's ``get_sform(coded=True)``
     / ``get_qform(coded=True)`` do not load image data, so this
     fallback is cheap to run on every call.
     """

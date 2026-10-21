@@ -1,6 +1,6 @@
 """Thin nitransforms adapter for vol2surf and surf2surf kernels.
 
-Internal — public callers go through
+Internal -- public callers go through
 :mod:`lytemaps.resampling.volume_to_surface` and
 :mod:`lytemaps.resampling.surface_to_surface`. The split exists
 so the nitransforms import stays *lazy* (deferred to first call)
@@ -30,7 +30,7 @@ from typing import TYPE_CHECKING, Literal, Tuple, Union
 import nibabel as nib
 import numpy as np
 
-if TYPE_CHECKING:  # pragma: no cover — type-checking only
+if TYPE_CHECKING:  # pragma: no cover -- type-checking only
     from nitransforms.surface import SurfaceMesh
 
 # Type aliases for the inputs the kernels accept.
@@ -75,8 +75,8 @@ def _vol2surf_via_nt(
     Identity-affine resample: the mesh's vertex positions are
     interpreted as RAS+ coordinates in the volume's frame.
     Frame translation, if needed, is the caller's responsibility
-    — apply the inverse mapping to ``vertices`` before calling.
-    ``fill_value`` is plumbed through nitransforms's ``cval`` —
+    -- apply the inverse mapping to ``vertices`` before calling.
+    ``fill_value`` is plumbed through nitransforms's ``cval`` --
     vertices outside the volume's bounding box receive that
     value (with the default ``mode='constant'`` boundary
     handling).

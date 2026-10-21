@@ -1,14 +1,14 @@
-"""Lytemaps datasets — fetchers for templates, atlases, annotations.
+"""Lytemaps datasets -- fetchers for templates, atlases, annotations.
 
 Two surfaces live here:
 
-* **Legacy neuromaps-compatible** — ``fetch_fsaverage``,
+* **Legacy neuromaps-compatible** -- ``fetch_fsaverage``,
   ``fetch_fslr``, ``fetch_civet``, ``fetch_mni152``,
   ``fetch_atlas`` (positional), ``fetch_annotation``, etc.
   Preserved verbatim for back-compat with code pinned to
   neuromaps's call shape.
 
-* **Templateflow-first unified surface** (new in v0.1) —
+* **Templateflow-first unified surface** (new in v0.1) --
   ``fetch_template``, ``fetch_surface``, ``fetch_transform``,
   ``fetch_atlas`` (keyword form), ``available_templates``,
   ``available_atlases``, ``template_description``,
@@ -17,7 +17,7 @@ Two surfaces live here:
   templateflow when it indexes the requested resource.
 
 ``fetch_atlas`` is the one name that means two things; it
-dispatches by call shape — positional ``fetch_atlas('fsLR',
+dispatches by call shape -- positional ``fetch_atlas('fsLR',
 '32k')`` routes to the legacy surface (with
 ``DeprecationWarning``); keyword ``fetch_atlas(template='fsLR',
 atlas='Schaefer2018')`` routes to the new templateflow path.

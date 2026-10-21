@@ -9,38 +9,38 @@ that the rest of lytemaps uses internally.
 The canonical names (mostly aligned with templateflow's filename
 grammar) and their accepted aliases are:
 
-- ``template``        — canonical for template ID (``fsLR``,
-                        ``MNI152NLin2009cAsym``, ``NMT31Sym``, …)
-- ``atlas``           — parcellation name (``Schaefer2018``,
-                        ``Lausanne2018``, ``HCP``, …)
-- ``cohort``          — developmental cohort index
-- ``density``         (alias: ``den``) — surface vertex density
-                        (``32k``, ``164k``, …)
-- ``resolution``      (alias: ``res``) — volume voxel size
-                        (``1``, ``2``, …)
-- ``hemi``            — ``L`` / ``R``
-- ``desc``            — free-form descriptor
-- ``suffix``          — file suffix (``T1w``, ``pial``, ``dseg``,
-                        ``xfm``, …)
-- ``extension``       — file extension (``.nii.gz``, ``.surf.gii``,
-                        ``.label.gii``, …)
-- ``label``           — tissue/region label (``GM``, ``WM``, …)
-- ``scale``           — Schaefer/Lausanne scale
-- ``segmentation``    — atlas variant (``7n``, ``17n``, ``aparc``)
-- ``space``           — coordinate-system identifier; meaningful
+- ``template``        -- canonical for template ID (``fsLR``,
+                        ``MNI152NLin2009cAsym``, ``NMT31Sym``, ...)
+- ``atlas``           -- parcellation name (``Schaefer2018``,
+                        ``Lausanne2018``, ``HCP``, ...)
+- ``cohort``          -- developmental cohort index
+- ``density``         (alias: ``den``) -- surface vertex density
+                        (``32k``, ``164k``, ...)
+- ``resolution``      (alias: ``res``) -- volume voxel size
+                        (``1``, ``2``, ...)
+- ``hemi``            -- ``L`` / ``R``
+- ``desc``            -- free-form descriptor
+- ``suffix``          -- file suffix (``T1w``, ``pial``, ``dseg``,
+                        ``xfm``, ...)
+- ``extension``       -- file extension (``.nii.gz``, ``.surf.gii``,
+                        ``.label.gii``, ...)
+- ``label``           -- tissue/region label (``GM``, ``WM``, ...)
+- ``scale``           -- Schaefer/Lausanne scale
+- ``segmentation``    -- atlas variant (``7n``, ``17n``, ``aparc``)
+- ``space``           -- coordinate-system identifier; meaningful
                         on its own only for annotations and
                         transforms (see below)
-- ``source``          — annotation provenance (neuromaps-only)
-- ``tags``            — annotation tag list (neuromaps-only)
+- ``source``          -- annotation provenance (neuromaps-only)
+- ``tags``            -- annotation tag list (neuromaps-only)
 - ``from_template``,
   ``to_template``,
-  ``mode``            — transform-file entities
+  ``mode``            -- transform-file entities
 
 Context-sensitive aliasing
 ==========================
 
 The neuromaps annotation namespace uses ``space=`` to mean "the
-template the annotation lives in" — that is, ``space=`` is a
+template the annotation lives in" -- that is, ``space=`` is a
 synonym of ``template=`` in annotation queries. Templateflow
 treats ``space=`` and ``template=`` as *both* meaningful and
 distinct (e.g., a Schaefer file under ``tpl-fsLR`` with
@@ -49,13 +49,13 @@ distinct (e.g., a Schaefer file under ``tpl-fsLR`` with
 To disambiguate, ``normalise`` and ``validate_query`` take a
 ``context=`` argument:
 
-- ``context='template'`` (default) — ``space=`` is rewritten to
+- ``context='template'`` (default) -- ``space=`` is rewritten to
   ``template=``. This is the templateflow-flavoured default.
-- ``context='annotation'`` — ``space=`` stays as a separate
+- ``context='annotation'`` -- ``space=`` stays as a separate
   canonical entity.
-- ``context='atlas'`` — same as ``'template'`` (atlases live
+- ``context='atlas'`` -- same as ``'template'`` (atlases live
   inside templates).
-- ``context='transform'`` — ``space=`` stays as-is (it can
+- ``context='transform'`` -- ``space=`` stays as-is (it can
   denote either the source or target space depending on the
   containing call).
 
@@ -121,7 +121,7 @@ CONTEXT_ALIASES: Final[Mapping[Context, Mapping[str, str]]] = {
 }
 """Context-sensitive aliases applied on top of :data:`ALIASES`.
 For ``template`` and ``atlas`` contexts, ``space=`` is rewritten
-to ``template=`` — the templateflow shorthand where "MNI152
+to ``template=`` -- the templateflow shorthand where "MNI152
 space" means "the MNI152 template." For ``surface``,
 ``annotation`` and ``transform`` contexts, ``space=`` stays as a
 distinct canonical entity: it filters the BIDS ``space-X``
@@ -132,7 +132,7 @@ template-native sphere from registered counterparts
 
 HEMI_VALUES: Final[frozenset[str]] = frozenset({"L", "R"})
 """Accepted values for the ``hemi`` entity. Hemisphere ``B``
-(both) is intentionally rejected — callers asking for both
+(both) is intentionally rejected -- callers asking for both
 hemispheres pass ``hemi=None`` (no constraint)."""
 
 
@@ -210,7 +210,7 @@ def normalise(
                 f"{sorted(CANONICAL_ENTITIES)}."
             )
         # ``None`` values are dropped in every context except
-        # ``surface``, where ``space=None`` is *meaningful* — it
+        # ``surface``, where ``space=None`` is *meaningful* -- it
         # filters for files with no ``space-X`` filename entity
         # (the bare template-native surface, e.g. fsLR's
         # ``tpl-fsLR_..._sphere.surf.gii`` as opposed to the

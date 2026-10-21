@@ -2,7 +2,7 @@
 
 Resamples a per-vertex metric from one cortical surface onto
 another via spherical correspondence. Wraps
-:class:`nitransforms.surface.SurfaceResampler` — see
+:class:`nitransforms.surface.SurfaceResampler` -- see
 :mod:`._nitransforms`.
 
 The kernel expects **registered spheres**: ``src_sphere`` and
@@ -14,8 +14,8 @@ Cross-template (fsaverage → fsLR) uses the registered
 ``tpl-fsaverage_space-fsLR_hemi-Y_den-Z_sphere.surf.gii``
 counterparts.
 
-Inputs are primitive types — ``(vertices, faces)`` tuples,
-:class:`nibabel.GiftiImage`, or paths — so lytemaps stays a
+Inputs are primitive types -- ``(vertices, faces)`` tuples,
+:class:`nibabel.GiftiImage`, or paths -- so lytemaps stays a
 leaf in the package graph. Surface-typed sugar layers (e.g.
 ``hyve_neuro.resample_surface``) live downstream.
 """
@@ -66,7 +66,7 @@ def resample_surface_metric(
         last axis is the vertex axis; leading axes are
         preserved (so a ``(T, n_src)`` time-series resamples to
         ``(T, n_trg)``, and a ``(n_src, 4)`` RGBA palette to
-        ``(n_trg, 4)`` — note the axis swap on the user's side
+        ``(n_trg, 4)`` -- note the axis swap on the user's side
         for the latter case).
     src_sphere, trg_sphere : (vertices, faces) | GiftiImage | path
         The two spherical surfaces between which the metric is
@@ -77,7 +77,7 @@ def resample_surface_metric(
         ``'barycentric'`` for surface resampling.
     normalize : {'element', 'sum', 'none'}
         nitransforms's normalisation strategy on the resample
-        matrix. Default ``'element'`` — per-vertex output
+        matrix. Default ``'element'`` -- per-vertex output
         magnitude is comparable to per-vertex input magnitude
         (the right choice for scalars, z-stats, RGBA palettes).
         ``'sum'`` preserves total integral (right for label /
@@ -209,7 +209,7 @@ def _fetch_sphere_pair(
 
     For same-template, fetches bare spheres at both densities.
     For cross-template, templateflow's registered-sphere catalog
-    is **asymmetric** — it ships e.g. ``tpl-fsLR_space-fsaverage``
+    is **asymmetric** -- it ships e.g. ``tpl-fsLR_space-fsaverage``
     but *not* ``tpl-fsaverage_space-fsLR``. We probe both
     directions and use whichever pair is on disk: either
     ``(bare src, target-in-src-space)`` or
@@ -220,9 +220,9 @@ def _fetch_sphere_pair(
     # Same template: both spheres bare. Cross-template:
     # templateflow's registered-sphere catalog is asymmetric
     # (e.g. it ships ``tpl-fsLR_space-fsaverage`` but not
-    # ``tpl-fsaverage_space-fsLR``), so try both directions —
+    # ``tpl-fsaverage_space-fsLR``), so try both directions --
     # first source-warped-to-target, then target-warped-to-
-    # source — and use whichever pair is on disk.
+    # source -- and use whichever pair is on disk.
     if src_template == trg_template:
         candidates = [(None, None)]
     else:

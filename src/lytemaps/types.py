@@ -2,14 +2,14 @@
 
 A lytemaps fetch returns either a bare ``pathlib.Path`` (the
 default, matching templateflow and neuromaps's existing
-contracts) or — when the caller passes ``as_spec=True`` — a
+contracts) or -- when the caller passes ``as_spec=True`` -- a
 typed :class:`Spec` subclass carrying the entity tuple, the
 filesystem path, the backend that satisfied the query, and
 optional citation/metadata hints.
 
 Specs are frozen dataclasses; the path field gives the concrete
 ``pathlib.Path``. Specs are deliberately not subclasses of
-``Path`` — that would tempt accidental string-coercion and hide
+``Path`` -- that would tempt accidental string-coercion and hide
 the metadata.
 """
 from __future__ import annotations
@@ -30,10 +30,10 @@ class Spec:
 
     Every concrete subclass carries:
 
-    - ``path`` — the filesystem path to the resource
-    - ``source`` — which backend resolved the query
-    - ``citation`` — optional tuple of citation strings
-    - ``metadata`` — optional free-form metadata mapping
+    - ``path`` -- the filesystem path to the resource
+    - ``source`` -- which backend resolved the query
+    - ``citation`` -- optional tuple of citation strings
+    - ``metadata`` -- optional free-form metadata mapping
 
     Plus per-subclass canonical entity fields (see below).
     """
@@ -111,7 +111,7 @@ class AtlasSpec(TemplateSpec):
     Attributes
     ----------
     atlas : str
-        The atlas name (``"Schaefer2018"``, ``"HCP"``, …).
+        The atlas name (``"Schaefer2018"``, ``"HCP"``, ...).
     scale : int, optional
         Scale parameter for atlases that ship at multiple
         resolutions (Schaefer, Lausanne).
@@ -138,7 +138,7 @@ class AnnotationSpec(Spec):
     Attributes
     ----------
     source : str
-        Provenance — the toolbox or author+year (``"abagen"``,
+        Provenance -- the toolbox or author+year (``"abagen"``,
         ``"hcps1200"``, ``"neurosynth"``).
     desc : str
         Feature within source (``"genepc1"``, ``"thickness"``).
@@ -152,7 +152,7 @@ class AnnotationSpec(Spec):
     hemi : str, optional
         Hemisphere if the annotation is surface-and-split.
     tags : tuple[str, ...]
-        Annotation tags (modality, system, frequency band, …).
+        Annotation tags (modality, system, frequency band, ...).
     """
 
     source: str = ""
@@ -175,7 +175,7 @@ class TransformSpec(Spec):
     to_template : str
         Target template ID.
     mode : str
-        ``"image"`` or ``"points"`` — what the transform applies
+        ``"image"`` or ``"points"`` -- what the transform applies
         to.
     suffix : str
         Always ``"xfm"`` for templateflow transform files.
@@ -203,14 +203,14 @@ def template_metadata_from_description(
 
     The descriptor keys we care about:
 
-    - ``Name`` — long template name
-    - ``Identifier`` — canonical template ID
-    - ``License`` — license string
-    - ``Authors`` — list of authors
-    - ``ReferencesAndLinks`` — list of citations or DOI URLs
-    - ``Species`` — species string (``"Human"``, ``"Macaque"``)
-    - ``Resolution`` — list of resolution values
-    - ``RRID`` — research resource identifier
+    - ``Name`` -- long template name
+    - ``Identifier`` -- canonical template ID
+    - ``License`` -- license string
+    - ``Authors`` -- list of authors
+    - ``ReferencesAndLinks`` -- list of citations or DOI URLs
+    - ``Species`` -- species string (``"Human"``, ``"Macaque"``)
+    - ``Resolution`` -- list of resolution values
+    - ``RRID`` -- research resource identifier
 
     Returns a flat dict suitable for stuffing into
     ``Spec.metadata``. Citation-shaped entries are *not*

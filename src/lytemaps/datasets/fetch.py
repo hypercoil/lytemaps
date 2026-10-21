@@ -4,7 +4,7 @@ Every new lytemaps public fetcher routes through :func:`fetch`.
 The routing rules (per SPEC §7):
 
 1. Annotation queries (``context='annotation'``, ``source=`` is
-   discriminating) go straight to the OSF backend — templateflow
+   discriminating) go straight to the OSF backend -- templateflow
    doesn't carry the neuromaps annotation corpus.
 2. Template / atlas / surface / transform queries try
    templateflow first (offline ``ls``). On match, fetch from
@@ -98,7 +98,7 @@ def _shape_return(
 # OSF backend stub
 # ---------------------------------------------------------------------------
 #
-# Phase B intentionally keeps the OSF backend as a thin stub —
+# Phase B intentionally keeps the OSF backend as a thin stub --
 # the existing ``atlases.py`` / ``annotations.py`` modules
 # already handle OSF fetches via pooch, and we'll route through
 # them in Phase D's compat-shim work. For now, the unified
@@ -111,7 +111,7 @@ class _OSFMatchResult:
     """Sentinel match result for the OSF backend.
 
     Phase B doesn't yet teach the unified fetcher how to query
-    OSF directly — the existing per-resource fetchers
+    OSF directly -- the existing per-resource fetchers
     (``fetch_atlas``, ``fetch_annotation``, ``fetch_civet``,
     ``fetch_regfusion``) still own that path. The unified
     fetcher delegates to them in Phase D.
@@ -233,7 +233,7 @@ def fetch_template(
     as_spec: bool = False,
     verbose: int = 1,
 ) -> FetchReturn:
-    """Fetch a template resource (surface mesh, volume, mask, …).
+    """Fetch a template resource (surface mesh, volume, mask, ...).
 
     Templateflow-first. Returns a single Path or a typed
     :class:`~lytemaps.types.TemplateSpec` depending on
@@ -279,7 +279,7 @@ def fetch_surface(
     suffix to retrieve ``pial``/``white``/``inflated``/
     ``sphere``/etc.
 
-    ``space`` selects a registered surface — e.g.
+    ``space`` selects a registered surface -- e.g.
     ``space='fsLR'`` on a ``template='fsaverage'``,
     ``suffix='sphere'`` query returns the fsaverage sphere that
     has been warped onto fsLR's coordinate convention
@@ -368,7 +368,7 @@ def fetch_transform(
         )
     # templateflow's xfm files live under the *target* template's
     # directory (``tpl-<to_template>/.../from-<from_template>...``).
-    # The filename does not encode a ``to-`` entity — it's
+    # The filename does not encode a ``to-`` entity -- it's
     # implicit in the directory. We pass both ``template`` and
     # ``to_template`` so the validation contract is satisfied;
     # the templateflow adapter drops the redundant ``to_template``
