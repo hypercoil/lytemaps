@@ -321,12 +321,10 @@ def fetch_atlas_keyword(
     as_spec: bool = False,
     verbose: int = 1,
 ) -> FetchReturn:
-    """Fetch a parcellation/atlas attached to a template.
+    """Fetch a parcellation attached to a template.
 
-    This is the templateflow-flavour primary call. The legacy
-    :func:`fetch_atlas` (positional ``(atlas, density)``) lives
-    in :mod:`lytemaps.datasets.atlases` and is preserved for
-    back-compat.
+    The neuromaps-compatible form, ``fetch_atlas(atlas, density)``, is
+    :func:`lytemaps.datasets.atlases.fetch_atlas`.
     """
     return fetch(
         {

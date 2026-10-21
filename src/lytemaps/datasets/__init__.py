@@ -1,26 +1,24 @@
-"""Lytemaps datasets -- fetchers for templates, atlases, annotations.
+"""Fetchers for templates, atlases and annotations.
 
-Two surfaces live here:
+The package exposes two interfaces:
 
-* **Legacy neuromaps-compatible** -- ``fetch_fsaverage``,
-  ``fetch_fslr``, ``fetch_civet``, ``fetch_mni152``,
-  ``fetch_atlas`` (positional), ``fetch_annotation``, etc.
-  Preserved verbatim for back-compat with code pinned to
-  neuromaps's call shape.
+* **neuromaps-compatible fetchers**: :func:`fetch_fsaverage`,
+  :func:`fetch_fslr`, :func:`fetch_civet`, :func:`fetch_mni152`,
+  :func:`fetch_regfusion`, :func:`fetch_all_atlases`,
+  :func:`fetch_annotation`, :func:`available_annotations` and
+  :func:`available_tags`. These keep the call signatures of neuromaps.
+* **templateflow-first fetchers**: :func:`fetch_template`,
+  :func:`fetch_surface`, :func:`fetch_transform`,
+  :func:`fetch_atlas_keyword`, :func:`available_templates`,
+  :func:`available_atlases`, :func:`template_description` and
+  :func:`template_citations`. These route through
+  :func:`lytemaps.datasets.fetch.fetch`, which prefers templateflow when
+  templateflow indexes the requested resource.
 
-* **Templateflow-first unified surface** (new in v0.1) --
-  ``fetch_template``, ``fetch_surface``, ``fetch_transform``,
-  ``fetch_atlas`` (keyword form), ``available_templates``,
-  ``available_atlases``, ``template_description``,
-  ``template_citations``. These route through the unified
-  fetcher in :mod:`lytemaps.datasets.fetch` and prefer
-  templateflow when it indexes the requested resource.
-
-``fetch_atlas`` is the one name that means two things; it
-dispatches by call shape -- positional ``fetch_atlas('fsLR',
-'32k')`` routes to the legacy surface (with
-``DeprecationWarning``); keyword ``fetch_atlas(template='fsLR',
-atlas='Schaefer2018')`` routes to the new templateflow path.
+:func:`fetch_atlas` dispatches between the two by call shape: with a
+``template`` keyword it calls :func:`fetch_atlas_keyword`; with positional
+arguments, ``fetch_atlas('fsLR', '32k')``, it calls the neuromaps-compatible
+fetcher and warns with ``DeprecationWarning``.
 """
 from __future__ import annotations
 
@@ -58,23 +56,17 @@ from .fetch import (  # noqa: F401
 
 
 def fetch_atlas(*args: Any, **kwargs: Any) -> Any:
-    """Dispatch between the legacy positional shape and the new
-    keyword-driven templateflow path.
+    """Fetch an atlas by the neuromaps-compatible or the keyword call shape.
 
-    Two supported call shapes:
+    The call shape is chosen by the ``template`` keyword:
 
-    1. **Legacy (neuromaps-compatible).** Positional
-       ``fetch_atlas(atlas, density, ...)`` where ``atlas`` is
-       one of the four historical surface templates
-       (``civet``/``fsaverage``/``fsLR``/``MNI152``). Emits a
-       ``DeprecationWarning`` recommending ``fetch_template``.
-    2. **New (templateflow keyword form).** ``fetch_atlas(
-       template=..., atlas=..., scale=..., segmentation=...,
-       ...)``. Routes through the unified fetcher.
-
-    The disambiguator: presence of the ``template`` keyword
-    argument. If absent, treat as the legacy call. If present,
-    treat as the keyword form.
+    1. With ``template``, ``fetch_atlas(template=..., atlas=..., ...)``
+       calls :func:`fetch_atlas_keyword` with the same keywords.
+    2. Without ``template``, ``fetch_atlas(atlas, density, ...)`` calls
+       the neuromaps-compatible :func:`lytemaps.datasets.atlases.fetch_atlas`,
+       where ``atlas`` is one of ``'civet'``, ``'fsaverage'``, ``'fsLR'``
+       and ``'MNI152'``. This form is deprecated and warns with
+       ``DeprecationWarning``.
     """
     if "template" in kwargs:
         return fetch_atlas_keyword(**kwargs)

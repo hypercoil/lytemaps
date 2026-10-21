@@ -340,8 +340,8 @@ def get_surface_distance(surface, parcellation=None, medial=None,
     medial : str or os.PathLike, optional
         Path to file indicating which vertices correspond to the medial wall
         (0 indicates medial wall). If provided will prohibit calculation of
-        surface distance along the medial wall. Superseded by `medial_labels`
-        if both are provided. Default: None
+        surface distance along the medial wall. `medial_labels` takes
+        precedence if both are provided. Default: None
     medial_labels : list of str, optional
         List of parcel names that comprise the medial wall and through which
         travel should be disallowed. Only valid if `parcellation` is provided;
