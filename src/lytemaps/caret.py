@@ -1,7 +1,5 @@
 # -*- coding: utf-8 -*-
-"""
-CARET files I/O
-"""
+"""CARET files I/O."""
 
 import re
 import struct
@@ -12,8 +10,7 @@ import numpy as np
 
 
 def read_surface_shape(fn):
-    """
-    Reads surface_shape CARET file
+    """Read surface_shape CARET file.
 
     Parameters
     ----------
@@ -46,8 +43,7 @@ def read_surface_shape(fn):
 
 
 def read_coords(fn):
-    """
-    Reads coords CARET file
+    """Read coords CARET file.
 
     Parameters
     ----------
@@ -72,8 +68,7 @@ def read_coords(fn):
 
 
 def read_topo(fn):
-    """
-    Reads topo CARET file
+    """Read topo CARET file.
 
     Parameters
     ----------
@@ -104,8 +99,7 @@ def read_topo(fn):
 
 
 def read_deform_map(fn):
-    """
-    Reads deform_map CARET file
+    """Read deform_map CARET file.
 
     Parameters
     ----------
@@ -137,8 +131,7 @@ def read_deform_map(fn):
 
 
 def apply_deform_map(source, deformation, method='nearest'):
-    """
-    Applies `deformation` map to `source` brainmap
+    """Apply `deformation` map to `source` brainmap.
 
     Parameters
     ----------

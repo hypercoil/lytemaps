@@ -1,7 +1,5 @@
 # -*- coding: utf-8 -*-
-"""
-Functions for comparing data
-"""
+"""Resampling of a pair of brain maps to a common space."""
 
 import nibabel as nib
 import numpy as np
@@ -172,8 +170,7 @@ Returns
 
 
 def _check_altspec(spec):
-    """
-    Confirms that specified alternative `spec` is valid (space, density) format
+    """Check that `spec` is a valid ``(space, density)`` pair.
 
     Parameters
     ----------

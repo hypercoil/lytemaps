@@ -92,8 +92,7 @@ CANONICAL_ENTITIES: Final[frozenset[str]] = frozenset(
         "mode",
     }
 )
-"""The full canonical vocabulary. Every accepted query key
-normalises to one of these names."""
+"""Canonical entity names; every accepted query key normalises to one."""
 
 
 ALIASES: Final[Mapping[str, str]] = {
@@ -119,21 +118,24 @@ CONTEXT_ALIASES: Final[Mapping[Context, Mapping[str, str]]] = {
     "annotation": {},
     "transform": {},
 }
-"""Context-sensitive aliases applied on top of :data:`ALIASES`.
-For ``template`` and ``atlas`` contexts, ``space=`` is rewritten
-to ``template=`` -- the templateflow shorthand where "MNI152
-space" means "the MNI152 template." For ``surface``,
-``annotation`` and ``transform`` contexts, ``space=`` stays as a
-distinct canonical entity: it filters the BIDS ``space-X``
-filename entity, which on surfaces distinguishes the bare
-template-native sphere from registered counterparts
-(``tpl-fsaverage_space-fsLR_..._sphere.surf.gii``)."""
+"""Aliases applied per context, after :data:`ALIASES`.
+
+In the ``template`` and ``atlas`` contexts, ``space`` is rewritten to
+``template``, after the templateflow usage in which "MNI152 space" means
+the MNI152 template. In the ``surface``, ``annotation`` and ``transform``
+contexts, ``space`` is a canonical entity of its own: it filters on the
+BIDS ``space-X`` filename entity, which for surfaces distinguishes the
+template-native sphere from registered spheres
+(``tpl-fsaverage_space-fsLR_..._sphere.surf.gii``).
+"""
 
 
 HEMI_VALUES: Final[frozenset[str]] = frozenset({"L", "R"})
-"""Accepted values for the ``hemi`` entity. Hemisphere ``B``
-(both) is intentionally rejected -- callers asking for both
-hemispheres pass ``hemi=None`` (no constraint)."""
+"""Accepted values of the ``hemi`` entity.
+
+``'B'`` (both hemispheres) is not accepted; ``hemi=None`` places no
+constraint on the hemisphere.
+"""
 
 
 MODE_VALUES: Final[frozenset[str]] = frozenset({"image", "points"})
@@ -230,8 +232,7 @@ def validate_query(
     *,
     fetch_type: Context,
 ) -> None:
-    """Validate a canonicalised query against the rules for its
-    fetch type.
+    """Validate a canonicalised query against the rules of its fetch type.
 
     Checks:
     - Required entities are present.

@@ -1,7 +1,5 @@
 # -*- coding: utf-8 -*-
-"""
-Functionality for transforming files between spaces
-"""
+"""Transformation of brain maps between template spaces."""
 
 import os
 from pathlib import Path
@@ -48,8 +46,7 @@ DENSITY_MAP = {
 
 
 def _estimate_density(data, hemi=None):
-    """
-    Tries to estimate standard density of `data`
+    """Estimate the standard density of `data`.
 
     Parameters
     ----------
@@ -107,8 +104,7 @@ def _regfusion_project(
     mask: Optional[Tensor] = None,
     threshold: Optional[Union[float, int]] = None,
 ) -> nib.GiftiImage:
-    """
-    Project `data` to `ras` space using regfusion
+    """Project `data` to `ras` space using regfusion.
 
     Parameters
     ----------
@@ -172,8 +168,7 @@ def _vol_to_surf(
     mask: Optional[Tensor] = None,
     threshold: Optional[Union[float, int]] = None,
 ) -> Sequence[Tuple[nib.GiftiImage, nib.GiftiImage]]:
-    """
-    Projects `img` to the surface defined by `space` and `density`
+    """Project `img` to the surface defined by `space` and `density`.
 
     Parameters
     ----------
@@ -217,8 +212,7 @@ def _vol_to_surf(
 
 
 def mni152_to_civet(img, civet_density='41k', method='linear'):
-    """
-    Projects `img` in MNI152 space to CIVET surface
+    """Project `img` in MNI152 space to CIVET surface.
 
     Parameters
     ----------
@@ -250,8 +244,7 @@ def mni152_to_fsaverage(
     mask: Optional[Tensor] = None,
     threshold: Optional[Union[float, int]] = None,
 ) -> Tuple[nib.GiftiImage, nib.GiftiImage]:
-    """
-    Projects `img` in MNI152 space to fsaverage surface
+    """Project `img` in MNI152 space to fsaverage surface.
 
     Parameters
     ----------
@@ -286,8 +279,7 @@ def mni152_to_fslr(
     mask: Optional[Tensor] = None,
     threshold: Optional[Union[float, int]] = None,
 ) -> Tuple[nib.GiftiImage, nib.GiftiImage]:
-    """
-    Projects `img` in MNI152 space to fsLR surface
+    """Project `img` in MNI152 space to fsLR surface.
 
     Parameters
     ----------
@@ -320,8 +312,7 @@ def mni152_to_fslr(
 
 
 def _check_hemi(data, hemi):
-    """
-    Utility to check that `data` and `hemi` jibe
+    """Check that `data` and `hemi` are consistent.
 
     Parameters
     ----------
@@ -353,8 +344,7 @@ def _check_hemi(data, hemi):
 
 
 def _surf_to_surf(data, srcparams, trgparams, method='linear', hemi=None):
-    """
-    Resamples surface `data` to another surface
+    """Resample surface `data` to another surface.
 
     Parameters
     ----------
@@ -433,8 +423,7 @@ def _surf_to_surf(data, srcparams, trgparams, method='linear', hemi=None):
 
 
 def civet_to_fslr(data, target_density='32k', hemi=None, method='linear'):
-    """
-    Resamples `data` on CIVET surface to the fsLR surface
+    """Resample `data` on CIVET surface to the fsLR surface.
 
     Parameters
     ----------
@@ -462,8 +451,7 @@ def civet_to_fslr(data, target_density='32k', hemi=None, method='linear'):
 
 
 def fslr_to_civet(data, target_density='41k', hemi=None, method='linear'):
-    """
-    Resamples `data` on fsLR surface to the CIVET surface
+    """Resample `data` on fsLR surface to the CIVET surface.
 
     Parameters
     ----------
@@ -491,8 +479,7 @@ def fslr_to_civet(data, target_density='41k', hemi=None, method='linear'):
 
 
 def civet_to_fsaverage(data, target_density='41k', hemi=None, method='linear'):
-    """
-    Resamples `data` on CIVET surface to the fsaverage surface
+    """Resample `data` on CIVET surface to the fsaverage surface.
 
     Parameters
     ----------
@@ -520,8 +507,7 @@ def civet_to_fsaverage(data, target_density='41k', hemi=None, method='linear'):
 
 
 def fsaverage_to_civet(data, target_density='41k', hemi=None, method='linear'):
-    """
-    Resamples `data` on fsaverage surface to the CIVET surface
+    """Resample `data` on fsaverage surface to the CIVET surface.
 
     Parameters
     ----------
@@ -549,8 +535,7 @@ def fsaverage_to_civet(data, target_density='41k', hemi=None, method='linear'):
 
 
 def fslr_to_fsaverage(data, target_density='41k', hemi=None, method='linear'):
-    """
-    Resamples `data` on fsLR surface to the fsaverage surface
+    """Resample `data` on fsLR surface to the fsaverage surface.
 
     Parameters
     ----------
@@ -578,8 +563,7 @@ def fslr_to_fsaverage(data, target_density='41k', hemi=None, method='linear'):
 
 
 def fsaverage_to_fslr(data, target_density='32k', hemi=None, method='linear'):
-    """
-    Resamples `data` on fsaverage surface to the fsLR surface
+    """Resample `data` on fsaverage surface to the fsLR surface.
 
     Parameters
     ----------
@@ -607,8 +591,7 @@ def fsaverage_to_fslr(data, target_density='32k', hemi=None, method='linear'):
 
 
 def civet_to_civet(data, target_density='41k', hemi=None, method='linear'):
-    """
-    Resamples `data` on CIVET surface to new density
+    """Resample `data` on CIVET surface to new density.
 
     Parameters
     ----------
@@ -636,8 +619,7 @@ def civet_to_civet(data, target_density='41k', hemi=None, method='linear'):
 
 
 def fslr_to_fslr(data, target_density='32k', hemi=None, method='linear'):
-    """
-    Resamples `data` on fsLR surface to new density
+    """Resample `data` on fsLR surface to new density.
 
     Parameters
     ----------
@@ -666,8 +648,7 @@ def fslr_to_fslr(data, target_density='32k', hemi=None, method='linear'):
 
 def fsaverage_to_fsaverage(data, target_density='41k', hemi=None,
                            method='linear'):
-    """
-    Resamples `data` on fsaverage surface to new density
+    """Resample `data` on fsaverage surface to new density.
 
     Parameters
     ----------

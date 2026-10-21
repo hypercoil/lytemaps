@@ -1,7 +1,5 @@
 # -*- coding: utf-8 -*-
-"""
-Functions for fetching annotations (from the internet, if necessary)
-"""
+"""Fetchers for brain annotations, downloaded if missing."""
 
 import re
 import warnings
@@ -25,8 +23,7 @@ def _groupby_match(
     fnames: Sequence[str],
     return_single: bool = False,
 ) -> Mapping[Tuple[str, str, str, str], Union[str, List[str]]]:
-    """"
-    Groups files in `fnames` by (source, desc, space, res/den)
+    """Group the files in `fnames` by (source, desc, space, res/den).
 
     Parameters
     ----------
@@ -56,8 +53,7 @@ def _groupby_match(
 
 
 def _match_annot(info: Mapping, **kwargs) -> List[Mapping]:
-    """
-    Matches datasets in `info` to relevant keys
+    """Match datasets in `info` to relevant keys.
 
     Parameters
     ----------
@@ -121,8 +117,7 @@ def available_annotations(
     format: Optional[Union[str, Sequence[str]]] = None,
     return_restricted: bool = False,
 ) -> List[str]:
-    """
-    Lists datasets available via :func:`~.fetch_annotation`
+    """List datasets available via :func:`~.fetch_annotation`.
 
     Parameters
     ----------
@@ -148,8 +143,7 @@ def available_annotations(
 
 
 def available_tags(return_restricted: bool = False) -> List[str]:
-    """
-    Returns available tags for querying annotations
+    """Return available tags for querying annotations.
 
     Parameters
     ----------
@@ -185,8 +179,7 @@ def fetch_annotation(
     token: Optional[str] = None,
     verbose: int = 1,
 ) -> Mapping[Tuple[str, str, str, str], Union[str, List[str]]]:
-    """
-    Downloads files for brain annotations matching requested variables
+    """Download files for brain annotations matching requested variables.
 
     Parameters
     ----------

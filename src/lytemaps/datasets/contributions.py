@@ -1,7 +1,5 @@
 # -*- coding: utf-8 -*-
-"""
-Workflow for adding new datasets to `neuromaps`
-"""
+"""Upload of new annotations to the neuromaps OSF repository."""
 
 import hashlib
 import os
@@ -31,8 +29,7 @@ REV_VERT_MAP = {v: k for k, v in VERT_MAP.items()}
 
 
 def upload_annotation(files, user, osf_token=None, nmweb_token=None):
-    """
-    Workflow for contributing new brain annotation `files` to `neuromaps`
+    """Upload brain annotation `files` to the neuromaps OSF repository.
 
     Parameters
     ----------

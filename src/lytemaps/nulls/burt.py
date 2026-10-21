@@ -1,7 +1,5 @@
 # -*- coding: utf-8 -*-
-"""
-Implementation of surrogate map generation as in Burt et al., 2018, Nat Neuro
-"""
+"""Surrogate brain maps with matched spatial autocorrelation (Burt 2018)."""
 
 import warnings
 
@@ -12,8 +10,7 @@ from scipy.stats import boxcox
 
 
 def _make_weight_matrix(x, d0):
-    """
-    Constructs weight matrix from distance matrix + autocorrelation estimate
+    """Construct weight matrix from distance matrix + autocorrelation estimate.
 
     Parameters
     ----------
@@ -36,8 +33,7 @@ def _make_weight_matrix(x, d0):
 
 
 def estimate_rho_d0(x, y, rho=None, d0=None):
-    """
-    Uses a least-squares fit to estimate `rho` and `d0`
+    """Use a least-squares fit to estimate `rho` and `d0`.
 
     Parameters
     ----------
@@ -78,8 +74,7 @@ def estimate_rho_d0(x, y, rho=None, d0=None):
 
 def make_surrogate(x, y, rho=None, d0=None, seed=None, return_order=False,
                    return_params=False):
-    """
-    Generates surrogate map of `y`, retaining characteristic spatial features
+    """Generate a surrogate map of `y` with its spatial autocorrelation.
 
     Parameters
     ----------
@@ -131,8 +126,7 @@ def make_surrogate(x, y, rho=None, d0=None, seed=None, return_order=False,
 
 def batch_surrogates(x, y, rho=None, d0=None, seed=None, n_surr=1000,
                      n_jobs=1):
-    """
-    Generates `n_surr` surrogates maps of `y` using Burt-2018 method
+    """Generate `n_surr` surrogate maps of `y` by the Burt 2018 method.
 
     Parameters
     ----------

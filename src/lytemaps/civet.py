@@ -1,7 +1,5 @@
 # -*- coding: utf-8 -*-
-"""
-Functions for working with CIVET data
-"""
+"""Functions for working with CIVET data."""
 
 import os
 
@@ -11,8 +9,7 @@ from .points import get_shared_triangles, which_triangle
 
 
 def read_civet_surf(fname):
-    """
-    Reads a CIVET-style .obj geometry file
+    """Read a CIVET-style .obj geometry file.
 
     Parameters
     ----------
@@ -46,8 +43,7 @@ def read_civet_surf(fname):
 
 
 def read_surfmap(surfmap):
-    """
-    Reads surface map from CIVET
+    """Read surface map from CIVET.
 
     Parameters
     ----------
@@ -74,8 +70,7 @@ def read_surfmap(surfmap):
 
 
 def resample_surface_map(source, morph, target, surfmap):
-    """
-    Resamples `morph` data defined on `source` surface to `target` surface
+    """Resample `morph` data defined on `source` surface to `target` surface.
 
     Uses `surfmap` to define mapping
 

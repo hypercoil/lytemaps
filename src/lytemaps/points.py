@@ -1,7 +1,5 @@
 # -*- coding: utf-8 -*-
-"""
-Functions for working with triangle meshes + surfaces
-"""
+"""Geometry and graph operations on triangle meshes."""
 
 import numpy as np
 from joblib import Parallel, delayed
@@ -11,8 +9,7 @@ from .images import PARCIGNORE, load_gifti, relabel_gifti
 
 
 def point_in_triangle(point, triangle, return_pdist=True):
-    """
-    Checks whether `point` falls inside `triangle`
+    """Check whether `point` falls inside `triangle`.
 
     Parameters
     ----------
@@ -55,8 +52,7 @@ def point_in_triangle(point, triangle, return_pdist=True):
 
 
 def which_triangle(point, triangles):
-    """
-    Determines which of `triangles` the provided `point` falls inside
+    """Determine which of `triangles` the provided `point` falls inside.
 
     Parameters
     ----------
@@ -82,8 +78,7 @@ def which_triangle(point, triangles):
 
 
 def _get_edges(faces):
-    """
-    Gets set of edges from `faces`
+    """Get set of edges from `faces`.
 
     Parameters
     ----------
@@ -103,8 +98,7 @@ def _get_edges(faces):
 
 
 def get_shared_triangles(faces):
-    """
-    Returns dictionary of triangles sharing edges from `faces`
+    """Return dictionary of triangles sharing edges from `faces`.
 
     Parameters
     ----------
@@ -169,8 +163,7 @@ def get_shared_triangles(faces):
 
 
 def get_direct_edges(vertices, faces):
-    """
-    Gets (unique) direct edges and weights in mesh describes by inputs.
+    """Get the unique direct edges of a mesh and their weights.
 
     Parameters
     ----------
@@ -193,8 +186,7 @@ def get_direct_edges(vertices, faces):
 
 
 def get_indirect_edges(vertices, faces):
-    """
-    Gets indirect edges and weights in mesh described by inputs
+    """Get indirect edges and weights in mesh described by inputs.
 
     Indirect edges are between two vertices that participate in faces sharing
     an edge
@@ -247,8 +239,7 @@ def get_indirect_edges(vertices, faces):
 
 
 def make_surf_graph(vertices, faces, mask=None):
-    """
-    Constructs adjacency graph from `surf`.
+    """Construct adjacency graph from `surf`.
 
     Parameters
     ----------
@@ -293,8 +284,7 @@ def make_surf_graph(vertices, faces, mask=None):
 
 
 def _get_graph_distance(vertex, graph, labels=None):
-    """
-    Gets surface distance of `vertex` to all other vertices in `graph`
+    """Get surface distance of `vertex` to all other vertices in `graph`.
 
     Parameters
     ----------
@@ -325,8 +315,7 @@ def _get_graph_distance(vertex, graph, labels=None):
 
 def get_surface_distance(surface, parcellation=None, medial=None,
                          medial_labels=None, drop=None, n_proc=1):
-    """
-    Calculates surface distance for vertices in `surface`
+    """Calculate surface distance for vertices in `surface`.
 
     Parameters
     ----------
@@ -402,8 +391,7 @@ def get_surface_distance(surface, parcellation=None, medial=None,
 
 
 def _geodesic_parcel_centroid(vertices, faces, inds):
-    """
-    Calculates parcel centroids based on surface distance
+    """Calculate parcel centroids based on surface distance.
 
     Parameters
     ----------

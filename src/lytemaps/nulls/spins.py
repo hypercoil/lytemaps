@@ -1,7 +1,5 @@
 # -*- coding: utf-8 -*-
-"""
-Contains helper code for running spatial nulls models
-"""
+"""Spatial rotation (spin) null models."""
 
 import warnings
 from pathlib import Path
@@ -20,8 +18,7 @@ from ..utils import check_random_state
 
 
 def load_spins(fn, n_perm=None):
-    """
-    Loads spins from `fn`
+    """Load spins from `fn`.
 
     Parameters
     ----------
@@ -53,8 +50,7 @@ def load_spins(fn, n_perm=None):
 
 def get_parcel_centroids(surfaces, parcellation=None, method='surface',
                          drop=None):
-    """
-    Returns vertex coordinates corresponding to parcel centroids
+    """Return vertex coordinates corresponding to parcel centroids.
 
     If `parcellation` is not specified then returned `centroids` are vertex
     coordinates of `surfaces`
@@ -153,8 +149,7 @@ def get_parcel_centroids(surfaces, parcellation=None, method='surface',
 
 
 def _gen_rotation(seed=None):
-    """
-    Generates random matrix for rotating spherical coordinates
+    """Generate random matrix for rotating spherical coordinates.
 
     Parameters
     ----------
@@ -187,8 +182,7 @@ def _gen_rotation(seed=None):
 def gen_spinsamples(coords, hemiid, n_rotate=1000, check_duplicates=True,
                     method='original', seed=None, verbose=False,
                     return_cost=False):
-    """
-    Returns a resampling array for `coords` obtained from rotations / spins
+    """Return a resampling array for `coords` obtained from rotations / spins.
 
     Using the method initially proposed in [ST1]_ (and later modified + updated
     based on findings in [ST2]_ and [ST3]_), this function applies random
@@ -424,8 +418,7 @@ def gen_spinsamples(coords, hemiid, n_rotate=1000, check_duplicates=True,
 
 def spin_parcels(surfaces, parcellation, method='surface', n_rotate=1000,
                  spins=None, verbose=False, **kwargs):
-    """
-    Rotates parcels in `parcellation` and re-assigns based on maximum overlap
+    """Rotate the parcels of `parcellation` and reassign them by overlap.
 
     Vertex labels are rotated and a new label is assigned to each *parcel*
     based on the region maximally overlapping with its boundaries.
@@ -464,7 +457,7 @@ def spin_parcels(surfaces, parcellation, method='surface', n_rotate=1000,
     """
 
     def overlap(vals):
-        """ Returns most common positive value in `vals`; -1 if all negative
+        """Return the most common positive value in `vals`, or -1 if none.
         """
         vals = np.asarray(vals)
         vals, counts = np.unique(vals[vals > 0], return_counts=True)
@@ -512,8 +505,7 @@ def spin_parcels(surfaces, parcellation, method='surface', n_rotate=1000,
 
 
 def parcels_to_vertices(data, parcellation):
-    """
-    Projects parcellated `data` to vertices as defined by `parcellation`
+    """Project parcellated `data` to vertices as defined by `parcellation`.
 
     Parameters
     ----------
@@ -553,8 +545,7 @@ def parcels_to_vertices(data, parcellation):
 
 
 def vertices_to_parcels(data, parcellation, background=None):
-    """
-    Reduces vertex-level `data` to parcels defined by `parcellation`.
+    """Reduce vertex-level `data` to parcels defined by `parcellation`.
 
     Compute the average `data` within each parcel. This average ignores
     vertices with background `data` values (e.g. medial wall) or with NaN
@@ -624,8 +615,7 @@ def vertices_to_parcels(data, parcellation, background=None):
 
 def spin_data(data, surfaces, parcellation, method='surface', n_rotate=1000,
               spins=None, verbose=False, **kwargs):
-    """
-    Projects parcellated `data` to `surfaces`, rotates, and re-parcellates
+    """Project parcellated `data` to `surfaces`, rotate and re-parcellate.
 
     Projection of `data` to `surfaces` uses provided `parcellation` files.
     Re-parcellated data will not be exactly identical to original values due to

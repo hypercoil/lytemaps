@@ -96,9 +96,10 @@ _LYTEMAPS_ONLY = frozenset({"source", "tags"})
 
 
 def to_templateflow_kwargs(query: Mapping[str, Any]) -> dict[str, Any]:
-    """Translate a canonicalised lytemaps query into the
-    keyword-argument dict that ``templateflow.api.ls`` /
-    ``templateflow.api.get`` accept.
+    """Translate a canonicalised query into templateflow keyword arguments.
+
+    The keywords are those of ``templateflow.api.ls`` and
+    ``templateflow.api.get``.
 
     Lytemaps entities templateflow doesn't index
     (``source``, ``tags``) are dropped.
@@ -183,8 +184,7 @@ def try_match(query: Mapping[str, Any]) -> MatchResult:
 
 
 def fetch(query: Mapping[str, Any]) -> list[Path]:
-    """Resolve a templateflow query, downloading any missing
-    bytes via templateflow's S3 backend.
+    """Resolve a query with templateflow, downloading any missing files.
 
     The returned list is always a list, even when a single file
     matches. The unified fetcher collapses to a single Path at
@@ -209,8 +209,7 @@ def fetch(query: Mapping[str, Any]) -> list[Path]:
 
 
 def get_metadata(template: str) -> dict[str, Any]:
-    """Return the parsed ``template_description.json`` for
-    ``template``."""
+    """Return the parsed ``template_description.json`` of `template`."""
     api = _api()
     return dict(api.get_metadata(template))
 
@@ -256,10 +255,7 @@ def available_templates(species: str | None = None) -> list[str]:
 
 
 def available_atlases(template: str | None = None) -> list[str]:
-    """List the atlases templateflow indexes for a given
-    template (or every atlas-bearing file if ``template`` is
-    None).
-    """
+    """List the atlases templateflow indexes for `template`, or for all."""
     api = _api()
     if template is not None:
         atlases = api.TF_LAYOUT.get_atlases(template=template)

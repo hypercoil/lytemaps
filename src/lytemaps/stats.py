@@ -1,7 +1,5 @@
 # -*- coding: utf-8 -*-
-"""
-Functions for statistical analyses
-"""
+"""Functions for statistical analyses."""
 
 from functools import partial
 
@@ -33,8 +31,7 @@ def _chk2_asarray(a, b, axis):
 
 def compare_images(src, trg, metric='pearsonr', ignore_zero=True, nulls=None,
                    nan_policy='omit', return_nulls=False):
-    """
-    Compares images `src` and `trg`
+    """Compare images `src` and `trg`.
 
     If `src` and `trg` represent data from multiple hemispheres the data are
     concatenated across hemispheres prior to comparison
@@ -122,8 +119,7 @@ def compare_images(src, trg, metric='pearsonr', ignore_zero=True, nulls=None,
 
 def permtest_metric(a, b, metric='pearsonr', n_perm=1000, seed=0, nulls=None,
                     nan_policy='propagate', return_nulls=False):
-    """
-    Generates non-parameteric p-value of `a` and `b` for `metric`
+    """Compute a non-parametric p-value of `metric` between `a` and `b`.
 
     Calculates two-tailed p-value for hypothesis of whether samples `a` and `b`
     are related using permutation tests
@@ -223,8 +219,7 @@ def permtest_metric(a, b, metric='pearsonr', n_perm=1000, seed=0, nulls=None,
 
 
 def efficient_pearsonr(a, b, ddof=1, nan_policy='propagate', return_pval=True):
-    """
-    Computes correlation of matching columns in `a` and `b`
+    """Compute correlation of matching columns in `a` and `b`.
 
     Parameters
     ----------

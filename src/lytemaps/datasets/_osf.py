@@ -1,7 +1,5 @@
 # -*- coding: utf-8 -*-
-"""
-Functions for working with data/osf.json file
-"""
+"""Reading and writing of the ``data/osf.json`` dataset index."""
 
 import json
 import os
@@ -27,8 +25,7 @@ OSFJSON = str(files('lytemaps').joinpath('datasets/data/osf.json'))
 
 
 def parse_filename(fname, return_ext=True, verbose=False):
-    """
-    Parses `fname` (in BIDS-inspired format) and returns dictionary
+    """Parse the BIDS-like filename `fname` into a dictionary.
 
     Parameters
     ----------
@@ -67,8 +64,7 @@ def parse_filename(fname, return_ext=True, verbose=False):
 
 
 def parse_fname_list(fname, verbose=False):
-    """
-    Reads in list of BIDS-inspired filenames from `fname` and parses keys
+    """Read BIDS-like filenames from `fname` and parse each into keys.
 
     Parameters
     ----------
@@ -95,8 +91,7 @@ def parse_fname_list(fname, verbose=False):
 
 
 def parse_json(fname, root='annotations'):
-    """
-    Loads JSON from `fname` and returns value of `root` key(s)
+    """Load JSON from `fname` and return the value of the `root` key(s).
 
     Parameters
     ----------
@@ -124,8 +119,7 @@ def parse_json(fname, root='annotations'):
 
 
 def write_json(data, fname, root='annotations', indent=4):
-    """
-    Saves `data` to `fname` JSON
+    """Save `data` to `fname` JSON.
 
     Parameters
     ----------
@@ -179,7 +173,8 @@ def write_json(data, fname, root='annotations', indent=4):
 
 def complete_json(input_data, ref_keys='minimal', input_root=None,
                   output_fname=None, output_root=None):
-    """
+    """Fill each annotation record with the reference keys, ``None`` if absent.
+
     Parameters
     ----------
     input_data : str or os.PathLike or list-of-dict
@@ -243,8 +238,7 @@ def complete_json(input_data, ref_keys='minimal', input_root=None,
 
 
 def check_missing_keys(fname, root='annotations'):
-    """
-    Checks whether data in `fname` JSON are missing required keys
+    """Check whether data in `fname` JSON are missing required keys.
 
     Required keys are specified in ``lytemaps.datasets._osf.MINIMAL_KEYS``
 
@@ -283,8 +277,7 @@ def check_missing_keys(fname, root='annotations'):
 
 
 def generate_auto_keys(item):
-    """
-    Adds automatically-generated keys to `item`
+    """Add automatically-generated keys to `item`.
 
     Generated keys include: ['format', 'fname', 'rel_path', 'checksum']
 
@@ -334,8 +327,7 @@ def generate_auto_keys(item):
 
 
 def clean_minimal_keys(item):
-    """
-    Removes incompatible keys from `item` based on `item['format']`
+    """Remove incompatible keys from `item` based on `item['format']`.
 
     Parameters
     ----------
@@ -362,8 +354,7 @@ def clean_minimal_keys(item):
 
 
 def get_url(fname, project, token=None):
-    """
-    Gets OSF API URL path for `fname` in `project`
+    """Get OSF API URL path for `fname` in `project`.
 
     Parameters
     ----------
@@ -399,8 +390,7 @@ def get_url(fname, project, token=None):
 
 def generate_release_json(fname, output=OSFJSON, root='annotations',
                           project=None, token=None):
-    """
-    Generates distribution-ready JSON file for fetching annotation data
+    """Generate distribution-ready JSON file for fetching annotation data.
 
     Parameters
     ----------

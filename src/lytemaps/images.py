@@ -1,7 +1,5 @@
 # -*- coding: utf-8 -*-
-"""
-Functions for operating on images + surfaces
-"""
+"""Loading, construction and conversion of volume and surface images."""
 
 import gzip
 import os
@@ -20,8 +18,7 @@ PARCIGNORE = [
 
 
 def construct_surf_gii(vert, tri):
-    """
-    Constructs surface gifti image from `vert` and `tri`
+    """Construct surface gifti image from `vert` and `tri`.
 
     Parameters
     ----------
@@ -48,8 +45,7 @@ def construct_surf_gii(vert, tri):
 
 def construct_shape_gii(data, names=None, intent='NIFTI_INTENT_SHAPE',
                         labels=None):
-    """
-    Constructs shape gifti image from `data`
+    """Construct shape gifti image from `data`.
 
     Parameters
     ----------
@@ -95,8 +91,7 @@ def construct_shape_gii(data, names=None, intent='NIFTI_INTENT_SHAPE',
 
 
 def fix_coordsys(fn, val=3):
-    """
-    Sets {xform,data}space of coordsys for GIFTI image `fn` to `val`
+    """Set {xform,data}space of coordsys for GIFTI image `fn` to `val`.
 
     Parameters
     ----------
@@ -118,9 +113,7 @@ def fix_coordsys(fn, val=3):
 
 
 def load_nifti(img):
-    """
-    Loads nifti file `img`. If `img` is already a loaded (i.e. is a
-    nib.Nifti1Image object), it is returned as-is.
+    """Load the NIfTI file `img`, or return a ``nib.Nifti1Image`` as is.
 
     Parameters
     ----------
@@ -146,8 +139,7 @@ def load_nifti(img):
 
 
 def load_gifti(img):
-    """
-    Loads gifti file `img`
+    """Load gifti file `img`.
 
     Will try to gunzip `img` if gzip is detected, and will pass pre-loaded
     GiftiImage object
@@ -182,9 +174,7 @@ def load_gifti(img):
 
 
 def load_data(data):
-    """
-    Small utility function to load and stack `data` images (gifti / nifti) into
-    numpy arrays.
+    """Load `data` images (GIFTI or NIfTI) and stack them into an array.
 
     Parameters
     ----------
@@ -231,8 +221,7 @@ def load_data(data):
 
 
 def obj_to_gifti(obj, fn=None):
-    """
-    Converts CIVET `obj` surface file to GIFTI format
+    """Convert CIVET `obj` surface file to GIFTI format.
 
     Parameters
     ----------
@@ -262,8 +251,7 @@ def obj_to_gifti(obj, fn=None):
 
 
 def fssurf_to_gifti(surf, fn=None):
-    """
-    Converts FreeSurfer `surf` surface file to GIFTI format
+    """Convert FreeSurfer `surf` surface file to GIFTI format.
 
     Parameters
     ----------
@@ -289,8 +277,7 @@ def fssurf_to_gifti(surf, fn=None):
 
 
 def fsmorph_to_gifti(morph, fn=None, modifier=None):
-    """
-    Converts FreeSurfer `morph` data file to GIFTI format
+    """Convert FreeSurfer `morph` data file to GIFTI format.
 
     Parameters
     ----------
@@ -321,8 +308,7 @@ def fsmorph_to_gifti(morph, fn=None, modifier=None):
 
 
 def interp_surface(data, src, trg, method='nearest'):
-    """
-    Interpolate `data` on `src` surface to `trg` surface
+    """Interpolate `data` on `src` surface to `trg` surface.
 
     Parameters
     ----------
@@ -355,8 +341,7 @@ def interp_surface(data, src, trg, method='nearest'):
 
 
 def vertex_areas(surface):
-    """
-    Calculates vertex areas from `surface` file
+    """Calculate vertex areas from `surface` file.
 
     Vertex area is calculated as the sum of 1/3 the area of each triangle in
     which the vertex participates
@@ -383,8 +368,7 @@ def vertex_areas(surface):
 
 
 def average_surfaces(*surfs):
-    """
-    Generates average surface from input `surfs`
+    """Generate average surface from input `surfs`.
 
     Parameters
     ----------
@@ -414,8 +398,7 @@ def average_surfaces(*surfs):
 
 
 def _relabel(labels, minval=0, bgval=None):
-    """
-    Relabels `labels` so that they're consecutive
+    """Relabel `labels` to consecutive integers.
 
     Parameters
     ----------
@@ -441,8 +424,7 @@ def _relabel(labels, minval=0, bgval=None):
 
 
 def relabel_gifti(parcellation, background=None, offset=None):
-    """
-    Updates GIFTI images so label IDs are consecutive across hemispheres
+    """Update GIFTI images so label IDs are consecutive across hemispheres.
 
     Parameters
     ----------
@@ -511,8 +493,7 @@ def relabel_gifti(parcellation, background=None, offset=None):
 
 
 def annot_to_gifti(parcellation, background=None):
-    """
-    Converts FreeSurfer-style annotation `parcellation` files to GIFTI images
+    """Convert FreeSurfer annotation files `parcellation` to GIFTI images.
 
     Parameters
     ----------
@@ -552,8 +533,7 @@ def annot_to_gifti(parcellation, background=None):
 
 
 def dlabel_to_gifti(parcellation):
-    """
-    Converts CIFTI dlabel file to GIFTI images
+    """Convert CIFTI dlabel file to GIFTI images.
 
     Parameters
     ----------
@@ -599,8 +579,7 @@ def dlabel_to_gifti(parcellation):
 
 
 def minc_to_nifti(img, fn=None):
-    """
-    Converts MINC `img` to NIfTI format (and re-orients to RAS)
+    """Convert MINC `img` to NIfTI format, reoriented to RAS.
 
     Parameters
     ----------

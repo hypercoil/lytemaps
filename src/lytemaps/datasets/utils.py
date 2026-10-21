@@ -1,7 +1,5 @@
 # -*- coding: utf-8 -*-
-"""
-Utilites for loading / creating datasets
-"""
+"""Helpers for locating and downloading datasets."""
 
 import hashlib
 import json
@@ -19,8 +17,7 @@ BASE_URL = 'https://files.osf.io/v1/resources/' # Not currently used
 
 
 def _osfify_urls(data: Any, return_restricted: bool = True) -> Any:
-    """
-    Formats `data` object with OSF API URL
+    """Format `data` object with OSF API URL.
 
     Parameters
     ----------
@@ -164,8 +161,7 @@ def get_dataset_info(
     name: str,
     return_restricted: bool = True,
 ) -> Union[Mapping, List[Mapping]]:
-    """
-    Returns information for requested dataset `name`
+    """Return information for requested dataset `name`.
 
     Parameters
     ----------
@@ -195,8 +191,7 @@ def get_dataset_info(
 
 
 def get_data_dir(data_dir: Optional[str] = None) -> str:
-    """
-    Gets path to neuromaps data directory
+    """Get path to neuromaps data directory.
 
     Parameters
     ----------
@@ -224,8 +219,7 @@ def get_data_dir(data_dir: Optional[str] = None) -> str:
 
 
 def _get_token(token: Optional[str] = None) -> Optional[str]:
-    """
-    Returns `token` if provided or set as environmental variable
+    """Return `token` if provided or set as environmental variable.
 
     Parameters
     ----------
@@ -248,8 +242,7 @@ def _get_token(token: Optional[str] = None) -> Optional[str]:
 
 
 def _get_session(token: Optional[str] = None) -> requests.Session:
-    """
-    Returns requests.Session with `token` auth in header if supplied
+    """Return requests.Session with `token` auth in header if supplied.
 
     Parameters
     ----------
@@ -274,10 +267,8 @@ def _get_session(token: Optional[str] = None) -> requests.Session:
 
 
 def _md5_sum_file(path: str) -> str:
-    """
-    Stolen from nilearn.
-    Calculates the MD5 sum of a file.
-    """
+    """Return the MD5 hex digest of the file at `path`."""
+    # from nilearn
     with open(path, 'rb') as f:
         m = hashlib.md5()
         while True:
@@ -289,9 +280,7 @@ def _md5_sum_file(path: str) -> str:
 
 
 class Bunch(dict):
-    """
-    Stolen from sklearn.utils.Bunch
-    """
+    """Dictionary whose keys are also attributes."""
 
     def __init__(self, **kwargs):
         super().__init__(kwargs)

@@ -1,7 +1,5 @@
 # -*- coding: utf-8 -*-
-"""
-Functions for fetching datasets (from the internet, if necessary)
-"""
+"""Fetchers for the neuromaps template atlases, downloaded if missing."""
 
 import os
 from collections import namedtuple
@@ -58,7 +56,7 @@ atlas : dict
 
 
 def _sanitize_atlas(atlas: str) -> str:
-    """ Checks for aliases of `atlas` and confirms valid input
+    """Resolve aliases of `atlas` and check that it is valid.
     """
     atlas = ALIAS.get(atlas, atlas)
     if atlas not in DENSITIES:
@@ -67,7 +65,7 @@ def _sanitize_atlas(atlas: str) -> str:
 
 
 def _bunch_outputs(keys: Any, values: Any, surface: bool = True) -> Bunch:
-    """ Groups `values` together (L/R) if `surface` and zips with `keys`
+    """Pair `values` by hemisphere if `surface`, and zip them with `keys`.
     """
     if surface:
         values = [SURFACE(*values[i:i + 2]) for i in range(0, len(values), 2)]
@@ -80,7 +78,7 @@ def _fetch_atlas(
     keys: Sequence[Any],
     verbose: int = 1,
 ) -> Bunch:
-    """ Helper function to get requested `atlas`
+    """Fetch the files of `atlas`.
     """
 
     atlas = _sanitize_atlas(atlas)

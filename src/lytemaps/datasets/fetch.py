@@ -401,9 +401,10 @@ def available_atlases(template: str | None = None) -> list[str]:
 
 
 def template_description(template: str) -> dict[str, Any]:
-    """Return the templateflow ``template_description.json``
-    metadata for ``template``. Raises if the template is not
-    in templateflow's index."""
+    """Return the templateflow ``template_description.json`` of `template`.
+
+    Raises if `template` is not in templateflow's index.
+    """
     return tf_backend.get_metadata(template)
 
 

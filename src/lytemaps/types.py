@@ -19,9 +19,11 @@ from pathlib import Path
 from typing import Any, Literal, Mapping, Optional
 
 Source = Literal["templateflow", "osf", "user"]
-"""Which backend produced this spec. ``"user"`` is reserved for
-specs the caller constructed directly (e.g., for a local file
-they want to feed into a lytemaps function)."""
+"""Backend that resolved a spec.
+
+``"user"`` marks a spec that the caller constructed, for example for a
+local file.
+"""
 
 
 @dataclass(frozen=True)
@@ -44,8 +46,7 @@ class Spec:
         return dict(self.metadata)
 
     def __fspath__(self) -> str:
-        """Make specs ``os.PathLike`` so they can be passed
-        directly to ``open()``, ``nib.load()``, etc."""
+        """Return the path, which makes a spec ``os.PathLike``."""
         return str(self.path)
 
 
@@ -189,8 +190,7 @@ class TransformSpec(Spec):
 def template_metadata_from_description(
     description: Mapping[str, Any],
 ) -> dict[str, Any]:
-    """Extract a lytemaps-friendly metadata mapping from a
-    templateflow ``template_description.json`` payload.
+    """Extract metadata from a templateflow ``template_description.json``.
 
     The descriptor keys we care about:
 

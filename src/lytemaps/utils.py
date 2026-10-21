@@ -1,7 +1,5 @@
 # -*- coding: utf-8 -*-
-"""
-Utility functions
-"""
+"""Utility functions."""
 
 import numbers
 import os
@@ -16,8 +14,7 @@ Tensor = Any # TODO: This should be the generic array type.
 
 
 def tmpname(suffix, prefix=None, directory=None):
-    """
-    Little helper function because :man_shrugging:
+    """Return a temporary filename with `suffix`.
 
     Parameters
     ----------
@@ -37,8 +34,7 @@ def tmpname(suffix, prefix=None, directory=None):
 
 
 def run(cmd, env=None, return_proc=False, quiet=False, **kwargs):
-    """
-    Runs `cmd` via shell subprocess with provided environment `env`
+    """Run `cmd` via shell subprocess with provided environment `env`.
 
     Parameters
     ----------
@@ -97,8 +93,7 @@ def run(cmd, env=None, return_proc=False, quiet=False, **kwargs):
 
 
 def check_fs_subjid(subject_id, subjects_dir=None):
-    """
-    Checks that `subject_id` exists in provided FreeSurfer `subjects_dir`
+    """Check that `subject_id` exists in provided FreeSurfer `subjects_dir`.
 
     Parameters
     ----------
@@ -144,8 +139,7 @@ def get_coor(
     mask: Optional[Tensor] = None,
     threshold: float = 0.0,
 ) -> Tuple[Tensor, Tensor]:
-    """
-    Get coordinates of voxels in `vol` above `threshold`
+    """Get coordinates of voxels in `vol` above `threshold`.
 
     Parameters
     ----------
@@ -168,8 +162,7 @@ def get_coor(
 
 
 def check_random_state(seed):
-    """
-    Stolen from sklearn.utils.validation
+    """Turn `seed` into a ``np.random.RandomState`` instance.
 
     Turn seed into a np.random.RandomState instance.
     Parameters
