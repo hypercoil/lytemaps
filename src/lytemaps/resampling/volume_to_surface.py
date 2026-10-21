@@ -33,16 +33,14 @@ _XFORM_CODE_TO_FRAME: dict[int, str] = {
 }
 
 
-# RAS-aligned-mm frame aliases. ``'RAS'`` is the generic label
-# (FreeSurfer native, scanner-RAS); ``'MNI'`` is the labelled-
-# template flavour (fsLR, MNI152*). They share the same axis
-# convention and metric units, so for the 95% case
-# (fsLR Surface + MNI152 NIfTI; FreeSurfer Surface + scanner-
-# RAS NIfTI) the affine between them is identity. Two surfaces
-# in different *MNI flavours* (MNI305 vs MNI152NLin6Asym)
-# would both be tagged ``'MNI'`` but actually need a 4x4 warp;
-# without a registration step we cannot disambiguate, so
-# explicit aliasing is correctness-on-the-honour-system here.
+# Frames in RAS+ millimetres. ``'RAS'`` is the generic label (FreeSurfer
+# native, scanner RAS); ``'MNI'`` labels a template space (fsLR, MNI152*).
+# Both share the axis convention and units: for an fsLR surface with an
+# MNI152 NIfTI, or a FreeSurfer surface with a scanner-RAS NIfTI, the
+# affine between them is the identity. Two MNI spaces (MNI305 and
+# MNI152NLin6Asym) are both tagged ``'MNI'`` but need a 4x4 transform
+# between them; without a registration step the two cannot be told apart,
+# and the caller is trusted to pass matching spaces.
 _RAS_LIKE = frozenset({"RAS", "MNI"})
 
 
@@ -51,15 +49,11 @@ def _infer_volume_frame(
 ) -> Optional[str]:
     """Read the NIfTI header's xform code → coord-frame label.
 
-    Prefers the ``sform`` (typically the higher-precedence
-    affine, set by registration steps); falls back to ``qform``
-    if sform is unset (code 0). Returns ``None`` when neither
-    affine is labelled -- the caller's explicit
-    ``volume_frame`` should win in that case.
+    The ``sform``, usually set by registration, takes precedence; the
+    ``qform`` is used when the sform code is 0. Return ``None`` when
+    neither affine is labelled.
 
-    Header reads are O(1) -- nibabel's ``get_sform(coded=True)``
-    / ``get_qform(coded=True)`` do not load image data, so this
-    fallback is cheap to run on every call.
+    Only the header is read; the image data are not loaded.
     """
     try:
         _, sform_code = volume.header.get_sform(coded=True)
@@ -233,10 +227,9 @@ def sample_volume_onto_surface(
             masked_data *= m
         volume = nib.Nifti1Image(masked_data, volume.affine, volume.header)
 
-    # nitransforms's ``apply`` can't handle 4-D volumes in the
-    # surface-reference path (it assertion-fails on
-    # squeezed-target shape), so loop over timepoints for the
-    # 4-D case.
+    # nitransforms's ``apply`` fails an assertion on the squeezed target
+    # shape for a 4-D volume with a surface reference; sample each
+    # timepoint separately.
     if len(volume.shape) == 4:
         n_t = volume.shape[3]
         rows = []

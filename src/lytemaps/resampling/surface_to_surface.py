@@ -217,12 +217,11 @@ def _fetch_sphere_pair(
     """
     from ..datasets import fetch_surface
 
-    # Same template: both spheres bare. Cross-template:
-    # templateflow's registered-sphere catalog is asymmetric
-    # (e.g. it ships ``tpl-fsLR_space-fsaverage`` but not
-    # ``tpl-fsaverage_space-fsLR``), so try both directions --
-    # first source-warped-to-target, then target-warped-to-
-    # source -- and use whichever pair is on disk.
+    # Same template: both spheres bare. Across templates, templateflow
+    # ships registered spheres for one direction only (for example
+    # ``tpl-fsLR_space-fsaverage`` but not ``tpl-fsaverage_space-fsLR``).
+    # Try source-warped-to-target, then target-warped-to-source, and use
+    # the first pair that is on disk.
     if src_template == trg_template:
         candidates = [(None, None)]
     else:

@@ -119,14 +119,14 @@ def get_shared_triangles(faces):
     """
 
     # first generate the list of edges for the provided faces and the
-    # index for which face the edge is from (which is just the index of the
-    # face repeated thrice, since each face generates three direct edges)
+    # index of the face of each edge (each face index repeated three times,
+    # one per direct edge of the face)
     edges = _get_edges(faces)
     edges_face = np.repeat(np.arange(len(faces)), 3)
 
-    # every edge appears twice in a watertight surface, so we'll first get the
-    # indices for each duplicate edge in `edges` (this should, assuming all
-    # goes well, have rows equal to len(edges) // 2)
+    # every edge appears twice in a watertight surface; find the indices of
+    # each duplicated edge in `edges` (len(edges) // 2 rows for a watertight
+    # surface)
     order = np.lexsort(edges.T[::-1])
     edges_sorted = edges[order]
     dupe = np.any(edges_sorted[1:] != edges_sorted[:-1], axis=1)
@@ -238,11 +238,11 @@ def get_indirect_edges(vertices, faces):
     norms = np.linalg.norm(vertices[indirect_edges] - midpoints, axis=-1)
     weights = np.sum(norms, axis=-1)
 
-    # NOTE: weights won't be perfectly accurate for a small subset of triangle
-    # pairs where either triangle has angle >90 along the shared edge. in these
-    # the midpoint lies _outside_ the shared edge, so neighboring triangles
-    # would need to be taken into account. that said, this occurs in only a
-    # minority of cases and the difference tends to be in the ~0.001 mm range
+    # The weights are inexact for triangle pairs where either triangle has an
+    # angle above 90 degrees at the shared edge: the midpoint then lies
+    # outside the shared edge, and an exact weight would need the
+    # neighbouring triangles. Such pairs are a minority, and the error is
+    # about 0.001 mm.
     return indirect_edges, weights
 
 

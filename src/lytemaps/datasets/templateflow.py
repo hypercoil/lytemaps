@@ -103,12 +103,10 @@ def to_templateflow_kwargs(query: Mapping[str, Any]) -> dict[str, Any]:
     Lytemaps entities templateflow doesn't index
     (``source``, ``tags``) are dropped.
 
-    Transform queries: templateflow xfm files don't carry a
-    ``to-`` entity in their filenames (the target template is
-    implicit via the directory ``tpl-<target>/``). When both
-    ``template`` and ``to_template`` are present, this function
-    drops ``to_template`` since the templateflow index has no
-    column to match it against.
+    The filenames of templateflow transforms encode no ``to-`` entity;
+    the target template is the directory ``tpl-<target>/``. When both
+    ``template`` and ``to_template`` are present, ``to_template`` is
+    dropped because templateflow cannot match on it.
 
     Parameters
     ----------
@@ -195,7 +193,7 @@ def fetch(query: Mapping[str, Any]) -> list[Path]:
     Raises
     ------
     FileNotFoundError
-        If templateflow's index has no match for the query.
+        If no lytemaps entity of ``query`` is indexed by templateflow.
     """
     tf_kwargs = to_templateflow_kwargs(query)
     if not tf_kwargs:

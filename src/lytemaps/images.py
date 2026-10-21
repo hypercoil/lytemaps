@@ -166,7 +166,7 @@ def load_gifti(img):
     try:
         img = nib.load(img)
     except (ImageFileError, TypeError) as err:
-        # it's gzipped, so read the gzip and pipe it in
+        # nibabel cannot load a gzipped GIFTI; decompress it first
         if isinstance(err, ImageFileError) and str(err).endswith('.gii.gz"'):
             with gzip.GzipFile(img) as gz:
                 img = nib.GiftiImage.from_bytes(gz.read())

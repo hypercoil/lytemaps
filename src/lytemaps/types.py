@@ -26,16 +26,10 @@ they want to feed into a lytemaps function)."""
 
 @dataclass(frozen=True)
 class Spec:
-    """Base class for typed fetch results.
+    """Base class of typed fetch results.
 
-    Every concrete subclass carries:
-
-    - ``path`` -- the filesystem path to the resource
-    - ``source`` -- which backend resolved the query
-    - ``citation`` -- optional tuple of citation strings
-    - ``metadata`` -- optional free-form metadata mapping
-
-    Plus per-subclass canonical entity fields (see below).
+    Every subclass has the fields of :class:`Spec` and adds the entity
+    fields of its kind of resource.
     """
 
     path: Path
@@ -57,10 +51,7 @@ class Spec:
 
 @dataclass(frozen=True)
 class TemplateSpec(Spec):
-    """A resource fetched from the template/atlas backbone.
-
-    Carries the canonical entity tuple for a templateflow- or
-    OSF-resolved template file (volume, surface, mask, etc.).
+    """Template file (volume, surface, mask, ...) with its entities.
 
     Attributes
     ----------
