@@ -1,11 +1,7 @@
-"""Volume-to-surface sampling.
+"""Sampling of a NIfTI volume at the vertices of a cortical mesh.
 
-Reads a NIfTI image and samples its voxel values at the vertex
-positions of a cortical mesh, producing a 1-D (or higher)
-per-vertex array. Wraps :mod:`nitransforms` for the actual
-interpolation -- see :mod:`._nitransforms` for the adapter.
-
-The public entry point is :func:`sample_volume_onto_surface`.
+:func:`sample_volume_onto_surface` interpolates the voxel values at the
+vertex positions with nitransforms.
 """
 from __future__ import annotations
 
@@ -75,9 +71,8 @@ def _frames_compatible(
 ) -> bool:
     """Return True if no frame translation is needed.
 
-    ``None`` on either side means "trust the caller." When both
-    are known, they're compatible if equal *or* both fall in
-    ``_RAS_LIKE``.
+    A frame of ``None`` is compatible with any frame. Two known frames are
+    compatible if they are equal or both RAS-like (``'RAS'``, ``'MNI'``).
     """
     if volume_frame is None or surface_frame is None:
         return True
@@ -101,62 +96,68 @@ def sample_volume_onto_surface(
 ) -> np.ndarray:
     """Sample a NIfTI volume at the vertices of a cortical surface.
 
+    Vertex positions are taken as RAS+ world coordinates in millimetres in
+    the frame of `volume`: the volume is sampled through its affine, with
+    no transform between frames.
+
     Parameters
     ----------
     volume
-        The volumetric image. Paths are coerced via :func:`nib.load`.
-        3-D volumes return shape ``(N,)``; 4-D volumes return
-        ``(T, N)`` -- one row per timepoint along the volume's
-        4th axis.
+        Volume, or a path to one. A 3-D volume gives one value per vertex;
+        a 4-D volume gives one row per timepoint.
     vertices
-        ``(N, 3)`` array of vertex positions in
-        ``surface_frame`` (or whatever frame the caller intends
-        when ``surface_frame=None``).
+        Vertex positions, ``(N, 3)``.
     faces
-        ``(M, 3)`` integer face indices. Required by the
-        underlying :class:`nitransforms.surface.SurfaceMesh`
-        constructor (not used for sampling, but the mesh API
-        demands them).
-    method : {'nearest', 'linear'}
-        Interpolation kernel -- ``'nearest'`` for label volumes,
-        ``'linear'`` (trilinear) for continuous values.
+        Triangle vertex indices, ``(M, 3)``. They are required to build the
+        nitransforms mesh and do not affect the samples.
+    method
+        ``'nearest'`` for label volumes, ``'linear'`` (trilinear) for
+        continuous values.
     volume_frame, surface_frame
-        Coordinate-frame labels. ``surface_frame=None`` means
-        "trust the caller." ``volume_frame=None`` triggers an
-        automatic fallback that reads the NIfTI's ``sform_code``
-        (or ``qform_code`` if sform is unset) and maps it via
-        :data:`_XFORM_CODE_TO_FRAME` -- header reads are O(1)
-        and don't materialise the image data. When both labels
-        resolve and they're incompatible (and not both in the
-        RAS-like alias set ``{'RAS', 'MNI'}``), this raises
-        :class:`NotImplementedError` -- cross-frame affine
-        composition isn't yet implemented; the caller should
-        re-frame the surface vertices into the volume's frame
-        first. Disable the check with ``check_frames=False``.
+        Coordinate-frame labels, such as ``'RAS'`` or ``'MNI'``. A
+        `surface_frame` of ``None`` is compatible with any frame. A
+        `volume_frame` of ``None`` is read from the NIfTI header: the
+        ``sform_code``, or the ``qform_code`` if the sform code is 0
+        (``1`` maps to ``'scanner'``; ``2`` aligned and ``5`` other
+        template to ``'RAS'``; ``3`` Talairach and ``4`` MNI152 to
+        ``'MNI'``; ``0`` to ``None``).
+        Two known frames are compatible if they are equal or both in
+        ``{'RAS', 'MNI'}``.
     fill_value
-        Returned for vertices that fall outside the volume's
-        bounding box (passed through to nitransforms's ``cval``).
-        Default ``0.0``.
+        Value of vertices outside the bounding box of the volume.
     mask
-        Boolean (or 0/1) mask with the volume's spatial shape;
-        ``True`` (or non-zero) voxels are kept, ``False``
-        voxels are zeroed before sampling. Cheap pre-filter for
-        e.g. "skull-stripped data only."
+        Mask with the spatial shape of `volume`; voxels where `mask` is
+        false or zero are set to zero before sampling.
     threshold
-        Convenience alternative to ``mask`` -- voxels with
-        absolute value ``<= threshold`` are zeroed before
-        sampling. If both ``mask`` and ``threshold`` are
-        supplied, ``mask`` wins and ``threshold`` is ignored.
+        Voxels with absolute value ``<= threshold`` are set to zero before
+        sampling. For a 4-D volume the mask is computed from the first
+        timepoint. Ignored if `mask` is given.
     check_frames
-        Whether to enforce frame compatibility. Default
-        ``True``; set to ``False`` for legacy callers that
-        manage frames externally.
+        If False, frame compatibility is not checked.
 
     Returns
     -------
     np.ndarray
-        Shape ``(N,)`` for 3-D inputs, ``(T, N)`` for 4-D
-        time-series inputs.
+        Samples, ``(N,)`` for a 3-D volume and ``(T, N)`` for a 4-D one.
+
+    Raises
+    ------
+    ValueError
+        If `method` is not ``'nearest'`` or ``'linear'``, if `vertices`
+        or `faces` is not of shape ``(*, 3)``, or if `mask` does not
+        match the spatial shape of `volume`.
+    TypeError
+        If `volume` is not a ``Nifti1Image`` or a path.
+    NotImplementedError
+        If `check_frames` and the frames are incompatible. Transform the
+        vertices into the frame of the volume first.
+
+    Warns
+    -----
+    UserWarning
+        If the centroid of `vertices` lies outside the bounding box of the
+        volume enlarged by half its size on each axis, which indicates
+        mismatched frames or units.
 
     Examples
     --------
@@ -251,14 +252,11 @@ def sample_volume_onto_surface(
 def _sanity_check_frames(
     volume: nib.Nifti1Image, vertices: np.ndarray,
 ) -> None:
-    """Warn if the surface centroid is implausibly far from the volume.
+    """Warn if the surface centroid is far outside the volume.
 
-    A loose seatbelt: if a caller passes vertices in metres into
-    a volume whose affine is in millimetres (or vice versa), or
-    samples a non-MNI surface against an MNI volume, the
-    centroid will sit miles outside the volume's bounding box.
-    This won't catch *every* frame mismatch but the gross ones
-    are easy.
+    The check catches gross frame mismatches only: vertices in metres
+    against an affine in millimetres, or a non-MNI surface against an MNI
+    volume.
     """
     centroid = vertices.mean(axis=0)
     # Volume bbox in world coordinates.

@@ -1,16 +1,14 @@
-"""TemplateFlow adapter for lytemaps queries.
+"""TemplateFlow backend of the unified fetcher.
 
-This module is the *only* place lytemaps touches the
-``templateflow.api`` surface. It translates canonical lytemaps
-entity queries (via :mod:`lytemaps.entities`) into templateflow's
-keyword surface, runs the query against templateflow's offline
-skel (for existence checks) or its S3 backend (for actual
-downloads), and reshapes the result into a uniform list-of-Paths.
+Canonical queries (:mod:`lytemaps.entities`) are translated into
+templateflow keyword arguments. The templateflow client ships a skeleton
+of zero-byte placeholder files:
 
-The templateflow client itself ships a zero-byte skel that lets
-us answer "does templateflow have this resource?" without
-network traffic; ``try_match`` exploits that. Only ``fetch``
-triggers real downloads.
+- :func:`try_match` matches a query against the skeleton, offline.
+- :func:`fetch` downloads the matching files from templateflow's S3 store
+  and returns their paths.
+
+All access to ``templateflow.api`` in lytemaps goes through this module.
 """
 from __future__ import annotations
 
@@ -21,21 +19,13 @@ from typing import Any, Mapping
 
 @dataclass(frozen=True)
 class MatchResult:
-    """The result of asking the backend "do you have this?".
-
-    Attributes
-    ----------
-    found
-        True if at least one file in templateflow's skel matches
-        the query.
-    paths
-        The matching paths, drawn from the skel. These are
-        always real paths on disk (the skel makes them zero-byte
-        placeholders until ``fetch`` triggers the real download).
-    """
+    """Result of an offline match of a query against templateflow."""
 
     found: bool = False
+    """True if at least one file of templateflow's skeleton matches."""
     paths: tuple[Path, ...] = field(default_factory=tuple)
+    """Matching paths on disk; zero-byte placeholders until :func:`fetch`
+    downloads them."""
 
 
 # ---------------------------------------------------------------------------

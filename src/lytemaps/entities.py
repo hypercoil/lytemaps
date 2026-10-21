@@ -46,18 +46,17 @@ treats ``space=`` and ``template=`` as *both* meaningful and
 distinct (e.g., a Schaefer file under ``tpl-fsLR`` with
 ``space-MNI152NLin6Asym`` recording the resampling target).
 
-To disambiguate, ``normalise`` and ``validate_query`` take a
-``context=`` argument:
+:func:`normalise` takes a ``context`` argument, and :func:`validate_query`
+the corresponding ``fetch_type``:
 
-- ``context='template'`` (default) -- ``space=`` is rewritten to
-  ``template=``. This is the templateflow-flavoured default.
-- ``context='annotation'`` -- ``space=`` stays as a separate
-  canonical entity.
-- ``context='atlas'`` -- same as ``'template'`` (atlases live
-  inside templates).
-- ``context='transform'`` -- ``space=`` stays as-is (it can
-  denote either the source or target space depending on the
-  containing call).
+- ``'template'`` (the default) and ``'atlas'``: ``space`` is rewritten to
+  ``template``.
+- ``'surface'``: ``space`` is a canonical entity of its own, selecting a
+  registered sphere (``space='fsLR'``) or, with ``space=None``, the
+  template-native one.
+- ``'annotation'``: ``space`` is a canonical entity of its own.
+- ``'transform'``: ``space`` is kept; it can denote the source or the
+  target space, depending on the call.
 
 The contextual map is :data:`CONTEXT_ALIASES`.
 """
