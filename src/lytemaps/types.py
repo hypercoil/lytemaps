@@ -1,16 +1,13 @@
-"""Typed result objects for lytemaps queries.
+"""Typed results of lytemaps fetches.
 
-A lytemaps fetch returns either a bare ``pathlib.Path`` (the
-default, matching templateflow and neuromaps's existing
-contracts) or -- when the caller passes ``as_spec=True`` -- a
-typed :class:`Spec` subclass carrying the entity tuple, the
-filesystem path, the backend that satisfied the query, and
-optional citation/metadata hints.
+A fetch returns a ``pathlib.Path`` by default, as templateflow and
+neuromaps do. With ``as_spec=True`` it returns a :class:`Spec` subclass
+with the path, the entities of the file, the backend that resolved the
+query, and optional citations and metadata.
 
-Specs are frozen dataclasses; the path field gives the concrete
-``pathlib.Path``. Specs are deliberately not subclasses of
-``Path`` -- that would tempt accidental string-coercion and hide
-the metadata.
+Specs are frozen dataclasses and implement ``os.PathLike``. They are not
+subclasses of ``Path``, so that string coercion cannot drop the metadata
+unnoticed.
 """
 from __future__ import annotations
 
@@ -35,14 +32,19 @@ class Spec:
     """
 
     path: Path
+    """Path of the file."""
     source: Source
+    """Backend that resolved the query."""
     citation: tuple[str, ...] = ()
-    # Stored as a tuple-of-pairs so Spec stays hashable.
+    """Citations of the resource (DOIs or URLs)."""
     metadata: tuple[tuple[str, Any], ...] = ()
+    """Further metadata as ``(key, value)`` pairs; see
+    :attr:`metadata_dict`."""
+    # A tuple of pairs rather than a dict keeps Spec hashable.
 
     @property
     def metadata_dict(self) -> Mapping[str, Any]:
-        """Return the metadata as a fresh dict view."""
+        """A new dict of :attr:`metadata`."""
         return dict(self.metadata)
 
     def __fspath__(self) -> str:
@@ -52,134 +54,90 @@ class Spec:
 
 @dataclass(frozen=True)
 class TemplateSpec(Spec):
-    """Template file (volume, surface, mask, ...) with its entities.
-
-    Attributes
-    ----------
-    template
-        The template ID (``"fsLR"``, ``"MNI152NLin2009cAsym"``).
-    suffix
-        The file suffix (``"T1w"``, ``"midthickness"``).
-    hemi
-        Hemisphere code (``"L"``/``"R"``), if surface.
-    density
-        Surface vertex density (``"32k"``, ``"164k"``).
-    resolution
-        Volume voxel size in mm.
-    desc
-        Free-form descriptor.
-    cohort
-        Developmental cohort index.
-    extension
-        File extension including the leading dot.
-    """
+    """Template file (volume, surface, mask, ...) with its entities."""
 
     template: str = ""
+    """Template identifier (``"fsLR"``, ``"MNI152NLin2009cAsym"``)."""
     suffix: Optional[str] = None
+    """File suffix (``"T1w"``, ``"midthickness"``)."""
     hemi: Optional[str] = None
+    """Hemisphere of a surface file, ``"L"`` or ``"R"``."""
     density: Optional[str] = None
+    """Vertex density of a surface file (``"32k"``, ``"164k"``)."""
     resolution: Optional[int] = None
+    """Voxel size of a volume file, in mm."""
     desc: Optional[str] = None
+    """Free-form descriptor."""
     cohort: Optional[int] = None
+    """Developmental cohort index."""
     extension: Optional[str] = None
+    """File extension, including the leading dot."""
 
 
 @dataclass(frozen=True)
 class SurfaceSpec(TemplateSpec):
-    """A surface-mesh resource (typically ``.surf.gii``).
-
-    The defaults reflect the canonical "render this" surface:
-    suffix ``midthickness``, extension ``.surf.gii``.
-    """
+    """Surface mesh file, by default a midthickness ``.surf.gii``."""
 
     suffix: str = "midthickness"
+    """File suffix (``"midthickness"``, ``"pial"``, ``"sphere"``, ...)."""
     extension: str = ".surf.gii"
+    """File extension, including the leading dot."""
 
 
 @dataclass(frozen=True)
 class AtlasSpec(TemplateSpec):
-    """A parcellation/atlas resource attached to a template.
-
-    Attributes
-    ----------
-    atlas
-        The atlas name (``"Schaefer2018"``, ``"HCP"``, ...).
-    scale
-        Scale parameter for atlases that ship at multiple
-        resolutions (Schaefer, Lausanne).
-    segmentation
-        Variant identifier (``"7n"``, ``"17n"``, ``"aparc"``).
-    label
-        Single-label / tissue extractor.
-    """
+    """Parcellation file attached to a template."""
 
     atlas: str = ""
+    """Atlas name (``"Schaefer2018"``, ``"HCP"``, ...)."""
     scale: Optional[int] = None
+    """Scale of an atlas published at several resolutions (Schaefer,
+    Lausanne)."""
     segmentation: Optional[str] = None
+    """Atlas variant (``"7n"``, ``"17n"``, ``"aparc"``)."""
     label: Optional[str] = None
+    """Single label or tissue class."""
 
 
 @dataclass(frozen=True)
 class AnnotationSpec(Spec):
-    """A neuromaps annotation (per-vertex or per-voxel brain map).
+    """neuromaps annotation: a per-vertex or per-voxel brain map.
 
-    Annotations live on OSF and are *not* templateflow content
-    today. The canonical identity tuple is
-    ``(source, desc, space, den_or_res, hemi)``.
-
-    Attributes
-    ----------
-    source
-        Provenance -- the toolbox or author+year (``"abagen"``,
-        ``"hcps1200"``, ``"neurosynth"``).
-    desc
-        Feature within source (``"genepc1"``, ``"thickness"``).
-    space
-        The template the annotation lives in (``"fsLR"``,
-        ``"MNI152"``).
-    density
-        Surface density if ``space`` is a surface.
-    resolution
-        Volume resolution if ``space`` is volumetric.
-    hemi
-        Hemisphere if the annotation is surface-and-split.
-    tags
-        Annotation tags (modality, system, frequency band, ...).
+    Annotations are hosted on OSF, not on templateflow. An annotation is
+    identified by ``(source, desc, space, density or resolution, hemi)``.
     """
 
     source: str = ""
+    """Provenance: a toolbox or an author and year (``"abagen"``,
+    ``"hcps1200"``, ``"neurosynth"``)."""
     desc: str = ""
+    """Feature within the source (``"genepc1"``, ``"thickness"``)."""
     space: str = ""
+    """Template of the annotation (``"fsLR"``, ``"MNI152"``)."""
     density: Optional[str] = None
+    """Vertex density, if `space` is a surface."""
     resolution: Optional[int] = None
+    """Voxel resolution, if `space` is volumetric."""
     hemi: Optional[str] = None
+    """Hemisphere of a surface annotation stored per hemisphere."""
     tags: tuple[str, ...] = ()
+    """Annotation tags (modality, system, frequency band, ...)."""
 
 
 @dataclass(frozen=True)
 class TransformSpec(Spec):
-    """A transform file (volumetric warp, surface deformation).
-
-    Attributes
-    ----------
-    from_template
-        Source template ID.
-    to_template
-        Target template ID.
-    mode
-        ``"image"`` or ``"points"`` -- what the transform applies
-        to.
-    suffix
-        Always ``"xfm"`` for templateflow transform files.
-    extension
-        File extension (``".h5"``, ``".mat"``, ``".txt"``).
-    """
+    """Transform file (volumetric warp, surface deformation)."""
 
     from_template: str = ""
+    """Source template identifier."""
     to_template: str = ""
+    """Target template identifier."""
     mode: str = "image"
+    """What the transform applies to, ``"image"`` or ``"points"``."""
     suffix: str = "xfm"
+    """File suffix; ``"xfm"`` for templateflow transforms."""
     extension: Optional[str] = None
+    """File extension (``".h5"``, ``".mat"``, ``".txt"``)."""
 
 
 # ---------------------------------------------------------------------------
