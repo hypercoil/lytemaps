@@ -1,23 +1,19 @@
-"""Surface-to-surface metric resampling.
+"""Resampling of per-vertex metrics between registered spherical surfaces.
 
-Resamples a per-vertex metric from one cortical surface onto
-another via spherical correspondence. Wraps
-:class:`nitransforms.surface.SurfaceResampler` -- see
-:mod:`._nitransforms`.
+:func:`resample_surface_metric` interpolates a metric barycentrically from
+one sphere to another with ``nitransforms.surface.SurfaceResampler``. The
+two spheres must be registered: spherical surfaces in the same coordinate
+convention. :func:`resample_metric_between` fetches such spheres from
+templateflow:
 
-The kernel expects **registered spheres**: ``src_sphere`` and
-``trg_sphere`` must be spherical projections that share the
-same coordinate convention. Within-template cross-density
-(fsLR-32k -> fsLR-164k) uses the bare
-``tpl-X_hemi-Y_den-Z_sphere.surf.gii`` from templateflow.
-Cross-template (fsaverage -> fsLR) uses the registered
-``tpl-fsaverage_space-fsLR_hemi-Y_den-Z_sphere.surf.gii``
-counterparts.
+- within a template (fsLR 32k to fsLR 164k), the template's spheres at
+  the two densities;
+- across templates (fsaverage to fsLR), a template-native sphere and a
+  sphere of the other template registered to it
+  (``tpl-fsaverage_space-fsLR_..._sphere.surf.gii``).
 
-Inputs are primitive types -- ``(vertices, faces)`` tuples,
-:class:`nibabel.GiftiImage`, or paths -- so lytemaps stays a
-leaf in the package graph. Surface-typed sugar layers (e.g.
-``hyve_neuro.resample_surface``) live downstream.
+Surfaces are given as ``(vertices, faces)`` tuples, ``nib.GiftiImage``
+objects or paths, and the module depends on no other federation package.
 """
 from __future__ import annotations
 
@@ -39,11 +35,7 @@ SphereInput = Union[
 
 
 def _coerce_sphere(sphere: SphereInput) -> SurfaceLike:
-    """Load a sphere path; pass everything else through.
-
-    The adapter handles the array / GiftiImage / SurfaceMesh
-    coercion downstream; we only need to handle paths here.
-    """
+    """Load a sphere given as a path; return any other input unchanged."""
     if isinstance(sphere, (str, Path, os.PathLike)):
         return nib.load(str(sphere))
     return sphere
@@ -57,36 +49,35 @@ def resample_surface_metric(
     method: Literal["barycentric"] = "barycentric",
     normalize: Literal["element", "sum", "none"] = "element",
 ) -> np.ndarray:
-    """Resample ``metric`` from ``src_sphere`` to ``trg_sphere``.
+    """Resample `metric` from `src_sphere` to `trg_sphere`.
 
     Parameters
     ----------
     metric
-        Source per-vertex metric of shape ``(..., n_src)``. The
-        last axis is the vertex axis; leading axes are
-        preserved (so a ``(T, n_src)`` time-series resamples to
-        ``(T, n_trg)``, and a ``(n_src, 4)`` RGBA palette to
-        ``(n_trg, 4)`` -- note the axis swap on the user's side
-        for the latter case).
-    src_sphere, trg_sphere : (vertices, faces) | GiftiImage | path
-        The two spherical surfaces between which the metric is
-        resampled. Must share a registration; see module
-        docstring.
-    method : {'barycentric'}
-        Interpolation kernel. nitransforms 25.x ships only
-        ``'barycentric'`` for surface resampling.
-    normalize : {'element', 'sum', 'none'}
-        nitransforms's normalisation strategy on the resample
-        matrix. Default ``'element'`` -- per-vertex output
-        magnitude is comparable to per-vertex input magnitude
-        (the right choice for scalars, z-stats, RGBA palettes).
-        ``'sum'`` preserves total integral (right for label /
-        count maps). ``'none'`` skips normalisation.
+        Per-vertex metric, ``(..., n_src)``: the last axis is the vertex axis,
+        and leading axes are kept, so that ``(T, n_src)`` resamples to
+        ``(T, n_trg)``. An ``(n_src, 4)`` array of RGBA values must be
+        transposed first.
+    src_sphere, trg_sphere
+        Registered spheres: ``(vertices, faces)``, ``nib.GiftiImage`` or path.
+    method
+        Interpolation; ``'barycentric'``, the only method nitransforms
+        implements for surfaces.
+    normalize
+        Normalisation of the nitransforms resampling matrix: ``'element'``
+        keeps per-vertex magnitudes, for scalar maps, statistics and RGBA
+        values; ``'sum'`` preserves the total, for count maps; ``'none'``
+        applies no normalisation.
 
     Returns
     -------
     np.ndarray
-        Resampled metric, shape ``(..., n_trg)``.
+        Resampled metric, ``(..., n_trg)``.
+
+    Raises
+    ------
+    ValueError
+        If `method` is not ``'barycentric'``.
     """
     if method != "barycentric":
         raise ValueError(
@@ -114,52 +105,53 @@ def resample_metric_between(
     data_dir: Optional[Union[str, os.PathLike]] = None,
     verbose: int = 0,
 ) -> np.ndarray:
-    """Resample ``metric`` between two templateflow-resolvable surfaces.
+    """Resample `metric` between two template surfaces from templateflow.
 
-    Convenience layer over :func:`resample_surface_metric` that
-    fetches the appropriate spheres via :func:`lytemaps.datasets.fetch_surface`.
+    The spheres are fetched with :func:`lytemaps.datasets.fetch_surface`:
 
-    Two paths:
-
-    - **Same template, different densities** (e.g. fsLR-32k ->
-      fsLR-164k). Bare spheres are fetched at both densities;
-      since they share the same registration convention,
-      barycentric interpolation between them is direct.
-
-    - **Different templates** (e.g. fsaverage -> fsLR). The
-      *source* sphere is fetched in the target's space via the
-      registered counterpart (``tpl-fsaverage_space-fsLR_
-      hemi-L_den-Z_sphere.surf.gii``). The target sphere is
-      bare. This puts both spheres in the target's coordinate
-      convention, where barycentric interpolation is meaningful.
+    - within a template, the template's spheres at the two densities;
+    - across templates, the source sphere registered to the target template
+      with the target's own sphere, or, where templateflow ships only the
+      reverse, the source's own sphere with the target sphere registered to
+      the source template.
 
     Parameters
     ----------
     metric
-        Source per-vertex metric, shape ``(..., n_src)``.
-    src_template, trg_template
-        Template IDs (``'fsLR'``, ``'fsaverage'``, ...).
-    src_density, trg_density
-        Vertex densities (``'32k'``, ``'164k'``, ...) -- must match
-        the templates' published densities.
+        Per-vertex metric, ``(..., n_src)``.
+    src_template
+        Source template (``'fsLR'``, ``'fsaverage'``, ...).
+    src_density
+        Source density (``'32k'``, ``'164k'``, ...), one published for
+        `src_template`.
+    trg_template
+        Target template.
+    trg_density
+        Target density, one published for `trg_template`.
     hemi
         ``'L'`` or ``'R'``.
-    method : {'barycentric'}
-        Interpolation kernel. nitransforms 25.x ships only
-        barycentric for surfaces.
-    normalize : {'element', 'sum', 'none'}
-        Per :func:`resample_surface_metric`. Default
-        ``'element'`` (correct for scalars / palettes).
+    method
+        Interpolation; ``'barycentric'``, the only method nitransforms
+        implements for surfaces.
+    normalize
+        As in :func:`resample_surface_metric`.
     data_dir
-        Templateflow cache override. Defaults to templateflow's
-        usual ``$TEMPLATEFLOW_HOME`` / ``~/.cache/templateflow``.
+        Cache directory. Currently unused by templateflow, which caches in
+        ``$TEMPLATEFLOW_HOME``.
     verbose
-        Templateflow fetch verbosity (default ``0`` -- silent).
+        Verbosity of the fetch.
 
     Returns
     -------
     np.ndarray
-        Resampled metric, shape ``(..., n_trg)``.
+        Resampled metric, ``(..., n_trg)``.
+
+    Raises
+    ------
+    FileNotFoundError
+        If templateflow ships no sphere pair for the two templates.
+    ValueError
+        If `method` is not ``'barycentric'``.
 
     Examples
     --------
@@ -205,15 +197,11 @@ def _fetch_sphere_pair(
     data_dir: Optional[Path] = None,
     verbose: int = 0,
 ) -> tuple[Path, Path]:
-    """Resolve the (src, trg) sphere pair via templateflow.
+    """Fetch the ``(src, trg)`` sphere pair from templateflow.
 
-    For same-template, fetches bare spheres at both densities.
-    For cross-template, templateflow's registered-sphere catalog
-    is **asymmetric** -- it ships e.g. ``tpl-fsLR_space-fsaverage``
-    but *not* ``tpl-fsaverage_space-fsLR``. We probe both
-    directions and use whichever pair is on disk: either
-    ``(bare src, target-in-src-space)`` or
-    ``(src-in-target-space, bare trg)``.
+    Within a template, both spheres are template-native. Across templates,
+    ``(src registered to trg, trg)`` is tried, then
+    ``(src, trg registered to src)``.
     """
     from ..datasets import fetch_surface
 
@@ -253,7 +241,7 @@ def _fetch_sphere_pair(
 
     raise FileNotFoundError(
         f"Templateflow has no registered sphere pair for "
-        f"{src_template} ↔ {trg_template}. Tried both "
+        f"{src_template} <-> {trg_template}. Tried both "
         f"directions; underlying errors: "
         f"{[type(e).__name__ + ': ' + str(e)[:100] for e in failures]}"
     )
@@ -262,7 +250,7 @@ def _fetch_sphere_pair(
 def _resolve_single_sphere(
     fetch_result: Union[Path, list[Path]],
 ) -> Path:
-    """Pick a single ``.surf.gii`` from a fetch_surface result."""
+    """Return the first ``.surf.gii`` path of a surface fetch result."""
     if isinstance(fetch_result, list):
         candidates = [
             p for p in fetch_result if str(p).endswith(".surf.gii")

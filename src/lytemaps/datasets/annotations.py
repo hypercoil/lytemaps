@@ -23,21 +23,21 @@ def _groupby_match(
     fnames: Sequence[str],
     return_single: bool = False,
 ) -> Mapping[Tuple[str, str, str, str], Union[str, List[str]]]:
-    """Group the files in `fnames` by (source, desc, space, res/den).
+    """Group the files in `fnames` by (source, desc, space, den or res).
 
     Parameters
     ----------
     fnames
-        Filenames to be grouped
+        Filenames to group.
     return_single
-        If there is only group of filenames return a list instead of a dict.
-        Default: False
+        If True and there is only one group, return the value of that group
+        instead of the dict.
 
     Returns
     -------
-    groups : dict-of-str
-        Where keys are tuple (source, desc, space, res/den) and values are
-        lists of filenames
+    dict
+        Maps each (source, desc, space, den or res) tuple to a filename, or to
+        a list of filenames if there are several.
     """
 
     out = defaultdict(list)
@@ -53,19 +53,24 @@ def _groupby_match(
 
 
 def _match_annot(info: Mapping, **kwargs) -> List[Mapping]:
-    """Match datasets in `info` to relevant keys.
+    """Select the annotations of `info` that match `kwargs`.
 
     Parameters
     ----------
     info
-        Information on annotations
-    kwargs : key-value pairs
-        Values of data in `info` on which to match
+        Annotation records.
+    **kwargs
+        Values to match, by key (``source``, ``desc``, ``space``, ``den``,
+        ``res``, ``hemi``, ``tags``, ``format``). A string matches equal
+        values, and ``'all'`` any value; a list matches any value in the
+        list, or for ``tags`` every value. ``den`` and ``res`` are matched
+        together: a record matches if the record's ``den`` or ``res`` is
+        among the values given for either.
 
     Returns
     -------
-    matched : list-of-dict
-        Annotations with specified values for keys
+    list of dict
+        The matching records.
     """
 
     # tags should always be a list
@@ -117,21 +122,20 @@ def available_annotations(
     format: Optional[Union[str, Sequence[str]]] = None,
     return_restricted: bool = False,
 ) -> List[str]:
-    """List datasets available via :func:`~.fetch_annotation`.
+    """List the annotations that :func:`fetch_annotation` can download.
 
     Parameters
     ----------
     source, desc, space, den, res, hemi, tags, format
-        Values on which to match annotations. If not specified annotations with
-        any value for the relevant key will be matched. Default: None
+        Values to match, as in :func:`fetch_annotation`.
     return_restricted
-        Whether to return restricted annotations. These will only be accesible
-        with a valid OSF token. Default: True
+        If True, include restricted annotations, which require an OSF token.
 
     Returns
     -------
-    datasets : list-of-str
-        List of available annotations
+    list of tuple
+        The matching annotations, as (source, desc, space, den or res)
+        tuples.
     """
 
     info = _match_annot(get_dataset_info('annotations', return_restricted),
@@ -143,19 +147,17 @@ def available_annotations(
 
 
 def available_tags(return_restricted: bool = False) -> List[str]:
-    """Return available tags for querying annotations.
+    """List the tags of the annotations, sorted.
 
     Parameters
     ----------
     return_restricted
-        Whether to return restricted annotations. These will only be accesible
-        with a valid OSF token. Default: True
-
+        If True, include the tags of restricted annotations.
 
     Returns
     -------
-    tags : list-of-str
-        Available tags
+    list of str
+        The tags.
     """
 
     tags = set()
@@ -179,31 +181,42 @@ def fetch_annotation(
     token: Optional[str] = None,
     verbose: int = 1,
 ) -> Mapping[Tuple[str, str, str, str], Union[str, List[str]]]:
-    """Download files for brain annotations matching requested variables.
+    """Download the brain annotations that match the given values.
 
     Parameters
     ----------
     source, desc, space, den, res, hemi, tags, format
-        Values on which to match annotations. If not specified annotations with
-        any value for the relevant key will be matched. Default: None
+        Values to match. A string matches equal values, and ``'all'`` any
+        value; a list matches any of its values, or for `tags` all of them. A
+        parameter left as None places no constraint. `den` and `res` are
+        matched together.
     return_single
-        If only one annotation is found matching input parameters return the
-        list of filepaths instead of the standard dictionary. Default: True
+        If True and only one annotation matches, return its file or files
+        instead of the dict.
     token
-        OSF personal access token for accessing restricted annotations. Will
-        also check the environmental variable 'NEUROMAPS_OSF_TOKEN' if not
-        provided; if that is not set no token will be provided and restricted
-        annotations will be inaccessible. Default: None
+        OSF personal access token. Currently unused: restricted annotations
+        cannot be fetched.
     verbose
-        Modifies verbosity of download, where higher numbers mean more updates.
-        Default: 1
+        Verbosity; above 1, the number of matching annotations is printed.
 
     Returns
     -------
-    data : dict
-        Dictionary of downloaded annotations where dictionary keys are tuples
-        (source, desc, space, den/res) and values are lists of corresponding
-        filenames
+    dict
+        Maps each (source, desc, space, den or res) tuple to the path of the
+        downloaded file, or to a list of paths for an annotation with one file
+        per hemisphere.
+
+    Raises
+    ------
+    ValueError
+        If every matching parameter is None.
+
+    Warns
+    -----
+    UserWarning
+        If an MNI152 map of ``beliveau2017`` or ``norgaard2021`` matches;
+        these are best used in fsaverage space, and the MNI152 maps for
+        subcortical data only.
     """
 
     # check input parameters to ensure we're fetching _something_

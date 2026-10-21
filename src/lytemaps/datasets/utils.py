@@ -17,20 +17,23 @@ BASE_URL = 'https://files.osf.io/v1/resources/' # Not currently used
 
 
 def _osfify_urls(data: Any, return_restricted: bool = True) -> Any:
-    """Format `data` object with OSF API URL.
+    """Expand the ``url`` entries of `data` into OSF API URLs, recursively.
+
+    A ``url`` given as ``[project, path]`` becomes an OSF storage URL. An
+    entry whose ``url`` is None is dropped, as is a restricted entry unless
+    `return_restricted`.
 
     Parameters
     ----------
     data
-        If dict with a `url` key, will format OSF_API with relevant values
+        Nested dicts and lists of dataset records.
     return_restricted
-        Whether to return restricted annotations. These will only be accesible
-        with a valid OSF token. Default: True
+        If True, keep restricted entries, which require an OSF token.
 
     Returns
     -------
-    data : object
-        Input data with all `url` dict keys formatted
+    Any
+        `data`, with the URLs expanded.
     """
 
     OSF_API = "https://files.osf.io/v1/resources/{}/providers/osfstorage/{}"
@@ -161,20 +164,25 @@ def get_dataset_info(
     name: str,
     return_restricted: bool = True,
 ) -> Union[Mapping, List[Mapping]]:
-    """Return information for requested dataset `name`.
+    """Return the records of the dataset `name` in the dataset index.
 
     Parameters
     ----------
     name
-        Name of dataset
+        Dataset name, a top-level key of the index (``'annotations'``, or an
+        atlas name).
     return_restricted
-        Whether to return restricted annotations. These will only be accesible
-        with a valid OSF token. Default: True
+        If True, include restricted entries, which require an OSF token.
 
     Returns
     -------
-    dataset : dict or list-of-dict
-        Information on requested data
+    dict or list of dict
+        The records of `name`, with OSF URLs expanded.
+
+    Raises
+    ------
+    KeyError
+        If `name` is not in the index.
     """
 
     fn = str(files('lytemaps').joinpath('datasets/data/osf.json'))
@@ -191,19 +199,18 @@ def get_dataset_info(
 
 
 def get_data_dir(data_dir: Optional[str] = None) -> str:
-    """Get path to neuromaps data directory.
+    """Return the neuromaps data directory, creating it if needed.
 
     Parameters
     ----------
     data_dir
-        Path to use as data directory. If not specified, will check for
-        environmental variable 'NEUROMAPS_DATA'; if that is not set, will
-        use `~/neuromaps-data` instead. Default: None
+        Data directory. If None, ``$NEUROMAPS_DATA``, or the ``neuromaps``
+        directory of the user cache (:func:`pooch.os_cache`) if that is unset.
 
     Returns
     -------
-    data_dir : str
-        Path to use as data directory
+    str
+        Path to the data directory, with ``~`` expanded.
     """
 
     if data_dir is None:
@@ -219,21 +226,7 @@ def get_data_dir(data_dir: Optional[str] = None) -> str:
 
 
 def _get_token(token: Optional[str] = None) -> Optional[str]:
-    """Return `token` if provided or set as environmental variable.
-
-    Parameters
-    ----------
-    token
-        OSF personal access token for accessing restricted annotations. Will
-        also check the environmental variable 'NEUROMAPS_OSF_TOKEN' if not
-        provided; if that is not set no token will be provided and restricted
-        annotations will be inaccessible. Default: None
-
-    Returns
-    -------
-    token : str
-        OSF token
-    """
+    """Return `token`, or ``$NEUROMAPS_OSF_TOKEN`` if `token` is None."""
 
     if token is None:
         token = os.environ.get('NEUROMAPS_OSF_TOKEN', None)
@@ -242,20 +235,10 @@ def _get_token(token: Optional[str] = None) -> Optional[str]:
 
 
 def _get_session(token: Optional[str] = None) -> requests.Session:
-    """Return requests.Session with `token` auth in header if supplied.
+    """Return a ``requests.Session`` authorised by the OSF token `token`.
 
-    Parameters
-    ----------
-    token
-        OSF personal access token for accessing restricted annotations. Will
-        also check the environmental variable 'NEUROMAPS_OSF_TOKEN' if not
-        provided; if that is not set no token will be provided and restricted
-        annotations will be inaccessible. Default: None
-
-    Returns
-    -------
-    session : requests.Session
-        Session instance with authentication in header
+    Without a token (see :func:`_get_token`), the session sends no
+    authorisation header.
     """
 
     session = requests.Session()

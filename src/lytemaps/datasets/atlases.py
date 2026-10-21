@@ -28,29 +28,19 @@ DENSITIES = dict(
 
 
 _atlas_docs = dict(
-#     url="""\
-# url : str, optional
-#     URL from which to download data. Default: None\
-# """,
-#     data_dir="""\
-# data_dir : str, optional
-#     Path to use as data directory. If not specified, will check for
-#     environmental variable 'neuromaps_DATA'; if that is not set, will
-#     use `~/neuromaps-data` instead. Default: None\
-# """,
     verbose="""\
-verbose : int, optional
-    Modifies verbosity of download, where higher numbers mean more updates.
-    Default: 1\
+verbose
+    Verbosity of the download. Currently unused.\
 """,
     genericatlas="""\
-atlas : dict
-    Dictionary where keys are atlas types and values are atlas files\
+Bunch
+    Paths to the atlas files, by file type.\
 """,
     surfatlas="""\
-atlas : dict
-    Dictionary where keys are atlas types and values are tuples of atlas
-    files (L/R hemisphere)\
+Bunch
+    ``(L, R)`` named tuples of paths to the atlas files, by surface type
+    (and ``medial``, ``sulc`` and ``vaavg`` for the medial-wall labels,
+    sulcal depth and average vertex area).\
 """
 )
 
@@ -135,12 +125,12 @@ def fetch_civet(density: str = '41k', verbose: int = 1) -> Bunch:
 
 
 fetch_civet.__doc__ = """
-Fetches CIVET surface atlas
+Fetch the CIVET surface atlas, downloading it if missing.
 
 Parameters
 ----------
-density : {{'{densities}'}}, optional
-    Density of CIVET atlas to fetch. Default: '41k'
+density
+    Vertex density, one of {{'{densities}'}}.
 {verbose}
 
 Returns
@@ -157,12 +147,12 @@ def fetch_fsaverage(density: str = '41k', verbose: int = 1) -> Bunch:
 
 
 fetch_fsaverage.__doc__ = """
-Fetches fsaverage surface atlas
+Fetch the fsaverage surface atlas, downloading it if missing.
 
 Parameters
 ----------
-density : {{'{densities}'}}, optional
-    Density of fsaverage atlas to fetch. Default: '41k'
+density
+    Vertex density, one of {{'{densities}'}}.
 {verbose}
 
 Returns
@@ -181,12 +171,12 @@ def fetch_fslr(density: str = '32k', verbose: int = 1):
 
 
 fetch_fslr.__doc__ = """
-Fetches fsLR surface atlas
+Fetch the fsLR surface atlas, downloading it if missing.
 
 Parameters
 ----------
-density : {{'{densities}'}}, optional
-    Density of fsLR atlas to fetch. Default: '32k'
+density
+    Vertex density, one of {{'{densities}'}}.
 {verbose}
 
 Returns
@@ -207,12 +197,16 @@ def fetch_mni152(density: str = '1mm', verbose: int = 1) -> Bunch:
 
 
 fetch_mni152.__doc__ = """
-Fetches MNI152 atlas
+Fetch the MNI152 volume atlas, downloading it if missing.
+
+The atlas holds the MNI152NLin2009cAsym T1w, T2w and PD images, brain
+mask and tissue probability maps, and at 1 mm and 2 mm the
+MNI152NLin6Asym T1w image and brain mask.
 
 Parameters
 ----------
-density : {{'{densities}'}}, optional
-    Resolution of MNI152 atlas to fetch. Default: '1mm'
+density
+    Resolution, one of {{'{densities}'}}.
 {verbose}
 
 Returns
@@ -244,18 +238,25 @@ def fetch_regfusion(atlas: str, verbose: int = 1) -> Bunch:
 
 
 fetch_regfusion.__doc__ = """
-Fetches regfusion inputs for mapping MNI152 to specified surface `atlas`
+Fetch the registration-fusion files that map MNI152 to the surface `atlas`.
 
 Parameters
 ----------
-atlas : {{'civet', 'fsaverage', 'fsLR'}}
-    Atlas to fetch
+atlas
+    Surface atlas, one of ``'civet'``, ``'fsaverage'`` and ``'fsLR'``, or
+    an alias.
 {verbose}
 
 Returns
 -------
-regfusion : dict
-    Dictionary where keys are surface densities and values are regfusion inputs
+Bunch
+    ``(L, R)`` named tuples of paths to the registration-fusion files, by
+    density. CIVET 164k and fsLR 4k and 8k are not available.
+
+Raises
+------
+ValueError
+    If `atlas` is not a valid atlas.
 """.format(**_atlas_docs)
 
 
@@ -266,19 +267,25 @@ def fetch_atlas(atlas: str, density: str, verbose: int = 1) -> Bunch:
 
 
 fetch_atlas.__doc__ = """
-Fetches specified `atlas` and `density`
+Fetch the template atlas `atlas` at `density`.
 
 Parameters
 ----------
-atlas : {{'{atlases}'}}
-    Atlas to fetch
-density : str
-    Density (or resolution) of `atlas`. Must be valid for provided `atlas`
+atlas
+    Atlas, one of {{'{atlases}'}}, or an alias.
+density
+    Density or resolution, one of those of `atlas` in :data:`DENSITIES`.
 {verbose}
 
 Returns
 -------
-{genericatlas}
+Bunch
+    The return of the fetcher of `atlas`, such as :func:`fetch_fslr`.
+
+Raises
+------
+ValueError
+    If `atlas` or `density` is not valid.
 """.format(**_atlas_docs, atlases="', '".join(DENSITIES.keys()))
 
 
@@ -297,16 +304,18 @@ def fetch_all_atlases(verbose: int = 1) -> Mapping[str, Mapping[str, Bunch]]:
 
 
 fetch_all_atlases.__doc__ = """
-Fetches (and caches) all available atlases
+Fetch every template atlas at every density, and registration fusion.
 
 Parameters
 ----------
-{verbose}
+verbose
+    Verbosity of the download. Currently unused.
 
 Returns
 -------
-atlases : dict
-    Nested dictionaries containing all available atlases
+dict
+    Atlases by name and density, and under ``'regfusion'`` the
+    registration-fusion files by surface atlas.
 """
 
 
@@ -320,20 +329,20 @@ def get_atlas_dir(atlas: str) -> Path:
 
 
 get_atlas_dir.__doc__ = """
-Returns filepath to specified `atlas`
+Return the directory of `atlas` in the data directory.
 
 Parameters
 ----------
-atlas : str
-    Atlas for which filepath should be returned
+atlas
+    Atlas name or alias, or ``'regfusion'``.
 
 Returns
 -------
-atlas_dir : os.PathLike
-    Full filepath to `atlas` directory
+pathlib.Path
+    Path to the directory; it might not exist yet.
 
 Raises
 ------
 ValueError
-    If provided `atlas` is not valid
+    If `atlas` is not a valid atlas.
 """.format(**_atlas_docs)

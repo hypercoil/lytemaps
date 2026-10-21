@@ -39,12 +39,12 @@ class Spec:
     """Citations of the resource (DOIs or URLs)."""
     metadata: tuple[tuple[str, Any], ...] = ()
     """Further metadata as ``(key, value)`` pairs; see
-    :attr:`metadata_dict`."""
+    :attr:`Spec.metadata_dict`."""
     # A tuple of pairs rather than a dict keeps Spec hashable.
 
     @property
     def metadata_dict(self) -> Mapping[str, Any]:
-        """A new dict of :attr:`metadata`."""
+        """A new dict of :attr:`Spec.metadata`."""
         return dict(self.metadata)
 
     def __fspath__(self) -> str:
@@ -65,7 +65,7 @@ class TemplateSpec(Spec):
     density: Optional[str] = None
     """Vertex density of a surface file (``"32k"``, ``"164k"``)."""
     resolution: Optional[int] = None
-    """Voxel size of a volume file, in mm."""
+    """Templateflow resolution index (``res-`` entity) of a volume file."""
     desc: Optional[str] = None
     """Free-form descriptor."""
     cohort: Optional[int] = None

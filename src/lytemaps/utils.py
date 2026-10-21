@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Utility functions."""
+"""Helpers for temporary files, shell commands and random states."""
 
 import numbers
 import os
@@ -14,17 +14,23 @@ Tensor = Any # TODO: This should be the generic array type.
 
 
 def tmpname(suffix, prefix=None, directory=None):
-    """Return a temporary filename with `suffix`.
+    """Create an empty temporary file and return its path.
+
+    The caller is responsible for deleting the file.
 
     Parameters
     ----------
-    suffix : str
-        Suffix of created filename
+    suffix
+        Suffix of the filename.
+    prefix
+        Prefix of the filename.
+    directory
+        Directory of the file; the system temporary directory if None.
 
     Returns
     -------
-    fn : str
-        Temporary filename; user is responsible for deletion
+    pathlib.Path
+        Path to the file.
     """
 
     fd, fn = tempfile.mkstemp(suffix=suffix, prefix=prefix, dir=directory)
@@ -34,29 +40,33 @@ def tmpname(suffix, prefix=None, directory=None):
 
 
 def run(cmd, env=None, return_proc=False, quiet=False, **kwargs):
-    """Run `cmd` via shell subprocess with provided environment `env`.
+    r"""Run the shell command `cmd`.
 
     Parameters
     ----------
-    cmd : str
-        Command to be run as single string
-    env : dict, optional
-        If provided, dictionary of key-value pairs to be added to base
-        environment when running `cmd`. Default: None
-    return_proc : bool, optional
-        Whether to return CompletedProcess object. Default: false
-    quiet : bool, optional
-        Whether to suppress stdout/stderr from subprocess. Default: False
+    cmd
+        Command, as a single string.
+    env
+        Variables added to the current environment for `cmd`.
+    return_proc
+        If True, return the completed process.
+    quiet
+        If True, capture stdout and stderr instead of printing them.
+    **kwargs
+        Passed to :func:`subprocess.run`.
 
     Returns
     -------
-    proc : subprocess.CompletedProcess
-        Process output
+    subprocess.CompletedProcess or None
+        The completed process if `return_proc`, else None.
 
     Raises
     ------
-    subprocess.CalledProcessError
-        If subprocess does not exit cleanly
+    TypeError
+        If `env` is not a dict.
+    subprocess.SubprocessError
+        If `cmd` exits with a non-zero status; the message includes stderr
+        when `quiet`.
 
     Examples
     --------
@@ -65,7 +75,7 @@ def run(cmd, env=None, return_proc=False, quiet=False, **kwargs):
     >>> p.returncode
     0
     >>> p.stdout  # doctest: +SKIP
-    'hello world\\n'
+    'hello world\n'
     """
 
     merged_env = os.environ.copy()
@@ -93,26 +103,27 @@ def run(cmd, env=None, return_proc=False, quiet=False, **kwargs):
 
 
 def check_fs_subjid(subject_id, subjects_dir=None):
-    """Check that `subject_id` exists in provided FreeSurfer `subjects_dir`.
+    """Check that `subject_id` exists in the FreeSurfer `subjects_dir`.
 
     Parameters
     ----------
-    subject_id : str
-        FreeSurfer subject ID
-    subjects_dir : str, optional
-        Path to FreeSurfer subject directory. If not set, will inherit from
-        the environmental variable $SUBJECTS_DIR. Default: None
+    subject_id
+        FreeSurfer subject ID.
+    subjects_dir
+        FreeSurfer subjects directory. If None or not a directory,
+        ``$SUBJECTS_DIR`` is used, or the current directory if that is unset.
 
     Returns
     -------
-    subject_id : str
-        FreeSurfer subject ID, as provided
-    subjects_dir : str
-        Full filepath to `subjects_dir`
+    subject_id
+        `subject_id`, unchanged.
+    subjects_dir
+        Absolute path to the subjects directory used.
 
     Raises
     ------
     FileNotFoundError
+        If ``subjects_dir/subject_id`` is not a directory.
     """
 
     # check inputs for subjects_dir and subject_id
@@ -139,16 +150,26 @@ def get_coor(
     mask: Optional[Tensor] = None,
     threshold: float = 0.0,
 ) -> Tuple[Tensor, Tensor]:
-    """Get coordinates of voxels in `vol` above `threshold`.
+    """Get the values and voxel indices of the voxels of `vol` in a mask.
 
     Parameters
     ----------
     vol
-        3D volumetric data
+        Volume data, ``(X, Y, Z)``.
     affine
-        4x4 affine matrix
-    threshold : float (default: 0.0)
-        Threshold for `vol`. Default: 0
+        Voxel-to-world affine, ``(4, 4)``. Currently unused: the coordinates
+        returned are voxel indices, not world coordinates.
+    mask
+        Boolean mask, ``(X, Y, Z)``. If None, ``vol > threshold``.
+    threshold
+        Threshold of the default mask.
+
+    Returns
+    -------
+    values
+        Values of the masked voxels, ``(V,)``.
+    indices
+        Voxel indices of the masked voxels, ``(V, 3)``.
     """
     if mask is None:
         mask = (vol > threshold)
@@ -164,18 +185,22 @@ def get_coor(
 def check_random_state(seed):
     """Turn `seed` into a ``np.random.RandomState`` instance.
 
-    Turn seed into a np.random.RandomState instance.
     Parameters
     ----------
-    seed : None, int or instance of RandomState
-        If seed is None, return the RandomState singleton used by np.random.
-        If seed is an int, return a new RandomState instance seeded with seed.
-        If seed is already a RandomState instance, return it.
-        Otherwise raise ValueError.
+    seed
+        ``None`` (or ``np.random``) for the global ``RandomState`` of
+        ``np.random``, an int for a new ``RandomState`` seeded with it, or a
+        ``RandomState``, which is returned as is.
+
     Returns
     -------
-    :class:`numpy:numpy.random.RandomState`
-        The random state object based on `seed` parameter.
+    np.random.RandomState
+        The random state.
+
+    Raises
+    ------
+    ValueError
+        If `seed` is none of these.
     """
     if seed is None or seed is np.random:
         return np.random.mtrand._rand

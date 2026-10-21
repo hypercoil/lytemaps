@@ -10,22 +10,23 @@ from ..images import load_gifti, load_nifti
 
 _resampling_docs = dict(
     resample_in="""\
-src, trg : str or os.PathLike or niimg_like or nib.GiftiImage or tuple
-    Input data to be resampled
-src_space, trg_space : str
-    Template space of input data
-method : {'nearest', 'linear'}, optional
-    Method for resampling. Specify 'nearest' if `data` are label images.
-    Default: 'linear'\
+src, trg
+    Maps to resample: paths or images, or for surface data a ``(L, R)``
+    tuple of them.
+src_space, trg_space
+    Template spaces of `src` and `trg` (``'MNI152'``, ``'fsaverage'``,
+    ``'fsLR'``, ``'civet'``).
+method
+    ``'linear'``, or ``'nearest'`` for label images.\
 """,
     hemi="""\
-hemi : {'L', 'R'}, optional
-    If `src` and `trg` are not tuples this specifies the hemisphere the data
-    represent. Default: None\
+hemi
+    Hemisphere, ``'L'`` or ``'R'``, of surface data given as a single image
+    rather than a ``(L, R)`` tuple.\
 """,
     resample_out="""\
-src, trg : tuple-of-nib.GiftiImage
-    Resampled images\
+src, trg
+    The resampled maps, as tuples of ``nib.GiftiImage``.\
 """
 )
 
@@ -47,10 +48,10 @@ def downsample_only(src, trg, src_space, trg_space, method='linear',
 
 
 downsample_only.__doc__ = """\
-Resamples `src` and `trg` to match such that neither is upsampled
+Resample `src` and `trg` to the lower of their two densities.
 
-If density of `src` is greater than `trg` then `src` is resampled to
-`trg`; otherwise, `trg` is resampled to `src`
+The map of higher density is resampled to the space and density of the
+other, so that neither is upsampled; at equal density `src` is resampled.
 
 Parameters
 ----------
@@ -74,7 +75,7 @@ def transform_to_src(src, trg, src_space, trg_space, method='linear',
 
 
 transform_to_src.__doc__ = """\
-Resamples `trg` to match space and density of `src`
+Resample `trg` to the space and density of `src`.
 
 Parameters
 ----------
@@ -98,11 +99,12 @@ def transform_to_trg(src, trg, src_space, trg_space, hemi=None,
 
 
 transform_to_trg.__doc__ = """\
-Resamples `trg` to match space and density of `src`
+Resample `src` to the space and density of `trg`.
 
 Parameters
 ----------
 {resample_in}
+{hemi}
 
 Returns
 -------
@@ -121,18 +123,16 @@ def transform_to_alt(src, trg, src_space, trg_space, method='linear',
 
 
 transform_to_alt.__doc__ = """\
-Resamples `src` and `trg` to `alt_space` and `alt_density`
+Resample `src` and `trg` to `alt_space` at `alt_density`.
 
 Parameters
 ----------
 {resample_in}
 {hemi}
-alt_space : {{'fsaverage', 'fsLR', 'civet'}}, optional
-    Alternative space to which `src` and `trg` should be transformed. Default:
-    'fsaverage'
-alt_density : str, optional
-    Resolution to which `src` and `trg` should be resampled. Must be valid
-    with `alt_space`. Default: '41k'
+alt_space
+    Target space, ``'fsaverage'``, ``'fsLR'`` or ``'civet'``.
+alt_density
+    Target density, one valid for `alt_space`.
 
 Returns
 -------
@@ -154,18 +154,24 @@ def mni_transform(src, trg, src_space, trg_space, method='linear', hemi=None):
 
 
 mni_transform.__doc__ = """\
-Resamples `src` in MNI152 to `trg` space
+Project `src` from MNI152 to the space and density of `trg`.
 
 Parameters
 ----------
 {resample_in}
-hemi : {{'L', 'R'}}, optional
-    If `trg_space` is not "MNI152' and `trg` is not a tuple this specifies the
-    hemisphere the data represent. Default: None
+hemi
+    Hemisphere, ``'L'`` or ``'R'``, of `trg` if it is surface data given
+    as a single image.
 
 Returns
 -------
-{resample_out}
+src, trg
+    The projected `src` and `trg`, unchanged.
+
+Raises
+------
+ValueError
+    If `src_space` is not ``'MNI152'``.
 """.format(**_resampling_docs)
 
 
@@ -174,18 +180,18 @@ def _check_altspec(spec):
 
     Parameters
     ----------
-    spec : (2,) tuple-of-str
-        Where entries are (space, density) of desired target space
+    spec
+        ``(space, density)``; `space` can be an alias.
 
     Returns
     -------
-    spec : (2,) tuple-of-str
-        Unmodified input `spec`
+    tuple of str
+        ``(space, density)``, with the alias of `space` resolved.
 
     Raises
     ------
     ValueError
-        If `spec` is not valid format
+        If `spec` is not a pair, or `density` is not valid for `space`.
     """
 
     invalid_spec = spec is None or len(spec) != 2
@@ -275,45 +281,38 @@ def resample_images(src, trg, src_space, trg_space, method='linear',
 
 
 resample_images.__doc__ = """\
-Resamples images `src` and `trg` to same space/density with `resampling` method
+Resample `src` and `trg` to a common space and density.
+
+The `resampling` strategy chooses the target:
+
+1. ``'downsample_only'``: the lower density of the two (see
+   :func:`downsample_only`); for two MNI152 volumes, the coarser voxel
+   size.
+2. ``'transform_to_src'``: the space and density of `src`.
+3. ``'transform_to_trg'``: the space and density of `trg`.
+4. ``'transform_to_alt'``: the space and density of `alt_spec`.
+
+An MNI152 map with a surface map is projected to the surface space.
 
 Parameters
 ----------
 {resample_in}
 {hemi}
-resampling : str, optional
-    Name of resampling function to resample `src` and `trg`. Must be one of:
-    'downsample_only', 'transform_to_src', 'transform_to_trg',
-    'transform_to_alt'. See Notes for more info. Default: 'downsample_only'
-alt_spec : (2,) tuple-of-str
-    Where entries are (space, density) of desired target space. Only used if
-    `resampling='transform_to_alt'`. Default: None
+resampling
+    Strategy, one of the four above.
+alt_spec
+    ``(space, density)`` target of ``'transform_to_alt'``.
 
 Returns
 -------
-{resample_out}
+src, trg
+    The resampled maps: tuples of ``nib.GiftiImage`` for surface data,
+    ``nib.Nifti1Image`` for two MNI152 volumes.
 
-Notes
------
-The four available `resampling` strategies will control how `src` and/or `trg`
-are resampled prior to correlation. Options include:
-
-    1. `resampling='downsample_only'`
-
-    Data from `src` and `trg` are resampled to the lower resolution of the two
-    input datasets
-
-    2. `resampling='transform_to_src'`
-
-    Data from `trg` are always resampled to match `src` space and resolution
-
-    3. `resampling='transform_to_trg'`
-
-    Data from `src` are always resampled to match `trg` space and resolution
-
-    4. `resampling='transform_to_alt'`
-
-    Data from `trg` and `src` are resampled to the space and resolution
-    specified by `alt_spec` (space, density)
-
+Raises
+------
+ValueError
+    If `resampling` is not valid, if `alt_spec` is not a valid
+    ``(space, density)`` pair, or if the strategy would resample a surface
+    map into MNI152.
 """.format(**_resampling_docs)

@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""CARET files I/O."""
+"""Readers of CARET surface files."""
 
 import re
 import struct
@@ -10,19 +10,19 @@ import numpy as np
 
 
 def read_surface_shape(fn):
-    """Read surface_shape CARET file.
+    """Read a CARET surface_shape file.
 
     Parameters
     ----------
-    fn : str
-        Filepath to surface_shape file
+    fn
+        Path to the surface_shape file.
 
     Returns
     -------
-    names : (F,) list-of-str
-        Names of columns in `data`
-    data : (N, F) np.ndarray
-        Data from `fn`
+    names
+        Column names, a list of ``F`` strings.
+    data
+        Data, an ``(N, F)`` array.
     """
 
     with open(fn, 'rb') as src:
@@ -43,17 +43,17 @@ def read_surface_shape(fn):
 
 
 def read_coords(fn):
-    """Read coords CARET file.
+    """Read a CARET coords file.
 
     Parameters
     ----------
-    fn : str
-        Filepath to coords file
+    fn
+        Path to the coords file.
 
     Returns
     -------
-    coords : (N, 3) np.ndarray
-        Coordinates from `fn`
+    np.ndarray
+        Vertex coordinates, ``(N, 3)``.
     """
 
     with open(fn, 'rb') as src:
@@ -68,17 +68,22 @@ def read_coords(fn):
 
 
 def read_topo(fn):
-    """Read topo CARET file.
+    """Read a CARET topo file.
 
     Parameters
     ----------
-    fn : str
-        Filepath to topo file
+    fn
+        Path to the topo file.
 
     Returns
     -------
-    topo : (T, 3) np.ndarray
-        Topology from `fn`
+    np.ndarray
+        Triangles as vertex indices, ``(T, 3)``.
+
+    Raises
+    ------
+    ValueError
+        If the file is in the format older than ``tag-version 1``.
     """
 
     with open(fn, 'rb') as src:
@@ -99,19 +104,21 @@ def read_topo(fn):
 
 
 def read_deform_map(fn):
-    """Read deform_map CARET file.
+    """Read a CARET deform_map file.
 
     Parameters
     ----------
-    fn : str
-        Filepath to deform_map file
+    fn
+        Path to the deform_map file.
 
     Returns
     -------
-    nodes : (N, 3) np.ndarray
-        Neighboring nodes for surface
-    barycentric : (N, 3) np.ndarray
-        Barycentric coordinates for surface
+    nodes
+        Indices of the three neighbouring source vertices of each target
+        vertex, ``(N, 3)``.
+    barycentric
+        Barycentric coordinates of each target vertex in those vertices,
+        ``(N, 3)``.
     """
 
     with open(fn, 'rb') as src:
@@ -131,22 +138,28 @@ def read_deform_map(fn):
 
 
 def apply_deform_map(source, deformation, method='nearest'):
-    """Apply `deformation` map to `source` brainmap.
+    """Project the GIFTI map `source` through the CARET `deformation` map.
 
     Parameters
     ----------
-    source : str or os.PathLike
-        Path to (gifti) file, to be deformed
-    deformation : str or os.PathLike
-        Path to deformation map
-    methods : {'nearest'}, optional
-        Method for applying `deformation` to `source`. Currently only 'nearest'
-        is supported. Default: 'nearest'
+    source
+        Path to the GIFTI file to deform.
+    deformation
+        Path to the deform_map file.
+    method
+        ``'nearest'``: each target vertex takes the value of the first of its
+        neighbouring source vertices. No other method is currently
+        implemented.
 
     Returns
     -------
-    projected : (N,) np.ndarray
-        Data from `source` projected to surface specified in `deformation`
+    np.ndarray
+        `source` data on the target surface, ``(N,)``.
+
+    Raises
+    ------
+    ValueError
+        If `method` is not ``'nearest'``.
     """
 
     methods = {'nearest'}

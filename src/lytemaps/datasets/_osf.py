@@ -27,22 +27,26 @@ OSFJSON = str(files('lytemaps').joinpath('datasets/data/osf.json'))
 def parse_filename(fname, return_ext=True, verbose=False):
     """Parse the BIDS-like filename `fname` into a dictionary.
 
+    The ``key-value`` pairs of the stem become the entries; a bare
+    ``feature`` part is skipped.
+
     Parameters
     ----------
-    fname : str os os.PathLike
-        Filename to parse
-    return_ext : bool, optional
-        Whether to return extension of `fname` in addition to key-value dict.
-        Default: False
-    verbose : bool, optional
-        Whether to print status messages. Default: False
+    fname
+        Filename to parse.
+    return_ext
+        If True, also return the extension.
+    verbose
+        If True, print the parsed dictionary.
 
     Returns
     -------
-    info : dict
-        Key-value pairs extracted from `fname`
-    ext : str
-        Extension of `fname`, only returned if `return_ext=True`
+    info
+        The ``key-value`` pairs of `fname`, as a dict; None, after printing a
+        message, if `fname` is not in the expected format.
+    ext
+        Extension of `fname`, without the leading dot; returned if
+        `return_ext`.
     """
 
     try:
@@ -68,14 +72,15 @@ def parse_fname_list(fname, verbose=False):
 
     Parameters
     ----------
-    fname : str os os.PathLike
-    verbose : bool, optional
-        Whether to print status messages. Default: False
+    fname
+        Path to a text file with one filename per line.
+    verbose
+        If True, print the parsed dictionaries and the filenames.
 
     Returns
     -------
-    data : list-of-dict
-        Information about filenames in `fname`
+    list of dict
+        The keys of each filename, as returned by :func:`parse_filename`.
     """
 
     with open(fname, 'r', encoding='utf-8') as src:
@@ -91,19 +96,20 @@ def parse_fname_list(fname, verbose=False):
 
 
 def parse_json(fname, root='annotations'):
-    """Load JSON from `fname` and return the value of the `root` key(s).
+    """Load the JSON file `fname` and return the value under `root`.
 
     Parameters
     ----------
-    fname : str or os.PathLike
-        Filepath to JSON file
-    root : str or list-of-str, optional
-        Root key(s) to query JSON file. Default: 'annotations'
+    fname
+        Path to the JSON file.
+    root
+        Key, or sequence of nested keys, of the value to return; an empty
+        sequence returns the whole document.
 
     Returns
     -------
-    data : dict
-        Data from `fname` JSON file
+    Any
+        The value under `root`.
     """
 
     if isinstance(root, str):
@@ -119,23 +125,32 @@ def parse_json(fname, root='annotations'):
 
 
 def write_json(data, fname, root='annotations', indent=4):
-    """Save `data` to `fname` JSON.
+    """Save `data` under the key `root` of the JSON file `fname`.
+
+    If `fname` exists, its other keys are kept and `data` is merged into its
+    `root` entries: an entry with the same ``fname``, ``rel_path`` and
+    ``checksum`` as an item of `data` is replaced by that item.
 
     Parameters
     ----------
-    data : JSON-compatible format
-        Data to save to `fname`
-    fname : str or os.PathLike
-        Path to filename where `data` should be saved as JSON
-    root : str, optional
-        Key to save `data` in `fname`. Default: 'annotations'
-    indent : int, optional
-        Indentation of JSON file. Default: 4
+    data
+        List of annotation records.
+    fname
+        Path to the JSON file.
+    root
+        Key under which `data` is stored.
+    indent
+        Indentation of the JSON file.
 
     Returns
     -------
-    fname : str
-        Path to saved file
+    str or os.PathLike
+        `fname`.
+
+    Raises
+    ------
+    ValueError
+        If `root` is not a str.
     """
 
     if not isinstance(root, str):
@@ -177,27 +192,29 @@ def complete_json(input_data, ref_keys='minimal', input_root=None,
 
     Parameters
     ----------
-    input_data : str or os.PathLike or list-of-dict
-        Filepath to JSON with data or list of dictionaries with information
-        about annotations
-    ref_keys : {'minimal', 'info'}, optional
-        Which reference keys to check in `input_data`. Default: 'minimal'
-    input_root : str, optional
-        If `input_data` is a filename the key in the file containing data about
-        annotations. If not specified will be based on provided `ref_keys`.
-        Default: None
-    output_fname : str or os.PathLike, optional
-        Filepath where complete JSON should be saved. If not specified the
-        data are not saved to disk. Default: None
-    output_root : str, optional
-        If `output_fname` is not None, the key in the saved JSON where
-        completed information should be stored. If not specified will be based
-        on `input_root`. Default: None
+    input_data
+        Records, as a list of dicts or a path to a JSON file.
+    ref_keys
+        ``'minimal'`` for :data:`MINIMAL_KEYS`, ``'info'`` for
+        :data:`INFO_KEYS`.
+    input_root
+        Key of the records in the JSON file `input_data`; by default
+        ``'annotations'`` for ``'minimal'`` and ``'info'`` for ``'info'``.
+    output_fname
+        If given, the completed records are also written to this JSON file
+        with :func:`write_json`.
+    output_root
+        Key of the records in `output_fname`; `input_root` if None.
 
     Returns
     -------
-    output : list-of-dict
-        Information about annotations from `input_data`
+    list of dict
+        The completed records, with exactly the reference keys.
+
+    Raises
+    ------
+    ValueError
+        If `ref_keys` is not ``'minimal'`` or ``'info'``.
     """
     valid_keys = ['minimal', 'info']
     if ref_keys not in valid_keys:
@@ -238,21 +255,24 @@ def complete_json(input_data, ref_keys='minimal', input_root=None,
 
 
 def check_missing_keys(fname, root='annotations'):
-    """Check whether data in `fname` JSON are missing required keys.
-
-    Required keys are specified in ``lytemaps.datasets._osf.MINIMAL_KEYS``
+    """Check that every record in `fname` has the keys of :data:`MINIMAL_KEYS`.
 
     Parameters
     ----------
-    fname : str or os.PathLike
-        Filepath to JSON file to check
-    root : str or list-of-str, optional
-        Root key(s) to query JSON file. Default: 'annotations'
+    fname
+        Path to a JSON file of records, or a single record as a dict.
+    root
+        Key, or nested keys, of the records in the JSON file.
 
     Returns
     -------
-    info : list of list-of-str
-        Missing keys for each entry in `fname`
+    list of list of str
+        The missing keys of each record; every list is empty.
+
+    Raises
+    ------
+    KeyError
+        If any record lacks a key; fill them with :func:`complete_json`.
     """
 
     try:
@@ -277,19 +297,27 @@ def check_missing_keys(fname, root='annotations'):
 
 
 def generate_auto_keys(item):
-    """Add automatically-generated keys to `item`.
+    """Return a copy of `item` with the keys of :data:`AUTO_KEYS` generated.
 
-    Generated keys include: ['format', 'fname', 'rel_path', 'checksum']
+    ``format`` is ``'surface'`` if `item` has ``den`` or ``hemi``, or
+    ``'volume'`` if it has ``res``; ``fname`` and ``rel_path`` follow from the
+    other keys, and a missing ``checksum`` is set to the MD5 sum of the file,
+    if the file exists relative to the current directory.
 
     Parameters
     ----------
-    item : dict
-        Information about annotation
+    item
+        Annotation record.
 
     Returns
     -------
-    item : dict
-        Updated information about annotation
+    dict
+        The completed record.
+
+    Raises
+    ------
+    ValueError
+        If the format cannot be determined.
     """
 
     item = item.copy()
@@ -327,17 +355,21 @@ def generate_auto_keys(item):
 
 
 def clean_minimal_keys(item):
-    """Remove incompatible keys from `item` based on `item['format']`.
+    """Remove the keys incompatible with ``item['format']``, in place.
+
+    A surface record loses ``res``; a volume record loses ``den`` and
+    ``hemi``.
 
     Parameters
     ----------
-    item : dict
-        Information about annotation
+    item
+        Annotation record.
 
     Returns
     -------
-    item : dict
-        Updated information about annotation
+    dict or None
+        `item`; None, after printing a message and setting ``format`` to
+        None, if ``item['format']`` is missing or None.
     """
 
     keys = {'surface': ['res'], 'volume': ['den', 'hemi']}
@@ -354,24 +386,26 @@ def clean_minimal_keys(item):
 
 
 def get_url(fname, project, token=None):
-    """Get OSF API URL path for `fname` in `project`.
+    """Get the OSF storage path of `fname` in the OSF project `project`.
 
     Parameters
     ----------
-    fname : str
-        Filepath as it exists on OSF
-    project : str
-        Project ID on OSF
-    token : str, optional
-        OSF personal access token for accessing restricted annotations. Will
-        also check the environmental variable 'NEUROMAPS_OSF_TOKEN' if not
-        provided; if that is not set no token will be provided and restricted
-        annotations will be inaccessible. Default: None
+    fname
+        Path of the file within the project's OSF storage.
+    project
+        OSF project ID.
+    token
+        OSF personal access token; if None, ``$NEUROMAPS_OSF_TOKEN`` is used.
 
     Returns
     -------
-    path : str
-        Path to `fname` on OSF project `project`
+    str
+        OSF storage path of `fname`, without the leading slash.
+
+    Raises
+    ------
+    requests.HTTPError
+        If an OSF API request fails.
     """
 
     url = f'https://files.osf.io/v1/resources/{project}/providers/osfstorage/'
@@ -390,29 +424,31 @@ def get_url(fname, project, token=None):
 
 def generate_release_json(fname, output=OSFJSON, root='annotations',
                           project=None, token=None):
-    """Generate distribution-ready JSON file for fetching annotation data.
+    """Generate the distribution JSON index of the annotations.
+
+    The records of `fname` are completed with :func:`generate_auto_keys`,
+    cleaned with :func:`clean_minimal_keys`, reduced to
+    :data:`MINIMAL_KEYS` and written to `output` with :func:`write_json`.
 
     Parameters
     ----------
-    fname : str or os.PathLike
-        Path to filename where manually-edited JSON information is stored
-    output : str or os.PathLike
-        Path to filename where output JSON should be saved
-    root : str, optional
-        Key in `fname` where relevant data are stored. Default: 'annotations'
-    project : str, optional
-        Project ID on OSF where data files are stored. If not specified then
-        the URL for the generated data will not be set. Default: None
-    token : str, optional
-        OSF personal access token for accessing restricted annotations. Will
-        also check the environmental variable 'NEUROMAPS_OSF_TOKEN' if not
-        provided; if that is not set no token will be provided and restricted
-        annotations will be inaccessible. Default: None
+    fname
+        Path to the hand-edited JSON file of records.
+    output
+        Path to the JSON file to write; by default the index shipped with
+        lytemaps.
+    root
+        Key of the records in `fname`; also the directory of the files on OSF.
+    project
+        OSF project ID. If given, a record without a ``url`` gets
+        ``[project, path]``, with the OSF storage path of the file.
+    token
+        OSF personal access token; if None, ``$NEUROMAPS_OSF_TOKEN`` is used.
 
     Returns
     -------
-    output : str
-        Path to filename where output JSON was saved
+    str or os.PathLike
+        `output`.
     """
 
     info = []

@@ -51,12 +51,12 @@ the corresponding ``fetch_type``:
 
 - ``'template'`` (the default) and ``'atlas'``: ``space`` is rewritten to
   ``template``.
-- ``'surface'``: ``space`` is a canonical entity of its own, selecting a
+- ``'surface'``: ``space`` is a separate canonical entity, selecting a
   registered sphere (``space='fsLR'``) or, with ``space=None``, the
-  template-native one.
-- ``'annotation'``: ``space`` is a canonical entity of its own.
-- ``'transform'``: ``space`` is kept; it can denote the source or the
-  target space, depending on the call.
+  template-native sphere.
+- ``'annotation'``: ``space`` is a separate canonical entity.
+- ``'transform'``: ``space`` is kept, and denotes the source or the target
+  space, depending on the call.
 
 The contextual map is :data:`CONTEXT_ALIASES`.
 """

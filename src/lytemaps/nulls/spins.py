@@ -22,15 +22,16 @@ def load_spins(fn, n_perm=None):
 
     Parameters
     ----------
-    fn : os.PathLike
-        Filepath to file containing spins to load
-    n_perm : int, optional
-        Number of spins to retain (i.e., subset data)
+    fn
+        Path to a CSV file of spins (a ``.npy`` file of the same stem is
+        preferred if present and memory-mapped), or an array of spins.
+    n_perm
+        If given, keep only the first `n_perm` spins.
 
     Returns
     -------
-    spins : (N, P) array_like
-        Loaded spins
+    np.ndarray
+        Spins, ``(N, P)``, int32 when read from CSV.
     """
 
     try:
@@ -50,61 +51,39 @@ def load_spins(fn, n_perm=None):
 
 def get_parcel_centroids(surfaces, parcellation=None, method='surface',
                          drop=None):
-    """Return vertex coordinates corresponding to parcel centroids.
-
-    If `parcellation` is not specified then returned `centroids` are vertex
-    coordinates of `surfaces`
+    """Return the centroid coordinates of the parcels of `parcellation`.
 
     Parameters
     ----------
-    surfaces : (2,) list-of-str
-        Surfaces on which to compute parcel centroids; generally spherical
-        surfaces are recommended. Surfaces should be (left, right) hemisphere.
-        If no parcellations are provided then returned `centroids` represent
-        all vertices in `surfaces`
-    parcellation : (2,) list-of-str, optional
-        Path to GIFTI label files containing labels of parcels on the
-        (left, right) hemisphere. If not specified then vertex coordinates from
-        `surfaces` are returned instead. Default: None
-    method : {'average', 'surface', 'geodesic'}, optional
-        Method for calculation of parcel centroid. See Notes for more
-        information. Default: 'surface'
-    drop : list, optional
-        Specifies regions in `parcellation` for which the parcel centroid
-        should not be calculated. If not specified, centroids for parcels
-        defined in `PARCIGNORE` are not calculated. Default: None
+    surfaces
+        Paths to the ``(L, R)`` GIFTI surfaces on which to rotate, usually
+        spheres.
+    parcellation
+        Paths to the ``(L, R)`` GIFTI label files. If None, the vertex
+        coordinates of `surfaces` are returned.
+    method
+        Centroid of each parcel:
+
+        - ``'average'``: the mean coordinates of its vertices, which need not
+          lie on the surface;
+        - ``'surface'``: the vertex nearest (Euclidean) to that mean;
+        - ``'geodesic'``: the vertex with the least mean geodesic distance to
+          the other vertices of the parcel; slower, notably on dense meshes.
+    drop
+        Names of labels whose parcels are skipped;
+        :data:`~lytemaps.images.PARCIGNORE` if None.
 
     Returns
     -------
-    centroids : (N, 3) numpy.ndarray
-        Coordinates of parcel centroids. If `parcellation` is not specified
-        these are simply the vertex coordinates
-    hemiid : (N,) numpy.ndarray
-        Array denoting hemisphere designation of coordinates in `centroids`,
-        where `hemiid=0` denotes the left and `hemiid=1` the right hemisphere
+    centroids
+        Centroid coordinates, ``(N, 3)``.
+    hemiid
+        Hemisphere of each centroid, ``(N,)``: 0 left, 1 right.
 
-    Notes
-    -----
-    The following methods can be used for finding parcel centroids:
-
-    1. ``method='average'``
-
-       Uses the arithmetic mean of the coordinates for the vertices in each
-       parcel. Note that in this case the calculated centroids will not act
-       actually fall on the surface of `surf`.
-
-    2. ``method='surface'``
-
-       Calculates the 'average' coordinates and then finds the closest vertex
-       on `surf`, where closest is defined as the vertex with the minimum
-       Euclidean distance.
-
-    3. ``method='geodesic'``
-
-       Uses the coordinates of the vertex with the minimum average geodesic
-       distance to all other vertices in the parcel. Note that this is slightly
-       more time-consuming than the other two methods, especially for
-       high-resolution meshes.
+    Raises
+    ------
+    ValueError
+        If `method` is not valid.
     """
 
     methods = ['average', 'surface', 'geodesic']
@@ -149,17 +128,17 @@ def get_parcel_centroids(surfaces, parcellation=None, method='surface',
 
 
 def _gen_rotation(seed=None):
-    """Generate random matrix for rotating spherical coordinates.
+    """Generate a random rotation and its mirror image across the Y-Z plane.
 
     Parameters
     ----------
-    seed : {int, np.random.RandomState instance, None}, optional
-        Seed for random number generation
+    seed
+        ``None``, an int or a ``np.random.RandomState``.
 
     Returns
     -------
-    rotate_{l,r} : (3, 3) numpy.ndarray
-        Rotations for left and right hemisphere coordinates, respectively
+    rotate_l, rotate_r
+        Rotation matrices of the left and right hemispheres, ``(3, 3)``.
     """
 
     rs = check_random_state(seed)
@@ -182,66 +161,73 @@ def _gen_rotation(seed=None):
 def gen_spinsamples(coords, hemiid, n_rotate=1000, check_duplicates=True,
                     method='original', seed=None, verbose=False,
                     return_cost=False):
-    """Return a resampling array for `coords` obtained from rotations / spins.
+    """Generate a resampling array for `coords` by random rotations (spins).
 
     By the method of :cite:`alexanderbloch2018testing`, modified after
     [ST2]_ and [ST3]_, random rotations are applied to `coords` to generate a
     resampling array that preserves the spatial embedding. Rotations are
-    generated for one hemisphere and mirrored for the other (see `hemiid`).
+    generated for one hemisphere and mirrored across the Y-Z plane for the
+    other.
 
-    Due to irregular sampling of `coords` and the randomness of the rotations
-    it is possible that some "rotations" may resample with replacement (i.e.,
-    will not be a true permutation). The likelihood of this can be reduced by
-    either increasing the sampling density of `coords` or changing the
-    ``method`` parameter (see Notes for more information on the latter).
+    Because `coords` are sampled irregularly, a rotation can resample with
+    replacement rather than permute; denser `coords` or the ``'vasa'`` and
+    ``'hungarian'`` methods reduce this (see Notes).
 
     Parameters
     ----------
-    coords : (N, 3) array_like
-        X, Y, Z coordinates of `N` nodes/parcels/regions/vertices defined on a
-        sphere
-    hemiid : (N,) array_like
-        Array denoting hemisphere designation of coordinates in `coords`, where
-        values should be {0, 1} denoting the different hemispheres. Rotations
-        are generated for one hemisphere and mirrored across the y-axis for the
-        other hemisphere.
-    n_rotate : int, optional
-        Number of rotations to generate. Default: 1000
-    check_duplicates : bool, optional
-        Whether to check for and attempt to avoid duplicate resamplings. A
-        warnings will be raised if duplicates cannot be avoided. Setting to
-        True may increase the runtime of this function! Default: True
-    method : {'original', 'vasa', 'hungarian'}, optional
-        Method by which to match non- and rotated coordinates. Specifying
-        'original' will use the method described in
-        :cite:`alexanderbloch2018testing`. Specfying 'vasa' will use the
-        method described in :cite:`vasa2017adolescent`. Specfying
-        'hungarian' will use the Hungarian algorithm to minimize the global
-        cost of reassignment (will dramatically increase runtime).
-        Default: 'original'
-    seed : {int, np.random.RandomState instance, None}, optional
-        Seed for random number generation. Default: None
-    verbose : bool, optional
-        Whether to print occasional status messages. Default: False
-    return_cost : bool, optional
-        Whether to return cost array (specified as Euclidean distance) for each
-        coordinate for each rotation Default: True
+    coords
+        Coordinates on a sphere of the `N` vertices or parcels, ``(N, 3)``.
+    hemiid
+        Hemisphere of each coordinate, ``(N,)``: 0 left, 1 right.
+    n_rotate
+        Number of rotations.
+    check_duplicates
+        If True, a rotation that repeats an earlier one, or the identity, is
+        redrawn, up to 500 times; this can increase the runtime.
+    method
+        Assignment of each original coordinate to a rotated one:
+
+        - ``'original'``: the nearest rotated coordinate
+          :cite:`alexanderbloch2018testing`, with possible repeats;
+        - ``'vasa'``: greedily, the coordinate whose nearest rotated neighbour
+          is farthest first, without repeats :cite:`vasa2017adolescent`;
+        - ``'hungarian'``: the assignment of least total distance, without
+          repeats (Hungarian algorithm); the slowest.
+
+        ``'vasa'`` and ``'hungarian'`` compute the full ``(N, N)`` distance
+        matrix, which is impractical at vertex resolution.
+    seed
+        ``None``, an int or a ``np.random.RandomState``. An int seeds every
+        rotation identically, so that all spins are the same; for distinct,
+        reproducible spins pass a ``RandomState``.
+    verbose
+        If True, print progress.
+    return_cost
+        If True, also return the cost.
 
     Returns
     -------
-    spinsamples : (N, `n_rotate`) numpy.ndarray
-        Resampling matrix to use in permuting data based on supplied `coords`.
-    cost : (N, `n_rotate`,) numpy.ndarray
-        Cost (specified as Euclidean distance) of re-assigning each coordinate
-        for every rotation in `spinsamples`. Only provided if `return_cost` is
-        True.
+    spinsamples
+        Resampling indices, ``(N, n_rotate)``.
+    cost
+        Euclidean distance of each reassignment, ``(N, n_rotate)``; returned
+        if `return_cost`.
+
+    Raises
+    ------
+    ValueError
+        If `coords` is not ``(N, 3)``, `hemiid` is not ``(N,)`` with values in
+        ``{0, 1}``, or `method` is not valid.
+
+    Warns
+    -----
+    UserWarning
+        If `check_duplicates` and a unique rotation is not found in 500 draws.
 
     Notes
     -----
-    By default, this function uses the minimum Euclidean distance between the
-    original coordinates and the new, rotated coordinates to generate a
-    resampling array after each spin. Unfortunately, this can (with some
-    frequency) lead to multiple coordinates being re-assigned the same value:
+    With ``method='original'``, each coordinate is assigned the nearest
+    rotated coordinate, which can assign one coordinate to several:
 
         >>> from lytemaps.nulls.spins import gen_spinsamples
         >>> coords = [[0, 0, 1], [1, 0, 0], [0, 0, 1], [1, 0, 0]]
@@ -253,10 +239,8 @@ def gen_spinsamples(coords, hemiid, n_rotate=1000, check_duplicates=True,
                [2],
                [3]])
 
-    While this is reasonable in most circumstances, if you feel incredibly
-    strongly about having a perfect "permutation" (i.e., all indices appear
-    once and exactly once in the resampling), you can set the ``method``
-    parameter to either 'vasa' or 'hungarian':
+    ``'vasa'`` and ``'hungarian'`` give a permutation, in which every index
+    appears exactly once:
 
         >>> gen_spinsamples(coords, hemi, n_rotate=1, seed=1,
         ...                 method='vasa', check_duplicates=False)
@@ -271,12 +255,8 @@ def gen_spinsamples(coords, hemiid, n_rotate=1000, check_duplicates=True,
                [2],
                [3]])
 
-    Note that setting this parameter may increase the runtime of the function
-    (especially for `method='hungarian'`). Refer to
-    :cite:`alexanderbloch2018testing` for information on why the default
-    suffices in most cases.
-
-    For the original MATLAB implementation of this function refer to [ST5]_.
+    :cite:`alexanderbloch2018testing` shows that the default suffices in most
+    cases. The original MATLAB implementation is [ST5]_.
 
     References
     ----------
@@ -412,45 +392,46 @@ def spin_parcels(surfaces, parcellation, method='surface', n_rotate=1000,
                  spins=None, verbose=False, **kwargs):
     """Rotate the parcels of `parcellation` and reassign them by overlap.
 
-    Vertex labels are rotated and a new label is assigned to each *parcel*
-    based on the region maximally overlapping with its boundaries.
+    The vertex labels are rotated, and each parcel is assigned the label that
+    overlaps it most after rotation.
 
     Parameters
     ----------
-    surfaces : (2,) list-of-str
-        Surfaces to use for rotating parcels; generally spherical surfaces
-        are recommended. Surfaces should be (left, right) hemisphere
-    parcellation : (2,) list-of-str, optional
-        Path to GIFTI label files containing parcel labels on the (left, right)
-        hemisphere of `surfaces`
-    n_rotate : int, optional
-        Number of rotations to generate. Default: 1000
-    spins : array_like, optional
-        Pre-computed spins to use instead of generating them on the fly. If not
-        provided will use other provided parameters to create them. Default:
-        None
-    seed : {int, np.random.RandomState instance, None}, optional
-        Seed for random number generation. Default: None
-    verbose : bool, optional
-        Whether to print occasional status messages. Default: False
-    return_cost : bool, optional
-        Whether to return cost array (specified as Euclidean distance) for each
-        coordinate for each rotation. Default: True
-    kwargs : key-value pairs
-        Keyword arguments passed to :func:`~.gen_spinsamples`
+    surfaces
+        Paths to the ``(L, R)`` GIFTI surfaces on which to rotate, usually
+        spheres.
+    parcellation
+        Paths to the ``(L, R)`` GIFTI label files on `surfaces`.
+    method
+        Checked as in :func:`get_parcel_centroids`, but without effect:
+        rotations are generated at the vertices of `surfaces`.
+    n_rotate
+        Number of rotations.
+    spins
+        Precomputed vertex spins, an array or a path (see :func:`load_spins`);
+        generated with :func:`gen_spinsamples` if None.
+    verbose
+        If True, print progress.
+    **kwargs
+        Passed to :func:`gen_spinsamples`, such as ``seed`` and
+        ``return_cost``.
 
     Returns
     -------
-    spinsamples : (N, `n_rotate`) numpy.ndarray
-        Resampling matrix to use in permuting data parcellated with labels from
-        `parcellation`, where `N` is the number of parcels. Indices of -1
-        indicate that the parcel was completely encompassed by regions in
-        `drop` and should be ignored.
+    regions
+        Resampling indices of the `P` parcels, ``(P, n_rotate)``; -1 for a
+        parcel that rotated entirely into the background.
+    cost
+        As in :func:`gen_spinsamples`; returned if ``return_cost`` is passed.
+
+    Raises
+    ------
+    ValueError
+        If `parcellation` and the spins differ in vertex count.
     """
 
     def overlap(vals):
-        """Return the most common positive value in `vals`, or -1 if none.
-        """
+        """Return the commonest positive value in `vals` less 1, or -1."""
         vals = np.asarray(vals)
         vals, counts = np.unique(vals[vals > 0], return_counts=True)
         try:
@@ -497,19 +478,26 @@ def spin_parcels(surfaces, parcellation, method='surface', n_rotate=1000,
 
 
 def parcels_to_vertices(data, parcellation):
-    """Project parcellated `data` to vertices as defined by `parcellation`.
+    """Project the parcellated `data` to the vertices of `parcellation`.
 
     Parameters
     ----------
-    data : (N,) numpy.ndarray
-        Parcellated data to be projected to vertices
-    parcellation : tuple-of-str or os.PathLike
-        Filepaths to parcellation images to project `data` to vertices
+    data
+        Parcellated data, ``(P,)`` or ``(P, K)``, ordered by label, left
+        hemisphere first.
+    parcellation
+        Paths to the GIFTI label files, ``(L, R)``.
 
-    Reurns
+    Returns
+    -------
+    np.ndarray
+        Vertex data, ``(N,)`` or ``(N, K)``; ``nan`` on the background (label
+        0).
+
+    Raises
     ------
-    projected : numpy.ndarray
-        Vertex-level data
+    ValueError
+        If the number of parcels differs from the length of `data`.
     """
 
     data = np.vstack(data).astype(float)
@@ -537,29 +525,29 @@ def parcels_to_vertices(data, parcellation):
 
 
 def vertices_to_parcels(data, parcellation, background=None):
-    """Reduce vertex-level `data` to parcels defined by `parcellation`.
+    """Average the vertex-level `data` within each parcel of `parcellation`.
 
-    Compute the average `data` within each parcel. This average ignores
-    vertices with background `data` values (e.g. medial wall) or with NaN
-    values.
-
-    Assigns NaN to parcels for which *all* vertices are background or NaN
-    values.
+    Vertices that are ``nan`` or equal to `background` are ignored; a parcel
+    with no other vertex is ``nan``.
 
     Parameters
     ----------
-    data : (N,) numpy.ndarray
-        Vertex-level data to be reduced to parcels
-    parcellation : tuple-of-str or os.PathLike
-        Filepaths to parcellation images to parcellate `data`
-    background: None or float
-        Specifies the background value to ignore when computing the averages.
-        If None, then only vertices with NaN values are ignored. Default: None
+    data
+        Vertex data, ``(N,)`` or ``(N, K)``, left hemisphere first.
+    parcellation
+        Paths to the GIFTI label files, ``(L, R)``.
+    background
+        Value ignored besides ``nan``.
 
     Returns
+    -------
+    np.ndarray
+        Parcel averages, ``(P,)`` or ``(P, K)``, background label excluded.
+
+    Raises
     ------
-    reduced : numpy.ndarray
-        Parcellated `data`
+    ValueError
+        If the number of vertices differs from the length of `data`.
     """
 
     data = np.vstack(data)
@@ -609,39 +597,45 @@ def spin_data(data, surfaces, parcellation, method='surface', n_rotate=1000,
               spins=None, verbose=False, **kwargs):
     """Project parcellated `data` to `surfaces`, rotate and re-parcellate.
 
-    Projection of `data` to `surfaces` uses provided `parcellation` files.
-    Re-parcellated data will not be exactly identical to original values due to
-    re-averaging process. Parcels subsumed by regions in `drop` will be listed
-    as NaN.
+    The data are projected to the vertices with :func:`parcels_to_vertices`,
+    resampled by each spin, and averaged back into parcels with
+    :func:`vertices_to_parcels`. Re-averaging makes the values differ
+    slightly from the originals; a parcel rotated entirely into the
+    background is ``nan``.
 
     Parameters
     ----------
-    data : (N,) numpy.ndarray
-        Parcellated data to be rotated. Parcels should be ordered by [left,
-        right] hemisphere; ordering within hemisphere should correspond to the
-        provided `parcellation` files.
-    surfaces : (2,) list-of-str
-        Surfaces to use for rotating parcels; generally spherical surfaces
-        are recommended. Surfaces should be (left, right) hemisphere
-    parcellation : (2,) list-of-str, optional
-        Path to GIFTI label files containing parcel labels on the (left, right)
-        hemisphere of `surfaces` mapping `data` to vertices in `surfaces`
-    n_rotate : int, optional
-        Number of rotations to generate. Default: 1000
-    spins : array_like, optional
-        Pre-computed spins to use instead of generating them on the fly. If not
-        provided will use other provided parameters to create them. Default:
-        None
-
-    verbose : bool, optional
-        Whether to print occasional status messages. Default: False
-    kwargs : key-value pairs
-        Keyword arguments passed to function used to generate rotations
+    data
+        Parcellated data, ``(P,)``, ordered by label, left hemisphere first.
+    surfaces
+        Paths to the ``(L, R)`` GIFTI surfaces on which to rotate, usually
+        spheres.
+    parcellation
+        Paths to the ``(L, R)`` GIFTI label files mapping `data` to vertices.
+    method
+        Checked as in :func:`get_parcel_centroids`, but without effect:
+        rotations are generated at the vertices of `surfaces`.
+    n_rotate
+        Number of rotations.
+    spins
+        Precomputed vertex spins, an array or a path; generated with
+        :func:`gen_spinsamples` if None.
+    verbose
+        If True, print progress.
+    **kwargs
+        Passed to :func:`gen_spinsamples`.
 
     Returns
     -------
-    rotated : (N, `n_rotate`) numpy.ndarray
-        Rotated `data
+    rotated
+        Rotated data, ``(P, n_rotate)``.
+    cost
+        As in :func:`gen_spinsamples`; returned if ``return_cost`` is passed.
+
+    Raises
+    ------
+    ValueError
+        If `parcellation` and the spins differ in vertex count.
     """
 
     # get coordinates and hemisphere designation for spin generation
