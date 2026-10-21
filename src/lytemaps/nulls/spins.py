@@ -184,11 +184,10 @@ def gen_spinsamples(coords, hemiid, n_rotate=1000, check_duplicates=True,
                     return_cost=False):
     """Return a resampling array for `coords` obtained from rotations / spins.
 
-    Using the method initially proposed in [ST1]_ (and later modified + updated
-    based on findings in [ST2]_ and [ST3]_), this function applies random
-    rotations to the user-supplied `coords` in order to generate a resampling
-    array that preserves its spatial embedding. Rotations are generated for one
-    hemisphere and mirrored for the other (see `hemiid` for more information).
+    By the method of :cite:`alexanderbloch2018testing`, modified after
+    [ST2]_ and [ST3]_, random rotations are applied to `coords` to generate a
+    resampling array that preserves the spatial embedding. Rotations are
+    generated for one hemisphere and mirrored for the other (see `hemiid`).
 
     Due to irregular sampling of `coords` and the randomness of the rotations
     it is possible that some "rotations" may resample with replacement (i.e.,
@@ -214,10 +213,12 @@ def gen_spinsamples(coords, hemiid, n_rotate=1000, check_duplicates=True,
         True may increase the runtime of this function! Default: True
     method : {'original', 'vasa', 'hungarian'}, optional
         Method by which to match non- and rotated coordinates. Specifying
-        'original' will use the method described in [ST1]_. Specfying 'vasa'
-        will use the method described in [ST4]_. Specfying 'hungarian' will use
-        the Hungarian algorithm to minimize the global cost of reassignment
-        (will dramatically increase runtime). Default: 'original'
+        'original' will use the method described in
+        :cite:`alexanderbloch2018testing`. Specfying 'vasa' will use the
+        method described in :cite:`vasa2017adolescent`. Specfying
+        'hungarian' will use the Hungarian algorithm to minimize the global
+        cost of reassignment (will dramatically increase runtime).
+        Default: 'original'
     seed : {int, np.random.RandomState instance, None}, optional
         Seed for random number generation. Default: None
     verbose : bool, optional
@@ -271,18 +272,14 @@ def gen_spinsamples(coords, hemiid, n_rotate=1000, check_duplicates=True,
                [3]])
 
     Note that setting this parameter may increase the runtime of the function
-    (especially for `method='hungarian'`). Refer to [ST1]_ for information on
-    why the default suffices in most cases.
+    (especially for `method='hungarian'`). Refer to
+    :cite:`alexanderbloch2018testing` for information on why the default
+    suffices in most cases.
 
     For the original MATLAB implementation of this function refer to [ST5]_.
 
     References
     ----------
-    .. [ST1] Alexander-Bloch, A., Shou, H., Liu, S., Satterthwaite, T. D.,
-       Glahn, D. C., Shinohara, R. T., Vandekar, S. N., & Raznahan, A. (2018).
-       On testing for spatial correspondence between maps of human brain
-       structure and function. NeuroImage, 178, 540-51.
-
     .. [ST2] Blaser, R., & Fryzlewicz, P. (2016). Random Rotation Ensembles.
        Journal of Machine Learning Research, 17(4), 1-26.
 
@@ -290,11 +287,6 @@ def gen_spinsamples(coords, hemiid, n_rotate=1000, check_duplicates=True,
        Auzias, G., & Germanaud, D. (2018). SPANOL (SPectral ANalysis of Lobes):
        A Spectral Clustering Framework for Individual and Group Parcellation of
        Cortical Surfaces in Lobes. Frontiers in Neuroscience, 12, 354.
-
-    .. [ST4] Váša, F., Seidlitz, J., Romero-Garcia, R., Whitaker, K. J.,
-       Rosenthal, G., Vértes, P. E., ... & Jones, P. B. (2018). Adolescent
-       tuning of association cortex in human structural brain networks.
-       Cerebral Cortex, 28(1), 281-294.
 
     .. [ST5] https://github.com/spin-test/spin-test
     """
