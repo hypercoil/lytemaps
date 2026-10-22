@@ -16,6 +16,7 @@ from .atlases import DENSITIES
 from .utils import _get_token
 
 HEROKU = 'https://neuromaps-web.herokuapp.com'
+"""URL of the neuromaps-web server that receives uploads."""
 VERT_MAP = {
     163842: '164k',
     40962: '41k',
@@ -25,7 +26,9 @@ VERT_MAP = {
     4002: '4k',
     2562: '3k'
 }
+"""Density label of each vertex count accepted for upload."""
 REV_VERT_MAP = {v: k for k, v in VERT_MAP.items()}
+"""Vertex count of each density label in :data:`VERT_MAP`."""
 
 
 def upload_annotation(files, user, osf_token=None, nmweb_token=None):

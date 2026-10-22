@@ -13,7 +13,13 @@ import pooch
 import requests
 
 RESTRICTED = ["grh4d"]
-BASE_URL = 'https://files.osf.io/v1/resources/' # Not currently used
+"""OSF projects whose files require an OSF token."""
+BASE_URL = 'https://files.osf.io/v1/resources/'
+"""Base URL of the OSF storage API.
+
+Unused by :data:`ATLASES` and :data:`ANNOTATIONS`, whose registries give
+the URL of every file.
+"""
 
 
 def _osfify_urls(data: Any, return_restricted: bool = True) -> Any:
@@ -146,6 +152,11 @@ ATLASES = pooch.create(
     urls=_ATLAS_URLS,
     env='NEUROMAPS_DATA',
 )
+"""pooch registry of the template atlases.
+
+The files are cached in ``neuromaps`` in the user cache directory, or in
+``$NEUROMAPS_DATA``.
+"""
 ANNOTATIONS = pooch.create(
     path=pooch.os_cache('neuromaps/annotations'),
     base_url=BASE_URL,
@@ -158,6 +169,11 @@ ANNOTATIONS = pooch.create(
     urls=_ANNOTATIONS_URLS,
     env='NEUROMAPS_DATA',
 )
+"""pooch registry of the brain annotations.
+
+The files are cached in ``neuromaps/annotations`` in the user cache
+directory, or in ``$NEUROMAPS_DATA``.
+"""
 
 
 def get_dataset_info(

@@ -17,6 +17,10 @@ from .utils import (
 MATCH = re.compile(
     r'source-(\S+)_desc-(\S+)_space-(\S+)_(?:den|res)-(\d+[k|m]{1,2})_'
 )
+"""Pattern of an annotation filename.
+
+The groups are ``source``, ``desc``, ``space`` and ``den`` or ``res``.
+"""
 
 
 def _groupby_match(

@@ -41,17 +41,35 @@ from .utils import Tensor, get_coor, run, tmpname
 METRICRESAMPLE = 'wb_command -metric-resample {metric} {src} {trg} ' \
                  'ADAP_BARY_AREA {out} -area-metrics {srcarea} {trgarea} ' \
                  '-current-roi {srcmask}'
+"""``wb_command`` template that resamples a metric between spheres.
+
+The resampling is adaptive barycentric, area-weighted, and restricted to
+the source medial-wall mask.
+"""
 LABELRESAMPLE = 'wb_command -label-resample {metric} {src} {trg} ' \
                 'ADAP_BARY_AREA {out} -area-metrics {srcarea} {trgarea} ' \
                 '-current-roi {srcmask}'
+"""``wb_command`` template that resamples a label file between spheres.
+
+The options are those of :data:`METRICRESAMPLE`.
+"""
 MASKSURF = 'wb_command -metric-mask {out} {trgmask} {out}'
+"""``wb_command`` template that masks `out` with the target medial wall."""
 SURFFMT = 'tpl-{space}{trg}_den-{den}_hemi-{hemi}_sphere.surf.gii'
+"""Filename template of the sphere of `space`.
+
+`trg` is ``''``, or ``_space-<space>`` for the sphere of `space` registered
+to another space.
+"""
 VAFMT = 'tpl-{space}_den-{den}_hemi-{hemi}_desc-vaavg_midthickness.shape.gii'
+"""Filename template of the average vertex area of `space`."""
 MLFMT = 'tpl-{space}_den-{den}_hemi-{hemi}_desc-nomedialwall_dparc.label.gii'
+"""Filename template of the medial-wall mask of `space`."""
 DENSITY_MAP = {
     642: '1k', 2562: '3k', 4002: '4k', 7842: '8k', 10242: '10k',
     32492: '32k', 40962: '41k', 163842: '164k'
 }
+"""Density label of each standard vertex count of one hemisphere."""
 
 
 def _estimate_density(data, hemi=None):

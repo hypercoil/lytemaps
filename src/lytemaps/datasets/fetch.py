@@ -36,8 +36,8 @@ from ..types import (
 )
 from . import templateflow as tf_backend
 
-# Return type of the fetchers: a path or spec, or a list of them.
 FetchReturn = Path | list[Path] | Spec | list[Spec]
+"""Return type of the fetchers: a path or spec, or a list of them."""
 
 
 def _spec_class_for(context: Context) -> type[Spec]:

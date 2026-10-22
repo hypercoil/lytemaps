@@ -15,16 +15,19 @@ from .utils import (
 )
 
 SURFACE = namedtuple('Surface', ('L', 'R'))
+"""Named tuple of the left and right hemisphere files of a surface."""
 ALIAS = dict(
     fslr='fsLR', fsavg='fsaverage', mni152='MNI152', mni='MNI152',
     FSLR='fsLR', CIVET='civet'
 )
+"""Canonical atlas name of each alias."""
 DENSITIES = dict(
     civet=['41k', '164k'],
     fsaverage=['3k', '10k', '41k', '164k'],
     fsLR=['4k', '8k', '32k', '164k'],
     MNI152=['1mm', '2mm', '3mm'],
 )
+"""Available densities, or resolutions for MNI152, of each atlas."""
 
 
 _atlas_docs = dict(

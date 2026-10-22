@@ -15,6 +15,7 @@ PARCIGNORE = [
     'unknown', 'corpuscallosum', 'Background+FreeSurfer_Defined_Medial_Wall',
     '???', 'Unknown', 'Medial_wall', 'Medial wall', 'medial_wall'
 ]
+"""Label names treated as background: unknown and medial-wall labels."""
 
 
 def construct_surf_gii(vert, tri):
