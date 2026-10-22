@@ -1,7 +1,5 @@
 # -*- coding: utf-8 -*-
-"""
-Functions for working with CIVET data
-"""
+"""Readers of CIVET surfaces and surface maps, and resampling between them."""
 
 import os
 
@@ -11,20 +9,19 @@ from .points import get_shared_triangles, which_triangle
 
 
 def read_civet_surf(fname):
-    """
-    Reads a CIVET-style .obj geometry file
+    """Read a CIVET ``.obj`` surface mesh.
 
     Parameters
     ----------
-    fname : str or os.PathLike
-        Filepath to .obj file
+    fname
+        Path to the ``.obj`` file.
 
     Returns
     -------
-    vertices : (N, 3)
-        Vertices of surface mesh
-    triangles : (T, 3)
-        Triangles comprising surface mesh
+    vertices
+        Vertex coordinates, ``(N, 3)``.
+    triangles
+        Triangles as vertex indices, ``(T, 3)``.
     """
 
     k, polygons = 0, []
@@ -46,22 +43,25 @@ def read_civet_surf(fname):
 
 
 def read_surfmap(surfmap):
-    """
-    Reads surface map from CIVET
+    """Read a CIVET surface mapping file.
+
+    Each row maps a control vertex of the target surface into a triangle of
+    the source surface, given by the edge ``(v0, v1)`` and barycentric
+    weights.
 
     Parameters
     ----------
-    surfmap : str or os.PathLike
-        Surface mapping file to be loaded
+    surfmap
+        Path to the surface mapping file.
 
     Returns
     -------
-    control : (N,) array_like
-        Control vertex IDs
-    v0, v1 : (N,) array_like
-        Target vertex IDs
-    t : (N, 3) array_like
-        Resampling weights
+    control
+        Control vertex indices on the target surface, ``(N,)``.
+    v0, v1
+        Vertex indices of a source edge, ``(N,)`` each.
+    t
+        Barycentric weights, ``(N, 3)``; each row sums to 1.
     """
 
     control, v0, v1, t1, t2 = np.loadtxt(surfmap, skiprows=4).T
@@ -74,26 +74,33 @@ def read_surfmap(surfmap):
 
 
 def resample_surface_map(source, morph, target, surfmap):
-    """
-    Resamples `morph` data defined on `source` surface to `target` surface
+    """Resample `morph` from the `source` surface to the `target` surface.
 
-    Uses `surfmap` to define mapping
-
-    Inputs
-    ------
-    source : str or os.PathLike
-        Path to surface file on which `morph` is defined
-    morph : str or os.PathLike
-        Path to morphology data defined on `source` surface
-    target : str or os.PathLike
-        Path to surface file on which to resample `morph` data
-    surfmap : str or os.PathLike
-        Path to surface mapping file defining transformation (CIVET style)
+    Parameters
+    ----------
+    source
+        Source surface: a path to a CIVET ``.obj`` file, or a
+        ``(vertices, triangles)`` pair.
+    morph
+        Per-vertex data on `source`: a path to a text file, or an ``(N,)``
+        array.
+    target
+        Target surface: a path to a CIVET ``.obj`` file, or a
+        ``(vertices, triangles)`` pair.
+    surfmap
+        CIVET surface mapping from `source` to `target`: a path, or the
+        return of :func:`read_surfmap`.
 
     Returns
     -------
-    resampled : np.ndarray
-        Provided `morph` data resampled to `target` surface
+    np.ndarray
+        `morph` on `target`.
+
+    Raises
+    ------
+    ValueError
+        If `morph` and `source`, or `surfmap` and `target`, differ in the
+        number of vertices.
     """
 
     if isinstance(source, (str, os.PathLike)):

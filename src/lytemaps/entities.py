@@ -1,65 +1,44 @@
-"""Canonical entity vocabulary for lytemaps queries.
+"""Canonical entity vocabulary of lytemaps queries.
 
-Both templateflow and neuromaps organise their resources by a
-BIDS-like grammar, but the two grammars disagree on entity names
-and on which entities are even meaningful for which queries.
-This module reconciles them under a single canonical vocabulary
-that the rest of lytemaps uses internally.
+templateflow and neuromaps name their resources by BIDS-like grammars
+that differ in entity names, and in which entities apply to which
+queries. Queries are normalised to one canonical vocabulary, mostly that
+of templateflow filenames:
 
-The canonical names (mostly aligned with templateflow's filename
-grammar) and their accepted aliases are:
+- ``template``: template identifier (``fsLR``, ``MNI152NLin2009cAsym``,
+  ``NMT31Sym``, ...)
+- ``atlas``: parcellation name (``Schaefer2018``, ``Lausanne2018``,
+  ``HCP``, ...)
+- ``cohort``: developmental cohort index
+- ``density`` (alias ``den``): surface vertex density (``32k``, ``164k``,
+  ...)
+- ``resolution`` (alias ``res``): templateflow resolution index of a
+  volume (``1``, ``2``, ...)
+- ``hemi``: ``L`` or ``R``
+- ``desc``: free-form descriptor
+- ``suffix``: file suffix (``T1w``, ``pial``, ``dseg``, ``xfm``, ...)
+- ``extension``: file extension (``.nii.gz``, ``.surf.gii``, ...)
+- ``label``: tissue or region label (``GM``, ``WM``, ...)
+- ``scale``: Schaefer or Lausanne scale
+- ``segmentation``: atlas variant (``7n``, ``17n``, ``aparc``)
+- ``space``: coordinate space, by context (see below)
+- ``source``, ``tags``: annotation provenance and tags (neuromaps only)
+- ``from_template`` (alias ``from``), ``to_template`` (alias ``to``),
+  ``mode``: transform entities
 
-- ``template``        — canonical for template ID (``fsLR``,
-                        ``MNI152NLin2009cAsym``, ``NMT31Sym``, …)
-- ``atlas``           — parcellation name (``Schaefer2018``,
-                        ``Lausanne2018``, ``HCP``, …)
-- ``cohort``          — developmental cohort index
-- ``density``         (alias: ``den``) — surface vertex density
-                        (``32k``, ``164k``, …)
-- ``resolution``      (alias: ``res``) — volume voxel size
-                        (``1``, ``2``, …)
-- ``hemi``            — ``L`` / ``R``
-- ``desc``            — free-form descriptor
-- ``suffix``          — file suffix (``T1w``, ``pial``, ``dseg``,
-                        ``xfm``, …)
-- ``extension``       — file extension (``.nii.gz``, ``.surf.gii``,
-                        ``.label.gii``, …)
-- ``label``           — tissue/region label (``GM``, ``WM``, …)
-- ``scale``           — Schaefer/Lausanne scale
-- ``segmentation``    — atlas variant (``7n``, ``17n``, ``aparc``)
-- ``space``           — coordinate-system identifier; meaningful
-                        on its own only for annotations and
-                        transforms (see below)
-- ``source``          — annotation provenance (neuromaps-only)
-- ``tags``            — annotation tag list (neuromaps-only)
-- ``from_template``,
-  ``to_template``,
-  ``mode``            — transform-file entities
+The meaning of ``space`` depends on the context, the ``context`` argument
+of :func:`normalise` and the ``fetch_type`` of :func:`validate_query`
+(:data:`CONTEXT_ALIASES`):
 
-Context-sensitive aliasing
-==========================
-
-The neuromaps annotation namespace uses ``space=`` to mean "the
-template the annotation lives in" — that is, ``space=`` is a
-synonym of ``template=`` in annotation queries. Templateflow
-treats ``space=`` and ``template=`` as *both* meaningful and
-distinct (e.g., a Schaefer file under ``tpl-fsLR`` with
-``space-MNI152NLin6Asym`` recording the resampling target).
-
-To disambiguate, ``normalise`` and ``validate_query`` take a
-``context=`` argument:
-
-- ``context='template'`` (default) — ``space=`` is rewritten to
-  ``template=``. This is the templateflow-flavoured default.
-- ``context='annotation'`` — ``space=`` stays as a separate
-  canonical entity.
-- ``context='atlas'`` — same as ``'template'`` (atlases live
-  inside templates).
-- ``context='transform'`` — ``space=`` stays as-is (it can
-  denote either the source or target space depending on the
-  containing call).
-
-The contextual map is :data:`CONTEXT_ALIASES`.
+- ``'template'`` (the default) and ``'atlas'``: ``space`` is rewritten to
+  ``template``.
+- ``'surface'``: ``space`` is a separate entity, selecting a registered
+  sphere (``space='fsLR'``) or, with ``space=None``, the template-native
+  sphere.
+- ``'annotation'``: ``space`` is a separate entity, the template of the
+  annotation.
+- ``'transform'``: ``space`` is kept, and denotes the source or the target
+  space, depending on the call.
 """
 from __future__ import annotations
 
@@ -92,8 +71,7 @@ CANONICAL_ENTITIES: Final[frozenset[str]] = frozenset(
         "mode",
     }
 )
-"""The full canonical vocabulary. Every accepted query key
-normalises to one of these names."""
+"""Canonical entity names; every accepted query key normalises to one."""
 
 
 ALIASES: Final[Mapping[str, str]] = {
@@ -110,6 +88,11 @@ ALIASES: Final[Mapping[str, str]] = {
 
 
 Context = Literal["template", "atlas", "annotation", "transform", "surface"]
+"""Kind of resource a query asks for.
+
+The context selects the aliases (:data:`CONTEXT_ALIASES`) and the required
+entities of the query.
+"""
 
 
 CONTEXT_ALIASES: Final[Mapping[Context, Mapping[str, str]]] = {
@@ -119,21 +102,24 @@ CONTEXT_ALIASES: Final[Mapping[Context, Mapping[str, str]]] = {
     "annotation": {},
     "transform": {},
 }
-"""Context-sensitive aliases applied on top of :data:`ALIASES`.
-For ``template`` and ``atlas`` contexts, ``space=`` is rewritten
-to ``template=`` — the templateflow shorthand where "MNI152
-space" means "the MNI152 template." For ``surface``,
-``annotation`` and ``transform`` contexts, ``space=`` stays as a
-distinct canonical entity: it filters the BIDS ``space-X``
-filename entity, which on surfaces distinguishes the bare
-template-native sphere from registered counterparts
-(``tpl-fsaverage_space-fsLR_..._sphere.surf.gii``)."""
+"""Aliases applied per context, after :data:`ALIASES`.
+
+In the ``template`` and ``atlas`` contexts, ``space`` is rewritten to
+``template``, after the templateflow usage in which "MNI152 space" means
+the MNI152 template. In the ``surface``, ``annotation`` and ``transform``
+contexts, ``space`` is a canonical entity of its own: it filters on the
+BIDS ``space-X`` filename entity, which for surfaces distinguishes the
+template-native sphere from registered spheres
+(``tpl-fsaverage_space-fsLR_..._sphere.surf.gii``).
+"""
 
 
 HEMI_VALUES: Final[frozenset[str]] = frozenset({"L", "R"})
-"""Accepted values for the ``hemi`` entity. Hemisphere ``B``
-(both) is intentionally rejected — callers asking for both
-hemispheres pass ``hemi=None`` (no constraint)."""
+"""Accepted values of the ``hemi`` entity.
+
+``'B'`` (both hemispheres) is not accepted; ``hemi=None`` places no
+constraint on the hemisphere.
+"""
 
 
 MODE_VALUES: Final[frozenset[str]] = frozenset({"image", "points"})
@@ -167,34 +153,29 @@ def normalise(
 ) -> dict[str, Any]:
     """Normalise a free-form query to canonical entity names.
 
-    - ``None``-valued entries are dropped.
-    - Aliases (``den`` → ``density``, ``res`` → ``resolution``,
-      ``from`` → ``from_template``, ``to`` → ``to_template``)
-      are rewritten.
-    - Context-sensitive aliases apply on top: in template/atlas/
-      surface contexts, ``space=`` is treated as
-      ``template=``; in annotation/transform contexts it
-      stays as ``space``.
-    - Any key that doesn't resolve to a canonical entity raises
-      ``ValueError`` with a hint listing the canonical names.
+    - Entries that are None are dropped, except ``space`` in the surface
+      context, where ``space=None`` selects the template-native surface.
+    - The aliases of :data:`ALIASES` (``den``, ``res``, ``from``, ``to``) are
+      rewritten, then those of :data:`CONTEXT_ALIASES`: in the template and
+      atlas contexts ``space`` becomes ``template``.
 
     Parameters
     ----------
-    query : Mapping[str, Any]
-        The raw user query.
-    context : Context
-        Disambiguates context-sensitive aliasing. Defaults to
-        ``'template'``, the templateflow-flavoured idiom.
+    query
+        Query, by entity name or alias.
+    context
+        Kind of resource, which selects the context aliases.
 
     Returns
     -------
     dict[str, Any]
-        The canonicalised query, ready for backend dispatch.
+        The canonicalised query.
 
     Raises
     ------
     ValueError
-        If a key resolves to no canonical name.
+        If a key resolves to no canonical entity; the message lists the
+        canonical entities.
     """
     context_aliases = CONTEXT_ALIASES.get(context, {})
     out: dict[str, Any] = {}
@@ -210,7 +191,7 @@ def normalise(
                 f"{sorted(CANONICAL_ENTITIES)}."
             )
         # ``None`` values are dropped in every context except
-        # ``surface``, where ``space=None`` is *meaningful* — it
+        # ``surface``, where ``space=None`` is *meaningful* -- it
         # filters for files with no ``space-X`` filename entity
         # (the bare template-native surface, e.g. fsLR's
         # ``tpl-fsLR_..._sphere.surf.gii`` as opposed to the
@@ -230,28 +211,31 @@ def validate_query(
     *,
     fetch_type: Context,
 ) -> None:
-    """Validate a canonicalised query against the rules for its
-    fetch type.
+    """Validate a canonicalised query against the rules of its fetch type.
 
-    Checks:
-    - Required entities are present.
-    - ``hemi`` is one of ``'L'`` / ``'R'`` if supplied.
-    - ``mode`` is one of ``'image'`` / ``'points'`` if supplied.
-    - ``resolution`` is coerceable to int.
-    - Surface queries that supply ``extension`` accept GIfTI-
-      compatible extensions only.
+    The rules:
+
+    - the entities required by `fetch_type` are present (``template`` for
+      template queries; ``template`` and ``atlas`` for atlas queries;
+      ``template`` and ``hemi`` for surface queries; ``from_template`` and
+      ``to_template`` for transform queries);
+    - ``hemi``, if given, is ``'L'`` or ``'R'``;
+    - ``mode``, if given, is ``'image'`` or ``'points'``;
+    - ``resolution``, if given, converts to int;
+    - for surface queries, ``extension``, if given, is a GIFTI extension
+      (``.surf.gii``, ``.func.gii``, ``.shape.gii`` or ``.label.gii``).
 
     Parameters
     ----------
-    query : Mapping[str, Any]
-        A *canonicalised* query (use :func:`normalise` first).
-    fetch_type : Context
-        Which fetch is being performed.
+    query
+        Query canonicalised by :func:`normalise`.
+    fetch_type
+        Kind of resource.
 
     Raises
     ------
     ValueError
-        On any rule violation, with an actionable message.
+        If a rule is broken.
     """
     required = _REQUIRED_BY_CONTEXT.get(fetch_type, frozenset())
     missing = required - query.keys()

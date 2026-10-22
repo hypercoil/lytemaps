@@ -1,16 +1,14 @@
-"""TemplateFlow adapter for lytemaps queries.
+"""TemplateFlow backend of the unified fetcher.
 
-This module is the *only* place lytemaps touches the
-``templateflow.api`` surface. It translates canonical lytemaps
-entity queries (via :mod:`lytemaps.entities`) into templateflow's
-keyword surface, runs the query against templateflow's offline
-skel (for existence checks) or its S3 backend (for actual
-downloads), and reshapes the result into a uniform list-of-Paths.
+Canonical queries (:mod:`lytemaps.entities`) are translated into
+templateflow keyword arguments. The templateflow client ships a skeleton
+of zero-byte placeholder files:
 
-The templateflow client itself ships a zero-byte skel that lets
-us answer "does templateflow have this resource?" without
-network traffic; ``try_match`` exploits that. Only ``fetch``
-triggers real downloads.
+- :func:`try_match` matches a query against the skeleton, offline.
+- :func:`fetch` downloads the matching files from templateflow's S3 store
+  and returns their paths.
+
+All access to ``templateflow.api`` in lytemaps goes through this module.
 """
 from __future__ import annotations
 
@@ -21,21 +19,13 @@ from typing import Any, Mapping
 
 @dataclass(frozen=True)
 class MatchResult:
-    """The result of asking the backend "do you have this?".
-
-    Attributes
-    ----------
-    found : bool
-        True if at least one file in templateflow's skel matches
-        the query.
-    paths : tuple[Path, ...]
-        The matching paths, drawn from the skel. These are
-        always real paths on disk (the skel makes them zero-byte
-        placeholders until ``fetch`` triggers the real download).
-    """
+    """Result of an offline match of a query against templateflow."""
 
     found: bool = False
+    """True if at least one file of templateflow's skeleton matches."""
     paths: tuple[Path, ...] = field(default_factory=tuple)
+    """Matching paths on disk; zero-byte placeholders until :func:`fetch`
+    downloads them."""
 
 
 # ---------------------------------------------------------------------------
@@ -59,7 +49,7 @@ def _api():
 # ---------------------------------------------------------------------------
 #
 # Most lytemaps canonical entities have matching templateflow
-# keyword names — but a few don't. ``space`` is a separate
+# keyword names -- but a few don't. ``space`` is a separate
 # templateflow entity (it can co-exist with ``template``);
 # annotation/neuromaps-only entities (``source``, ``tags``) are
 # stripped because templateflow doesn't index them.
@@ -79,7 +69,7 @@ _LYTEMAPS_TO_TF: Mapping[str, str] = {
     "scale": "scale",
     "segmentation": "segmentation",
     "space": "space",
-    # Transform entities — templateflow uses ``from`` / ``to``,
+    # Transform entities -- templateflow uses ``from`` / ``to``,
     # but the keyword args accept underscore-prefixed names too.
     # We translate to the unambiguous keyword names that pyBIDS
     # accepts. ``from`` is a Python reserved word so the
@@ -96,32 +86,25 @@ _LYTEMAPS_ONLY = frozenset({"source", "tags"})
 
 
 def to_templateflow_kwargs(query: Mapping[str, Any]) -> dict[str, Any]:
-    """Translate a canonicalised lytemaps query into the
-    keyword-argument dict that ``templateflow.api.ls`` /
-    ``templateflow.api.get`` accept.
+    """Translate a canonicalised query into templateflow keyword arguments.
 
-    Lytemaps entities templateflow doesn't index
-    (``source``, ``tags``) are dropped.
-
-    Transform queries: templateflow xfm files don't carry a
-    ``to-`` entity in their filenames (the target template is
-    implicit via the directory ``tpl-<target>/``). When both
-    ``template`` and ``to_template`` are present, this function
-    drops ``to_template`` since the templateflow index has no
-    column to match it against.
+    The keywords are those of ``templateflow.api.ls`` and
+    ``templateflow.api.get``. Entities that templateflow does not index
+    (``source``, ``tags``) are dropped. The filenames of templateflow
+    transforms encode no ``to-`` entity, the target template being the
+    directory ``tpl-<target>/``; when both ``template`` and ``to_template``
+    are present, ``to_template`` is dropped because templateflow cannot match
+    on it.
 
     Parameters
     ----------
-    query : Mapping[str, Any]
-        A query already canonicalised by
-        :func:`lytemaps.entities.normalise`.
+    query
+        Query canonicalised by :func:`lytemaps.entities.normalise`.
 
     Returns
     -------
     dict[str, Any]
-        The kwargs to pass to ``templateflow.api.get`` /
-        ``templateflow.api.ls``. The ``template`` value is
-        carried under its own key (not as a positional argument).
+        Keyword arguments, with ``template`` as a keyword.
     """
     out: dict[str, Any] = {}
     has_template = "template" in query
@@ -129,14 +112,14 @@ def to_templateflow_kwargs(query: Mapping[str, Any]) -> dict[str, Any]:
         if key in _LYTEMAPS_ONLY:
             continue
         # Drop ``to_template`` when ``template`` is already
-        # supplied — templateflow's xfm filenames don't encode
+        # supplied -- templateflow's xfm filenames don't encode
         # a ``to-`` entity (it's implicit in the parent dir).
         if key == "to_template" and has_template:
             continue
         tf_key = _LYTEMAPS_TO_TF.get(key)
         if tf_key is None:
             # An entity templateflow doesn't recognise. Skip
-            # silently — the unified fetcher's templateflow path
+            # silently -- the unified fetcher's templateflow path
             # is offered first; if templateflow can't match, the
             # fetcher falls back to OSF.
             continue
@@ -150,16 +133,22 @@ def to_templateflow_kwargs(query: Mapping[str, Any]) -> dict[str, Any]:
 
 
 def try_match(query: Mapping[str, Any]) -> MatchResult:
-    """Ask templateflow "do you have files matching this?" offline.
+    """Match `query` against templateflow's local skeleton, offline.
 
-    Uses ``templateflow.api.ls`` against the lazy skel. No
-    network traffic. Returns a :class:`MatchResult` with the
-    matching paths (zero-byte placeholders until fetched).
+    A query with an entity that templateflow does not index (``source``,
+    ``tags``), an empty query, and a query that templateflow fails to
+    evaluate (such as one naming an unknown template) match nothing.
 
-    If the query mentions any lytemaps-only entity
-    (``source``, ``tags``) we skip templateflow entirely —
-    the templateflow corpus doesn't carry that information
-    so any match would be coincidental.
+    Parameters
+    ----------
+    query
+        Query canonicalised by :func:`lytemaps.entities.normalise`.
+
+    Returns
+    -------
+    MatchResult
+        The matching paths, zero-byte placeholders until :func:`fetch`
+        downloads them.
     """
     if any(k in _LYTEMAPS_ONLY for k in query):
         return MatchResult(found=False)
@@ -173,7 +162,7 @@ def try_match(query: Mapping[str, Any]) -> MatchResult:
         paths = api.ls(**tf_kwargs)
     except Exception:
         # pyBIDS occasionally raises when given an unknown
-        # template name. Treat as a no-match — let the next
+        # template name. Treat as a no-match -- let the next
         # backend in the chain handle it.
         return MatchResult(found=False)
     if not paths:
@@ -185,17 +174,24 @@ def try_match(query: Mapping[str, Any]) -> MatchResult:
 
 
 def fetch(query: Mapping[str, Any]) -> list[Path]:
-    """Resolve a templateflow query, downloading any missing
-    bytes via templateflow's S3 backend.
+    """Resolve `query` with templateflow, downloading any missing files.
 
-    The returned list is always a list, even when a single file
-    matches. The unified fetcher collapses to a single Path at
-    the public surface when appropriate.
+    Parameters
+    ----------
+    query
+        Query canonicalised by :func:`lytemaps.entities.normalise`.
+
+    Returns
+    -------
+    list of pathlib.Path
+        Paths to the matching files; a list even for a single file.
 
     Raises
     ------
     FileNotFoundError
-        If templateflow's index has no match for the query.
+        If no entity of `query` is indexed by templateflow.
+    Exception
+        Raised by templateflow if no file matches.
     """
     tf_kwargs = to_templateflow_kwargs(query)
     if not tf_kwargs:
@@ -211,14 +207,24 @@ def fetch(query: Mapping[str, Any]) -> list[Path]:
 
 
 def get_metadata(template: str) -> dict[str, Any]:
-    """Return the parsed ``template_description.json`` for
-    ``template``."""
+    """Return the parsed ``template_description.json`` of `template`.
+
+    Parameters
+    ----------
+    template
+        Templateflow template identifier.
+
+    Returns
+    -------
+    dict[str, Any]
+        The template description.
+    """
     api = _api()
     return dict(api.get_metadata(template))
 
 
 _SPECIES_ALIASES: Mapping[str, tuple[str, ...]] = {
-    # Common name → substrings that should match in the
+    # Common name -> substrings that should match in the
     # descriptor's ``Species`` field (case-insensitive).
     "human":     ("homo sapiens", "human"),
     "macaque":   ("macaca", "macaque", "rhesus"),
@@ -229,13 +235,20 @@ _SPECIES_ALIASES: Mapping[str, tuple[str, ...]] = {
 
 
 def available_templates(species: str | None = None) -> list[str]:
-    """List every template templateflow indexes.
+    """List the templates templateflow indexes, sorted.
 
-    If ``species`` is given, only templates whose
-    ``template_description.json`` ``Species`` field matches are
-    returned. Both common names (``"human"``, ``"macaque"``,
-    ``"mouse"``, ``"rat"``, ``"marmoset"``) and scientific names
-    (``"homo sapiens"``, etc.) are accepted, case-insensitively.
+    Parameters
+    ----------
+    species
+        If given, keep the templates whose ``Species`` description contains
+        it, case-insensitively. The common names ``'human'``, ``'macaque'``,
+        ``'marmoset'``, ``'rat'`` and ``'mouse'`` also match the scientific
+        names.
+
+    Returns
+    -------
+    list of str
+        Template identifiers.
     """
     api = _api()
     names: list[str] = sorted(api.templates())
@@ -258,9 +271,17 @@ def available_templates(species: str | None = None) -> list[str]:
 
 
 def available_atlases(template: str | None = None) -> list[str]:
-    """List the atlases templateflow indexes for a given
-    template (or every atlas-bearing file if ``template`` is
-    None).
+    """List the atlases templateflow indexes.
+
+    Parameters
+    ----------
+    template
+        If given, list the atlases of this template only.
+
+    Returns
+    -------
+    list of str
+        Atlas names.
     """
     api = _api()
     if template is not None:

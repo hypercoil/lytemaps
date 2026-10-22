@@ -1,6 +1,13 @@
 # -*- coding: utf-8 -*-
-"""
-Functionality for transforming files between spaces
+"""Transformation of brain maps between template spaces.
+
+- ``mni152_to_<space>`` projects an MNI152 volume to the CIVET, fsaverage
+  or fsLR surface by registration fusion.
+- ``<space>_to_<space>`` resamples surface data between the CIVET,
+  fsaverage and fsLR surfaces, or between densities of one of them, with
+  Connectome Workbench (``wb_command`` on the ``PATH``).
+
+The atlases and registration-fusion files are downloaded on first use.
 """
 
 import os
@@ -34,40 +41,58 @@ from .utils import Tensor, get_coor, run, tmpname
 METRICRESAMPLE = 'wb_command -metric-resample {metric} {src} {trg} ' \
                  'ADAP_BARY_AREA {out} -area-metrics {srcarea} {trgarea} ' \
                  '-current-roi {srcmask}'
+"""``wb_command`` template that resamples a metric between spheres.
+
+The resampling is adaptive barycentric, area-weighted, and restricted to
+the source medial-wall mask.
+"""
 LABELRESAMPLE = 'wb_command -label-resample {metric} {src} {trg} ' \
                 'ADAP_BARY_AREA {out} -area-metrics {srcarea} {trgarea} ' \
                 '-current-roi {srcmask}'
+"""``wb_command`` template that resamples a label file between spheres.
+
+The options are those of :data:`METRICRESAMPLE`.
+"""
 MASKSURF = 'wb_command -metric-mask {out} {trgmask} {out}'
+"""``wb_command`` template that masks `out` with the target medial wall."""
 SURFFMT = 'tpl-{space}{trg}_den-{den}_hemi-{hemi}_sphere.surf.gii'
+"""Filename template of the sphere of `space`.
+
+`trg` is ``''``, or ``_space-<space>`` for the sphere of `space` registered
+to another space.
+"""
 VAFMT = 'tpl-{space}_den-{den}_hemi-{hemi}_desc-vaavg_midthickness.shape.gii'
+"""Filename template of the average vertex area of `space`."""
 MLFMT = 'tpl-{space}_den-{den}_hemi-{hemi}_desc-nomedialwall_dparc.label.gii'
+"""Filename template of the medial-wall mask of `space`."""
 DENSITY_MAP = {
     642: '1k', 2562: '3k', 4002: '4k', 7842: '8k', 10242: '10k',
     32492: '32k', 40962: '41k', 163842: '164k'
 }
+"""Density label of each standard vertex count of one hemisphere."""
 
 
 def _estimate_density(data, hemi=None):
-    """
-    Tries to estimate standard density of `data`
+    """Infer the standard density of each surface map in `data`.
 
     Parameters
     ----------
-    data : (2,) tuple of (2,) tuple of str or os.PathLike or nib.GiftiImage
-        Input data for (src, trg), where src and trg are len-2 tuples of images
-    hemi : {'L', 'R'}, optional
-        If entries of `data` are not tuples this specifies the hemisphere the
-        data represent. Default: None
+    data
+        Maps: each a density string, which is returned as is, or a path or
+        image, or a ``(L, R)`` tuple of them.
+    hemi
+        Hemisphere of maps given as single images.
 
     Returns
     -------
-    density : tuple-of-str
-        Tuple of strings representing approximate density of data
+    tuple of str
+        Density of each map (``'32k'``, ...).
 
     Raises
     ------
     ValueError
-        If density of `data` is not one of the standard expected values
+        If the two hemispheres of a map differ in vertex count, or a vertex
+        count is not standard.
     """
 
     densities = tuple()
@@ -107,33 +132,36 @@ def _regfusion_project(
     mask: Optional[Tensor] = None,
     threshold: Optional[Union[float, int]] = None,
 ) -> nib.GiftiImage:
-    """
-    Project `data` to `ras` space using regfusion
+    """Interpolate the volume `data` at the MNI152 positions `ras`.
 
     Parameters
     ----------
-    data : (X, Y, Z[, V]) array_like
-        Input (volumetric) data to be projected to the surface
-    ras : (N, 3) array_like
-        Coordinates of surface points derived from registration fusion
-    affine (4, 4) array_like
-        Affine mapping `data` to `ras`-space coordinates
-    mask: (X, Y, Z) array_like, optional
-        Mask for `data` to be projected to the surface. This can be used to
-        ensure that only data within a certain region is projected to the
-        surface, e.g. so that the surface isn't populated with zeros. `mask`
-        and `threshold` work only for 3D data at the moment.
-    threshold : float or int (default: None)
-        Value for quickly generating a mask for `data` to be projected to the
-        surface. If `mask` is not None, then `threshold` is ignored. `mask`
-        and `threshold` work only for 3D data at the moment.
-    method : {'nearest', 'linear'} (default: 'linear')
-        Method for projection.
+    data
+        Volume, ``(X, Y, Z)`` or ``(X, Y, Z, V)``.
+    ras
+        MNI152 positions of the surface vertices, ``(N, 3)``.
+    affine
+        Voxel-to-world affine of `data`, ``(4, 4)``.
+    method
+        ``'linear'`` or ``'nearest'``.
+    mask
+        Mask of the voxels to interpolate from, ``(X, Y, Z)``; the vertices are
+        then interpolated from the masked voxels only, so that the voxels
+        outside the mask (zeros) do not leak onto the surface. For 3-D data
+        only.
+    threshold
+        If `mask` is None, the voxels above `threshold` are interpolated from.
+        For 3-D data only.
 
     Returns
     -------
-    projected : (N, V) array_like
-        Input `data` projected to the surface
+    nib.GiftiImage
+        Values at the vertices, ``(N,)`` or ``(N, V)``.
+
+    Raises
+    ------
+    ValueError
+        If `method` is not valid and a mask or threshold is given.
     """
 
     data, ras, affine = np.asarray(data), np.asarray(ras), np.asarray(affine)
@@ -172,24 +200,30 @@ def _vol_to_surf(
     mask: Optional[Tensor] = None,
     threshold: Optional[Union[float, int]] = None,
 ) -> Sequence[Tuple[nib.GiftiImage, nib.GiftiImage]]:
-    """
-    Projects `img` to the surface defined by `space` and `density`
+    """Project the MNI152 volume `img` to the surface of `space` at `density`.
 
     Parameters
     ----------
-    img : niimg_like, str, or os.PathLike
-        Image to be projected to the surface
-    den : str
-        Density of desired output space
-    space : str
-        Desired output space
-    method : {'nearest', 'linear'}, optional
-        Method for projection. Default: 'linear'
+    img
+        Volume in MNI152 space.
+    space
+        Surface space or its alias.
+    density
+        Density of the surface.
+    method
+        ``'linear'`` or ``'nearest'``.
+    mask, threshold
+        As in :func:`_regfusion_project`.
 
     Returns
     -------
-    projected : (2,) tuple-of-nib.GiftiImage
-        Left [0] and right [1] hemisphere projected `image` data
+    tuple of nib.GiftiImage
+        `img` on the left and right hemispheres.
+
+    Raises
+    ------
+    ValueError
+        If `space`, `density` or `method` is not valid.
     """
 
     space = ALIAS.get(space, space)
@@ -217,23 +251,31 @@ def _vol_to_surf(
 
 
 def mni152_to_civet(img, civet_density='41k', method='linear'):
-    """
-    Projects `img` in MNI152 space to CIVET surface
+    """Project `img` from MNI152 to the CIVET surface.
+
+    Registration fusion maps each vertex of the surface to an MNI152
+    position, at which `img` is interpolated.
 
     Parameters
     ----------
-    img : str or os.PathLike or niimg_like
-        Image in MNI152 space to be projected
-    civet_density : {'41k'}, optional
-        Desired output density of CIVET surface. Default: '41k'
-    method : {'nearest', 'linear'}, optional
-        Method for projection. Specify 'nearest' if `img` is a label image.
-        Default: 'linear'
+    img
+        Volume in MNI152 space: a path or ``nib.Nifti1Image``.
+    civet_density
+        Density of the CIVET surface: ``'41k'``.
+    method
+        ``'linear'``, or ``'nearest'`` for label images.
 
     Returns
     -------
-    civet : (2,) tuple-of-nib.GiftiImage
-        Projected `img` on CIVET surface
+    tuple of nib.GiftiImage
+        `img` on the left and right hemispheres.
+
+    Raises
+    ------
+    NotImplementedError
+        If `civet_density` is ``'164k'``.
+    ValueError
+        If `civet_density` or `method` is not valid.
     """
 
     if civet_density == '164k':
@@ -250,23 +292,36 @@ def mni152_to_fsaverage(
     mask: Optional[Tensor] = None,
     threshold: Optional[Union[float, int]] = None,
 ) -> Tuple[nib.GiftiImage, nib.GiftiImage]:
-    """
-    Projects `img` in MNI152 space to fsaverage surface
+    """Project `img` from MNI152 to the fsaverage surface.
+
+    Registration fusion maps each vertex of the surface to an MNI152
+    position, at which `img` is interpolated.
 
     Parameters
     ----------
-    img : str or os.PathLike or niimg_like
-        Image in MNI152 space to be projected
-    fsavg_density : {'3k', '10k', '41k', '164k'}, optional
-        Desired output density of fsaverage surface. Default: '41k'
-    method : {'nearest', 'linear'}, optional
-        Method for projection. Specify 'nearest' if `img` is a label image.
-        Default: 'linear'
+    img
+        Volume in MNI152 space: a path or ``nib.Nifti1Image``.
+    fsavg_density
+        Density of the fsaverage surface:
+        ``'3k'``, ``'10k'``, ``'41k'`` or ``'164k'``.
+    method
+        ``'linear'``, or ``'nearest'`` for label images.
+    mask
+        Mask of the voxels to interpolate from, ``(X, Y, Z)``; for a 3-D
+        volume only.
+    threshold
+        If `mask` is None, the voxels above `threshold` are interpolated from;
+        for a 3-D volume only.
 
     Returns
     -------
-    fsaverage : (2,) tuple-of-nib.GiftiImage
-        Projected `img` on fsaverage surface
+    tuple of nib.GiftiImage
+        `img` on the left and right hemispheres.
+
+    Raises
+    ------
+    ValueError
+        If `fsavg_density` or `method` is not valid.
     """
 
     return _vol_to_surf(
@@ -286,23 +341,38 @@ def mni152_to_fslr(
     mask: Optional[Tensor] = None,
     threshold: Optional[Union[float, int]] = None,
 ) -> Tuple[nib.GiftiImage, nib.GiftiImage]:
-    """
-    Projects `img` in MNI152 space to fsLR surface
+    """Project `img` from MNI152 to the fsLR surface.
+
+    Registration fusion maps each vertex of the surface to an MNI152
+    position, at which `img` is interpolated.
 
     Parameters
     ----------
-    img : str or os.PathLike or niimg_like
-        Image in MNI152 space to be projected
-    fslr_density : {'32k', '164k'}, optional
-        Desired output density of fsLR surface. Default: '32k'
-    method : {'nearest', 'linear'}, optional
-        Method for projection. Specify 'nearest' if `img` is a label image.
-        Default: 'linear'
+    img
+        Volume in MNI152 space: a path or ``nib.Nifti1Image``.
+    fslr_density
+        Density of the fsLR surface:
+        ``'32k'`` or ``'164k'``.
+    method
+        ``'linear'``, or ``'nearest'`` for label images.
+    mask
+        Mask of the voxels to interpolate from, ``(X, Y, Z)``; for a 3-D
+        volume only.
+    threshold
+        If `mask` is None, the voxels above `threshold` are interpolated from;
+        for a 3-D volume only.
 
     Returns
     -------
-    fsLR : (2,) tuple-of-nib.GiftiImage
-        Projected `img` on fsLR surface
+    tuple of nib.GiftiImage
+        `img` on the left and right hemispheres.
+
+    Raises
+    ------
+    NotImplementedError
+        If `fslr_density` is ``'4k'`` or ``'8k'``.
+    ValueError
+        If `fslr_density` or `method` is not valid.
     """
 
     if fslr_density in ('4k', '8k'):
@@ -320,20 +390,26 @@ def mni152_to_fslr(
 
 
 def _check_hemi(data, hemi):
-    """
-    Utility to check that `data` and `hemi` jibe
+    """Pair each map in `data` with its hemisphere.
 
     Parameters
     ----------
-    data : str or os.PathLike or tuple
-        Input data
-    hemi : str
-        Hemisphere(s) corresponding to `data`
+    data
+        A map, or a tuple of maps.
+    hemi
+        Hemisphere, or tuple of hemispheres, of `data`; ``('L', 'R')`` if
+        None.
 
     Returns
     -------
-    zipped : zip
-        Zipped instance of `data` and `hemi`
+    zip
+        ``(map, hemisphere)`` pairs.
+
+    Raises
+    ------
+    ValueError
+        If `data` is a single map and `hemi` is None, or a hemisphere is not
+        ``'L'`` or ``'R'``.
     """
 
     if isinstance(data, (str, os.PathLike)) or not hasattr(data, '__len__'):
@@ -353,25 +429,32 @@ def _check_hemi(data, hemi):
 
 
 def _surf_to_surf(data, srcparams, trgparams, method='linear', hemi=None):
-    """
-    Resamples surface `data` to another surface
+    """Resample surface `data` between spaces or densities with ``wb_command``.
 
     Parameters
     ----------
-    data : str or os.Pathlike or tuple
-        Filepath(s) to data. If not a tuple then `hemi` must be specified. If
-        a tuple then it is assumed that files are ('left', 'right')
-    srcparams, trgparams : dict
-        Dictionary with keys ['space', 'den', 'trg']
-    method : {'nearest', 'linear'}, optional
-        Method for resampling. Default: 'linear'
-    hemi : str or None
-        Hemisphere of `data` if `data` is a single image. Default: None
+    data
+        A map, or a ``(L, R)`` tuple of maps; paths or ``nib.GiftiImage``.
+    srcparams, trgparams
+        Source and target surfaces, with the keys ``space``, ``den`` and
+        ``trg`` (the ``_space-<space>`` part of the registered sphere's
+        filename, or ``''``).
+    method
+        ``'linear'``, or ``'nearest'`` for label images.
+    hemi
+        Hemisphere of `data` given as a single map.
 
     Returns
     -------
-    resampled : tuple-of-nib.GiftiImage
-        Input `data` resampled to new surface
+    tuple of nib.GiftiImage
+        The resampled maps; the loaded `data` if source and target are equal.
+
+    Raises
+    ------
+    ValueError
+        If `method` or a density is not valid.
+    KeyError
+        If `srcparams` or `trgparams` lacks a key.
     """
 
     methods = ('nearest', 'linear')
@@ -433,26 +516,38 @@ def _surf_to_surf(data, srcparams, trgparams, method='linear', hemi=None):
 
 
 def civet_to_fslr(data, target_density='32k', hemi=None, method='linear'):
-    """
-    Resamples `data` on CIVET surface to the fsLR surface
+    """Resample `data` from the CIVET to the fsLR surface.
+
+    The density of `data` is inferred from its vertex count. Resampling is
+    done with Connectome Workbench (``wb_command -metric-resample``, or
+    ``-label-resample`` for ``'nearest'``), by adaptive barycentric
+    interpolation weighted by vertex area, and the medial wall is masked.
 
     Parameters
     ----------
-    data : str or os.PathLike or nib.GiftiImage or tuple
-        Input CIVET data to be resampled to fsLR surface
-    target_density : {'4k', '8k', '32k', '164k'}, optional
-        Desired density of output fsLR surface. Default: '32k'
-    hemi : {'L', 'R'}, optional
-        If `data` is not a tuple this specifies the hemisphere the data are
-        representing. Default: None
-    method : {'nearest', 'linear'}, optional
-        Method for resampling. Specify 'nearest' if `data` are label images.
-        Default: 'linear'
+    data
+        CIVET data: a path or ``nib.GiftiImage``, or a ``(L, R)`` tuple of
+        them.
+    target_density
+        Density of the fsLR surface:
+        ``'4k'``, ``'8k'``, ``'32k'`` or ``'164k'``.
+    hemi
+        Hemisphere, ``'L'`` or ``'R'``, of `data` given as a single image.
+    method
+        ``'linear'``, or ``'nearest'`` for label images.
 
     Returns
     -------
-    resampled : tuple-of-nib.GiftiImage
-        Input `data` resampled to new surface
+    tuple of nib.GiftiImage
+        The resampled data, one image per hemisphere.
+
+    Raises
+    ------
+    ValueError
+        If a density is not valid, the density of `data` is not standard,
+        `hemi` is missing for a single image, or `method` is not valid.
+    subprocess.SubprocessError
+        If ``wb_command`` fails.
     """
 
     density, = _estimate_density((data,), hemi=hemi)
@@ -462,26 +557,38 @@ def civet_to_fslr(data, target_density='32k', hemi=None, method='linear'):
 
 
 def fslr_to_civet(data, target_density='41k', hemi=None, method='linear'):
-    """
-    Resamples `data` on fsLR surface to the CIVET surface
+    """Resample `data` from the fsLR to the CIVET surface.
+
+    The density of `data` is inferred from its vertex count. Resampling is
+    done with Connectome Workbench (``wb_command -metric-resample``, or
+    ``-label-resample`` for ``'nearest'``), by adaptive barycentric
+    interpolation weighted by vertex area, and the medial wall is masked.
 
     Parameters
     ----------
-    data : str or os.PathLike or nib.GiftiImage or tuple
-        Input fsLR data to be resampled to CIVET surface
-    target_density : {'41k', '164k'}, optional
-        Desired density of output CIVET surface. Default: '41k'
-    hemi : {'L', 'R'}, optional
-        If `data` is not a tuple this specifies the hemisphere the data are
-        representing. Default: None
-    method : {'nearest', 'linear'}, optional
-        Method for resampling. Specify 'nearest' if `data` are label images.
-        Default: 'linear'
+    data
+        fsLR data: a path or ``nib.GiftiImage``, or a ``(L, R)`` tuple of
+        them.
+    target_density
+        Density of the CIVET surface:
+        ``'41k'`` or ``'164k'``.
+    hemi
+        Hemisphere, ``'L'`` or ``'R'``, of `data` given as a single image.
+    method
+        ``'linear'``, or ``'nearest'`` for label images.
 
     Returns
     -------
-    resampled : tuple-of-nib.GiftiImage
-        Input `data` resampled to new surface
+    tuple of nib.GiftiImage
+        The resampled data, one image per hemisphere.
+
+    Raises
+    ------
+    ValueError
+        If a density is not valid, the density of `data` is not standard,
+        `hemi` is missing for a single image, or `method` is not valid.
+    subprocess.SubprocessError
+        If ``wb_command`` fails.
     """
 
     density, = _estimate_density((data,), hemi=hemi)
@@ -491,26 +598,38 @@ def fslr_to_civet(data, target_density='41k', hemi=None, method='linear'):
 
 
 def civet_to_fsaverage(data, target_density='41k', hemi=None, method='linear'):
-    """
-    Resamples `data` on CIVET surface to the fsaverage surface
+    """Resample `data` from the CIVET to the fsaverage surface.
+
+    The density of `data` is inferred from its vertex count. Resampling is
+    done with Connectome Workbench (``wb_command -metric-resample``, or
+    ``-label-resample`` for ``'nearest'``), by adaptive barycentric
+    interpolation weighted by vertex area, and the medial wall is masked.
 
     Parameters
     ----------
-    data : str or os.PathLike or nib.GiftiImage or tuple
-        Input CIVET data to be resampled to fsaverage surface
-    target_density : {'3k', '10k', '41k', '164k'}, optional
-        Desired density of output fsaverage surface. Default: '32k'
-    hemi : {'L', 'R'}, optional
-        If `data` is not a tuple this specifies the hemisphere the data are
-        representing. Default: None
-    method : {'nearest', 'linear'}, optional
-        Method for resampling. Specify 'nearest' if `data` are label images.
-        Default: 'linear'
+    data
+        CIVET data: a path or ``nib.GiftiImage``, or a ``(L, R)`` tuple of
+        them.
+    target_density
+        Density of the fsaverage surface:
+        ``'3k'``, ``'10k'``, ``'41k'`` or ``'164k'``.
+    hemi
+        Hemisphere, ``'L'`` or ``'R'``, of `data` given as a single image.
+    method
+        ``'linear'``, or ``'nearest'`` for label images.
 
     Returns
     -------
-    resampled : tuple-of-nib.GiftiImage
-        Input `data` resampled to new surface
+    tuple of nib.GiftiImage
+        The resampled data, one image per hemisphere.
+
+    Raises
+    ------
+    ValueError
+        If a density is not valid, the density of `data` is not standard,
+        `hemi` is missing for a single image, or `method` is not valid.
+    subprocess.SubprocessError
+        If ``wb_command`` fails.
     """
 
     density, = _estimate_density((data,), hemi=hemi)
@@ -520,26 +639,38 @@ def civet_to_fsaverage(data, target_density='41k', hemi=None, method='linear'):
 
 
 def fsaverage_to_civet(data, target_density='41k', hemi=None, method='linear'):
-    """
-    Resamples `data` on fsaverage surface to the CIVET surface
+    """Resample `data` from the fsaverage to the CIVET surface.
+
+    The density of `data` is inferred from its vertex count. Resampling is
+    done with Connectome Workbench (``wb_command -metric-resample``, or
+    ``-label-resample`` for ``'nearest'``), by adaptive barycentric
+    interpolation weighted by vertex area, and the medial wall is masked.
 
     Parameters
     ----------
-    data : str or os.PathLike or nib.GiftiImage or tuple
-        Input fsaverage data to be resampled to CIVET surface
-    target_density : {'41k', '164k'}, optional
-        Desired density of output CIVET surface. Default: '41k'
-    hemi : {'L', 'R'}, optional
-        If `data` is not a tuple this specifies the hemisphere the data are
-        representing. Default: None
-    method : {'nearest', 'linear'}, optional
-        Method for resampling. Specify 'nearest' if `data` are label images.
-        Default: 'linear'
+    data
+        fsaverage data: a path or ``nib.GiftiImage``, or a ``(L, R)`` tuple of
+        them.
+    target_density
+        Density of the CIVET surface:
+        ``'41k'`` or ``'164k'``.
+    hemi
+        Hemisphere, ``'L'`` or ``'R'``, of `data` given as a single image.
+    method
+        ``'linear'``, or ``'nearest'`` for label images.
 
     Returns
     -------
-    resampled : tuple-of-nib.GiftiImage
-        Input `data` resampled to new surface
+    tuple of nib.GiftiImage
+        The resampled data, one image per hemisphere.
+
+    Raises
+    ------
+    ValueError
+        If a density is not valid, the density of `data` is not standard,
+        `hemi` is missing for a single image, or `method` is not valid.
+    subprocess.SubprocessError
+        If ``wb_command`` fails.
     """
 
     density, = _estimate_density((data,), hemi=hemi)
@@ -549,26 +680,38 @@ def fsaverage_to_civet(data, target_density='41k', hemi=None, method='linear'):
 
 
 def fslr_to_fsaverage(data, target_density='41k', hemi=None, method='linear'):
-    """
-    Resamples `data` on fsLR surface to the fsaverage surface
+    """Resample `data` from the fsLR to the fsaverage surface.
+
+    The density of `data` is inferred from its vertex count. Resampling is
+    done with Connectome Workbench (``wb_command -metric-resample``, or
+    ``-label-resample`` for ``'nearest'``), by adaptive barycentric
+    interpolation weighted by vertex area, and the medial wall is masked.
 
     Parameters
     ----------
-    data : str or os.PathLike or nib.GiftiImage or tuple
-        Input fsLR data to be resampled to fsaverage surface
-    target_density : {'3k', '10k', '41k', '164k'}, optional
-        Desired density of output fsaverage surface. Default: '41k'
-    hemi : {'L', 'R'}, optional
-        If `data` is not a tuple this specifies the hemisphere the data are
-        representing. Default: None
-    method : {'nearest', 'linear'}, optional
-        Method for resampling. Specify 'nearest' if `data` are label images.
-        Default: 'linear'
+    data
+        fsLR data: a path or ``nib.GiftiImage``, or a ``(L, R)`` tuple of
+        them.
+    target_density
+        Density of the fsaverage surface:
+        ``'3k'``, ``'10k'``, ``'41k'`` or ``'164k'``.
+    hemi
+        Hemisphere, ``'L'`` or ``'R'``, of `data` given as a single image.
+    method
+        ``'linear'``, or ``'nearest'`` for label images.
 
     Returns
     -------
-    resampled : tuple-of-nib.GiftiImage
-        Input `data` resampled to new surface
+    tuple of nib.GiftiImage
+        The resampled data, one image per hemisphere.
+
+    Raises
+    ------
+    ValueError
+        If a density is not valid, the density of `data` is not standard,
+        `hemi` is missing for a single image, or `method` is not valid.
+    subprocess.SubprocessError
+        If ``wb_command`` fails.
     """
 
     density, = _estimate_density((data,), hemi=hemi)
@@ -578,26 +721,38 @@ def fslr_to_fsaverage(data, target_density='41k', hemi=None, method='linear'):
 
 
 def fsaverage_to_fslr(data, target_density='32k', hemi=None, method='linear'):
-    """
-    Resamples `data` on fsaverage surface to the fsLR surface
+    """Resample `data` from the fsaverage to the fsLR surface.
+
+    The density of `data` is inferred from its vertex count. Resampling is
+    done with Connectome Workbench (``wb_command -metric-resample``, or
+    ``-label-resample`` for ``'nearest'``), by adaptive barycentric
+    interpolation weighted by vertex area, and the medial wall is masked.
 
     Parameters
     ----------
-    data : str or os.PathLike or nib.GiftiImage or tuple
-        Input fsaverage data to be resampled to fsLR surface
-    target_density : {'4k', '8k', '32k', '164k'}, optional
-        Desired density of output fsLR surface. Default: '32k'
-    hemi : {'L', 'R'}, optional
-        If `data` is not a tuple this specifies the hemisphere the data are
-        representing. Default: None
-    method : {'nearest', 'linear'}, optional
-        Method for resampling. Specify 'nearest' if `data` are label images.
-        Default: 'linear'
+    data
+        fsaverage data: a path or ``nib.GiftiImage``, or a ``(L, R)`` tuple of
+        them.
+    target_density
+        Density of the fsLR surface:
+        ``'4k'``, ``'8k'``, ``'32k'`` or ``'164k'``.
+    hemi
+        Hemisphere, ``'L'`` or ``'R'``, of `data` given as a single image.
+    method
+        ``'linear'``, or ``'nearest'`` for label images.
 
     Returns
     -------
-    resampled : tuple-of-nib.GiftiImage
-        Input `data` resampled to new surface
+    tuple of nib.GiftiImage
+        The resampled data, one image per hemisphere.
+
+    Raises
+    ------
+    ValueError
+        If a density is not valid, the density of `data` is not standard,
+        `hemi` is missing for a single image, or `method` is not valid.
+    subprocess.SubprocessError
+        If ``wb_command`` fails.
     """
 
     density, = _estimate_density((data,), hemi=hemi)
@@ -607,26 +762,38 @@ def fsaverage_to_fslr(data, target_density='32k', hemi=None, method='linear'):
 
 
 def civet_to_civet(data, target_density='41k', hemi=None, method='linear'):
-    """
-    Resamples `data` on CIVET surface to new density
+    """Resample `data` on the CIVET surface to another density.
+
+    The density of `data` is inferred from its vertex count. Resampling is
+    done with Connectome Workbench (``wb_command -metric-resample``, or
+    ``-label-resample`` for ``'nearest'``), by adaptive barycentric
+    interpolation weighted by vertex area, and the medial wall is masked.
 
     Parameters
     ----------
-    data : str or os.PathLike or nib.GiftiImage or tuple
-        Input CIVET data to be resampled
-    target_density : {'41k', '164k'}, optional
-        Desired density of output surface. Default: '41k'
-    hemi : {'L', 'R'}, optional
-        If `data` is not a tuple this specifies the hemisphere the data are
-        representing. Default: None
-    method : {'nearest', 'linear'}, optional
-        Method for resampling. Specify 'nearest' if `data` are label images.
-        Default: 'linear'
+    data
+        CIVET data: a path or ``nib.GiftiImage``, or a ``(L, R)`` tuple of
+        them.
+    target_density
+        Density of the CIVET surface:
+        ``'41k'`` or ``'164k'``.
+    hemi
+        Hemisphere, ``'L'`` or ``'R'``, of `data` given as a single image.
+    method
+        ``'linear'``, or ``'nearest'`` for label images.
 
     Returns
     -------
-    resampled : tuple-of-nib.GiftiImage
-        Input `data` resampled to new surface
+    tuple of nib.GiftiImage
+        The resampled data, one image per hemisphere.
+
+    Raises
+    ------
+    ValueError
+        If a density is not valid, the density of `data` is not standard,
+        `hemi` is missing for a single image, or `method` is not valid.
+    subprocess.SubprocessError
+        If ``wb_command`` fails.
     """
 
     density, = _estimate_density((data,), hemi=hemi)
@@ -636,26 +803,38 @@ def civet_to_civet(data, target_density='41k', hemi=None, method='linear'):
 
 
 def fslr_to_fslr(data, target_density='32k', hemi=None, method='linear'):
-    """
-    Resamples `data` on fsLR surface to new density
+    """Resample `data` on the fsLR surface to another density.
+
+    The density of `data` is inferred from its vertex count. Resampling is
+    done with Connectome Workbench (``wb_command -metric-resample``, or
+    ``-label-resample`` for ``'nearest'``), by adaptive barycentric
+    interpolation weighted by vertex area, and the medial wall is masked.
 
     Parameters
     ----------
-    data : str or os.PathLike or nib.GiftiImage or tuple
-        Input fsLR data to be resampled
-    target_density : {'4k', '8k', '32k', '164k'}, optional
-        Desired density of output surface. Default: '32k'
-    hemi : {'L', 'R'}, optional
-        If `data` is not a tuple this specifies the hemisphere the data are
-        representing. Default: None
-    method : {'nearest', 'linear'}, optional
-        Method for resampling. Specify 'nearest' if `data` are label images.
-        Default: 'linear'
+    data
+        fsLR data: a path or ``nib.GiftiImage``, or a ``(L, R)`` tuple of
+        them.
+    target_density
+        Density of the fsLR surface:
+        ``'4k'``, ``'8k'``, ``'32k'`` or ``'164k'``.
+    hemi
+        Hemisphere, ``'L'`` or ``'R'``, of `data` given as a single image.
+    method
+        ``'linear'``, or ``'nearest'`` for label images.
 
     Returns
     -------
-    resampled : tuple-of-nib.GiftiImage
-        Input `data` resampled to new density
+    tuple of nib.GiftiImage
+        The resampled data, one image per hemisphere.
+
+    Raises
+    ------
+    ValueError
+        If a density is not valid, the density of `data` is not standard,
+        `hemi` is missing for a single image, or `method` is not valid.
+    subprocess.SubprocessError
+        If ``wb_command`` fails.
     """
 
     density, = _estimate_density((data,), hemi=hemi)
@@ -666,26 +845,38 @@ def fslr_to_fslr(data, target_density='32k', hemi=None, method='linear'):
 
 def fsaverage_to_fsaverage(data, target_density='41k', hemi=None,
                            method='linear'):
-    """
-    Resamples `data` on fsaverage surface to new density
+    """Resample `data` on the fsaverage surface to another density.
+
+    The density of `data` is inferred from its vertex count. Resampling is
+    done with Connectome Workbench (``wb_command -metric-resample``, or
+    ``-label-resample`` for ``'nearest'``), by adaptive barycentric
+    interpolation weighted by vertex area, and the medial wall is masked.
 
     Parameters
     ----------
-    data : str or os.PathLike or nib.GiftiImage or tuple
-        Input fsaverage data to be resampled
-    target_density : {'3k', '10k', '41k', '164k'}, optional
-        Desired density of output surface. Default: '41k'
-    hemi : {'L', 'R'}, optional
-        If `data` is not a tuple this specifies the hemisphere the data are
-        representing. Default: None
-    method : {'nearest', 'linear'}, optional
-        Method for resampling. Specify 'nearest' if `data` are label images.
-        Default: 'linear'
+    data
+        fsaverage data: a path or ``nib.GiftiImage``, or a ``(L, R)`` tuple of
+        them.
+    target_density
+        Density of the fsaverage surface:
+        ``'3k'``, ``'10k'``, ``'41k'`` or ``'164k'``.
+    hemi
+        Hemisphere, ``'L'`` or ``'R'``, of `data` given as a single image.
+    method
+        ``'linear'``, or ``'nearest'`` for label images.
 
     Returns
     -------
-    resampled : tuple-of-nib.GiftiImage
-        Input `data` resampled to new density
+    tuple of nib.GiftiImage
+        The resampled data, one image per hemisphere.
+
+    Raises
+    ------
+    ValueError
+        If a density is not valid, the density of `data` is not standard,
+        `hemi` is missing for a single image, or `method` is not valid.
+    subprocess.SubprocessError
+        If ``wb_command`` fails.
     """
 
     density, = _estimate_density((data,), hemi=hemi)

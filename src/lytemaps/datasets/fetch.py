@@ -1,19 +1,23 @@
-"""The unified fetcher: templateflow first, OSF fallback.
+"""Unified fetcher over the templateflow and OSF backends.
 
-Every new lytemaps public fetcher routes through :func:`fetch`.
-The routing rules (per SPEC §7):
+:func:`fetch` routes a query by its context:
 
-1. Annotation queries (``context='annotation'``, ``source=`` is
-   discriminating) go straight to the OSF backend — templateflow
-   doesn't carry the neuromaps annotation corpus.
-2. Template / atlas / surface / transform queries try
-   templateflow first (offline ``ls``). On match, fetch from
-   templateflow's S3. On no match, fall back to OSF.
-3. If neither backend matches, raise ``FileNotFoundError`` with
-   a diagnostic naming what was tried.
+1. Annotation queries (``context='annotation'``) skip templateflow, which
+   does not index the neuromaps annotation corpus, and go to the OSF
+   backend.
+2. Template, surface, atlas and transform queries are matched against
+   templateflow's local index. On a match, the files are downloaded from
+   templateflow's S3 store; otherwise the query goes to the OSF backend.
+3. A query that no backend matches raises ``FileNotFoundError``.
 
-Each backend's match-attempt is offline (consults its index, not
-the network); only the chosen backend actually downloads.
+Matching is offline; only the matched backend downloads.
+
+The OSF backend of the unified fetcher is not currently implemented and
+matches no query. OSF resources are fetched with
+:func:`~lytemaps.datasets.fetch_atlas`,
+:func:`~lytemaps.datasets.fetch_annotation`,
+:func:`~lytemaps.datasets.fetch_civet` and
+:func:`~lytemaps.datasets.fetch_regfusion`.
 """
 from __future__ import annotations
 
@@ -33,6 +37,7 @@ from ..types import (
 from . import templateflow as tf_backend
 
 FetchReturn = Path | list[Path] | Spec | list[Spec]
+"""Return type of the fetchers: a path or spec, or a list of them."""
 
 
 def _spec_class_for(context: Context) -> type[Spec]:
@@ -83,10 +88,10 @@ def _shape_return(
 ) -> FetchReturn:
     """Collapse a list of paths to the conventional return shape.
 
-    - 1 path, ``as_spec=False`` → ``Path``
-    - 1 path, ``as_spec=True`` → single Spec
-    - N paths, ``as_spec=False`` → ``list[Path]``
-    - N paths, ``as_spec=True`` → ``list[Spec]``
+    - 1 path, ``as_spec=False`` -> ``Path``
+    - 1 path, ``as_spec=True`` -> single Spec
+    - N paths, ``as_spec=False`` -> ``list[Path]``
+    - N paths, ``as_spec=True`` -> ``list[Spec]``
     """
     if as_spec:
         specs = [_build_spec(p, query, source, context) for p in paths]
@@ -98,32 +103,18 @@ def _shape_return(
 # OSF backend stub
 # ---------------------------------------------------------------------------
 #
-# Phase B intentionally keeps the OSF backend as a thin stub —
-# the existing ``atlases.py`` / ``annotations.py`` modules
-# already handle OSF fetches via pooch, and we'll route through
-# them in Phase D's compat-shim work. For now, the unified
-# fetcher delegates only to the templateflow backend; OSF
-# fallback raises a clear "use the legacy fetch_* function for
-# now" message.
+# OSF fetches are handled by pooch in ``atlases.py`` and
+# ``annotations.py``; the unified fetcher does not yet route to them.
 
 
 class _OSFMatchResult:
-    """Sentinel match result for the OSF backend.
-
-    Phase B doesn't yet teach the unified fetcher how to query
-    OSF directly — the existing per-resource fetchers
-    (``fetch_atlas``, ``fetch_annotation``, ``fetch_civet``,
-    ``fetch_regfusion``) still own that path. The unified
-    fetcher delegates to them in Phase D.
-    """
+    """Match result of the OSF backend stub, which matches no query."""
 
     found: bool = False
 
 
 def _try_osf(query: Mapping[str, Any], context: Context) -> _OSFMatchResult:
-    """Stub: returns "not found" until Phase D unifies OSF
-    access through the new entry points.
-    """
+    """Return a result that matches no query."""
     return _OSFMatchResult()
 
 
@@ -140,38 +131,39 @@ def fetch(
     data_dir: Path | None = None,
     verbose: int = 1,
 ) -> FetchReturn:
-    """Resolve a query against templateflow + OSF backends.
+    """Resolve a query against the templateflow and OSF backends.
 
     Parameters
     ----------
-    query : Mapping[str, Any]
-        Free-form query; aliases (``den=``, ``res=``, ``space=``)
-        are accepted and normalised.
-    context : Context
-        Disambiguates the query: ``'template'``, ``'surface'``,
-        ``'atlas'``, ``'annotation'``, or ``'transform'``.
-    as_spec : bool
-        When True, return typed :class:`~lytemaps.types.Spec`
-        objects instead of bare paths.
-    data_dir : Path, optional
-        Override for the OSF cache directory. Templateflow's
-        cache obeys ``$TEMPLATEFLOW_HOME`` regardless of this.
-    verbose : int
-        Verbosity passed through to the chosen backend.
+    query
+        Entities to match; aliases (``den``, ``res``, ``space``) are accepted
+        and normalised with :func:`lytemaps.entities.normalise`. Entries that
+        are None are dropped, except ``space`` in the surface context.
+    context
+        Kind of resource: ``'template'``, ``'surface'``, ``'atlas'``,
+        ``'annotation'`` or ``'transform'``.
+    as_spec
+        If True, return :class:`~lytemaps.types.Spec` objects rather than
+        paths.
+    data_dir
+        Cache directory. Currently unused: templateflow caches in
+        ``$TEMPLATEFLOW_HOME``.
+    verbose
+        Verbosity. Currently unused.
 
     Returns
     -------
-    Path | list[Path] | Spec | list[Spec]
-        Single Path/Spec when one file matches; list of those
-        otherwise.
+    FetchReturn
+        A path, or a list of paths if several files match; specs instead if
+        `as_spec`.
 
     Raises
     ------
     FileNotFoundError
-        If neither backend has a match.
+        If no backend matches.
     ValueError
-        On query validation failure (missing entities, bad
-        ``hemi`` value, etc.).
+        If the query is not valid (see
+        :func:`lytemaps.entities.validate_query`).
     """
     q = normalise(query, context=context)
     validate_query(q, fetch_type=context)
@@ -189,14 +181,13 @@ def fetch(
                 as_spec=as_spec,
             )
 
-    # 2. OSF fallback (Phase B stub).
+    # 2. OSF fallback; the stub matches no query.
     osf_match = _try_osf(q, context)
     if osf_match.found:
-        # Phase D wires this through; the stub never reports found.
         raise NotImplementedError(
-            "OSF unified-fetcher path lands in Phase D. Use the "
-            "legacy fetch_atlas/fetch_annotation/fetch_civet/"
-            "fetch_regfusion entry points for now."
+            "The unified fetcher does not fetch from OSF. Use "
+            "fetch_atlas, fetch_annotation, fetch_civet or "
+            "fetch_regfusion."
         )
 
     # 3. Nothing matched.
@@ -204,8 +195,7 @@ def fetch(
         tried = "templateflow and OSF"
     else:
         tried = (
-            "templateflow (OSF skipped for non-annotation "
-            "contexts in Phase B)"
+            "templateflow (the OSF backend is not implemented)"
         )
     raise FileNotFoundError(
         f"No backend matched query {dict(q)} for context "
@@ -233,11 +223,52 @@ def fetch_template(
     as_spec: bool = False,
     verbose: int = 1,
 ) -> FetchReturn:
-    """Fetch a template resource (surface mesh, volume, mask, …).
+    """Fetch a template file (surface mesh, volume, mask, ...).
 
-    Templateflow-first. Returns a single Path or a typed
-    :class:`~lytemaps.types.TemplateSpec` depending on
-    ``as_spec``. See :func:`fetch` for the routing rules.
+    See :func:`fetch` for the routing between backends.
+
+    Parameters
+    ----------
+    template
+        Template identifier (``'fsLR'``, ``'MNI152NLin2009cAsym'``, ...).
+    suffix
+        File suffix (``'T1w'``, ``'mask'``, ``'midthickness'``, ...).
+    hemi
+        Hemisphere, ``'L'`` or ``'R'``.
+    density
+        Vertex density of a surface (``'32k'``, ...).
+    resolution
+        Templateflow resolution index of a volume.
+    desc
+        ``desc-`` entity (``'brain'``, ...).
+    cohort
+        Cohort index of a template with several cohorts.
+    label
+        ``label-`` entity (``'GM'``, ...).
+    extension
+        File extension, including the leading dot.
+    data_dir
+        Cache directory. Currently unused: templateflow caches in
+        ``$TEMPLATEFLOW_HOME``.
+    as_spec
+        If True, return :class:`~lytemaps.types.Spec` objects rather than
+        paths.
+    verbose
+        Verbosity. Currently unused.
+
+    Returns
+    -------
+    FetchReturn
+        A path, or a list of paths if several files match; specs instead if
+        `as_spec`.
+
+    Raises
+    ------
+    FileNotFoundError
+        If no backend matches.
+    ValueError
+        If the query is not valid (see
+        :func:`lytemaps.entities.validate_query`).
     """
     return fetch(
         {
@@ -272,21 +303,53 @@ def fetch_surface(
     as_spec: bool = False,
     verbose: int = 1,
 ) -> FetchReturn:
-    """Fetch a surface mesh (GIfTI ``.surf.gii``) for a template.
+    """Fetch a GIFTI surface mesh of a template.
 
-    The canonical "render this" entry point. Defaults: ``suffix=
-    'midthickness'``, ``extension='.surf.gii'``. Pass a different
-    suffix to retrieve ``pial``/``white``/``inflated``/
-    ``sphere``/etc.
+    Parameters
+    ----------
+    template
+        Template identifier (``'fsLR'``, ``'fsaverage'``, ...).
+    density
+        Vertex density (``'32k'``, ``'164k'``, ...).
+    hemi
+        Hemisphere, ``'L'`` or ``'R'``; required.
+    suffix
+        Surface type: ``'midthickness'``, ``'pial'``, ``'white'``,
+        ``'inflated'``, ``'sphere'``, ...
+    extension
+        File extension.
+    cohort
+        Cohort index of a template with several cohorts.
+    desc
+        ``desc-`` entity.
+    space
+        Template to which the surface is registered: with
+        ``template='fsaverage'``, ``suffix='sphere'`` and ``space='fsLR'``,
+        the fsaverage sphere registered to fsLR
+        (``tpl-fsaverage_space-fsLR_..._sphere.surf.gii``). None selects the
+        template-native surface.
+    data_dir
+        Cache directory. Currently unused: templateflow caches in
+        ``$TEMPLATEFLOW_HOME``.
+    as_spec
+        If True, return :class:`~lytemaps.types.Spec` objects rather than
+        paths.
+    verbose
+        Verbosity. Currently unused.
 
-    ``space`` selects a registered surface — e.g.
-    ``space='fsLR'`` on a ``template='fsaverage'``,
-    ``suffix='sphere'`` query returns the fsaverage sphere that
-    has been warped onto fsLR's coordinate convention
-    (templateflow ships these as ``tpl-fsaverage_space-fsLR_
-    hemi-L_den-164k_sphere.surf.gii``). The default ``None``
-    excludes the registered files, returning the bare
-    template-native sphere.
+    Returns
+    -------
+    FetchReturn
+        A path, or a list of paths if several files match; specs instead if
+        `as_spec`.
+
+    Raises
+    ------
+    FileNotFoundError
+        If no backend matches.
+    ValueError
+        If the query is not valid (see
+        :func:`lytemaps.entities.validate_query`).
     """
     return fetch(
         {
@@ -321,12 +384,53 @@ def fetch_atlas_keyword(
     as_spec: bool = False,
     verbose: int = 1,
 ) -> FetchReturn:
-    """Fetch a parcellation/atlas attached to a template.
+    """Fetch a parcellation attached to a template.
 
-    This is the templateflow-flavour primary call. The legacy
-    :func:`fetch_atlas` (positional ``(atlas, density)``) lives
-    in :mod:`lytemaps.datasets.atlases` and is preserved for
-    back-compat.
+    The neuromaps-compatible form, ``fetch_atlas(atlas, density)``, is
+    :func:`lytemaps.datasets.atlases.fetch_atlas`.
+
+    Parameters
+    ----------
+    template
+        Template identifier.
+    atlas
+        Atlas name (``'Schaefer2018'``, ``'HCP'``, ...).
+    scale
+        Scale of an atlas published at several resolutions.
+    segmentation
+        Atlas variant (``'7n'``, ``'17n'``, ...).
+    desc
+        ``desc-`` entity (``'400Parcels7Networks'``, ...).
+    hemi
+        Hemisphere, ``'L'`` or ``'R'``.
+    density
+        Vertex density of a surface atlas.
+    resolution
+        Templateflow resolution index of a volume atlas.
+    extension
+        File extension.
+    data_dir
+        Cache directory. Currently unused: templateflow caches in
+        ``$TEMPLATEFLOW_HOME``.
+    as_spec
+        If True, return :class:`~lytemaps.types.Spec` objects rather than
+        paths.
+    verbose
+        Verbosity. Currently unused.
+
+    Returns
+    -------
+    FetchReturn
+        A path, or a list of paths if several files match; specs instead if
+        `as_spec`.
+
+    Raises
+    ------
+    FileNotFoundError
+        If no backend matches.
+    ValueError
+        If the query is not valid (see
+        :func:`lytemaps.entities.validate_query`).
     """
     return fetch(
         {
@@ -358,7 +462,43 @@ def fetch_transform(
     as_spec: bool = False,
     verbose: int = 1,
 ) -> FetchReturn:
-    """Fetch a templateflow-indexed transform file (xfm)."""
+    """Fetch the templateflow transform from `from_template` to `to_template`.
+
+    Parameters
+    ----------
+    from_template
+        Source template identifier.
+    to_template
+        Target template identifier.
+    mode
+        What the transform applies to, ``'image'`` or ``'points'``.
+    suffix
+        File suffix.
+    extension
+        File extension (``'.h5'``, ``'.mat'``, ``'.txt'``).
+    data_dir
+        Cache directory. Currently unused: templateflow caches in
+        ``$TEMPLATEFLOW_HOME``.
+    as_spec
+        If True, return :class:`~lytemaps.types.Spec` objects rather than
+        paths.
+    verbose
+        Verbosity. Currently unused.
+
+    Returns
+    -------
+    FetchReturn
+        A path, or a list of paths if several files match; specs instead if
+        `as_spec`.
+
+    Raises
+    ------
+    FileNotFoundError
+        If no backend matches.
+    ValueError
+        If a template is empty, or the query is not valid (see
+        :func:`lytemaps.entities.validate_query`).
+    """
     if not from_template or not to_template:
         raise ValueError(
             f"fetch_transform requires non-empty from_template "
@@ -368,7 +508,7 @@ def fetch_transform(
         )
     # templateflow's xfm files live under the *target* template's
     # directory (``tpl-<to_template>/.../from-<from_template>...``).
-    # The filename does not encode a ``to-`` entity — it's
+    # The filename does not encode a ``to-`` entity -- it's
     # implicit in the directory. We pass both ``template`` and
     # ``to_template`` so the validation contract is satisfied;
     # the templateflow adapter drops the redundant ``to_template``
@@ -395,11 +535,22 @@ def fetch_transform(
 
 
 def available_templates(species: str | None = None) -> list[str]:
-    """List templates known to lytemaps.
+    """List the templates known to lytemaps, sorted.
 
-    Includes every templateflow template (filterable by
-    ``species``) plus lytemaps's OSF-only templates (currently
-    just ``civet``).
+    These are the templateflow templates and the OSF-only template
+    ``'civet'``.
+
+    Parameters
+    ----------
+    species
+        If given, keep the templates of this species (see
+        :func:`lytemaps.datasets.templateflow.available_templates`);
+        ``'civet'`` is kept for ``'human'`` and ``'homo sapiens'``.
+
+    Returns
+    -------
+    list of str
+        Template identifiers.
     """
     out = list(tf_backend.available_templates(species=species))
     # The OSF-only set: CIVET is the only one not in templateflow.
@@ -410,26 +561,55 @@ def available_templates(species: str | None = None) -> list[str]:
 
 
 def available_atlases(template: str | None = None) -> list[str]:
-    """List atlases known to lytemaps for a given template."""
+    """List the atlases templateflow indexes.
+
+    Parameters
+    ----------
+    template
+        If given, list the atlases of this template only.
+
+    Returns
+    -------
+    list of str
+        Atlas names.
+    """
     return tf_backend.available_atlases(template=template)
 
 
 def template_description(template: str) -> dict[str, Any]:
-    """Return the templateflow ``template_description.json``
-    metadata for ``template``. Raises if the template is not
-    in templateflow's index."""
+    """Return the templateflow ``template_description.json`` of `template`.
+
+    Parameters
+    ----------
+    template
+        Templateflow template identifier.
+
+    Returns
+    -------
+    dict[str, Any]
+        The template description.
+    """
     return tf_backend.get_metadata(template)
 
 
 def template_citations(
     template: str, *, bibtex: bool = False,
 ) -> tuple[str, ...]:
-    """Return the citations associated with a template.
+    """Return the citations of `template`.
 
-    By default returns the raw DOI / URL strings from the
-    descriptor's ``ReferencesAndLinks`` field. Pass
-    ``bibtex=True`` to call templateflow's bibtex-resolving
-    helper (network roundtrip per citation).
+    Parameters
+    ----------
+    template
+        Templateflow template identifier.
+    bibtex
+        If True, return BibTeX entries resolved by templateflow, one network
+        request per citation; else the DOIs and URLs of the
+        ``ReferencesAndLinks`` field of the description.
+
+    Returns
+    -------
+    tuple of str
+        The citations.
     """
     md = tf_backend.get_metadata(template)
     refs = md.get("ReferencesAndLinks", ())

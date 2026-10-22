@@ -1,7 +1,5 @@
 # -*- coding: utf-8 -*-
-"""
-Workflow for adding new datasets to `neuromaps`
-"""
+"""Upload of new annotations to the neuromaps OSF repository."""
 
 import hashlib
 import os
@@ -18,6 +16,7 @@ from .atlases import DENSITIES
 from .utils import _get_token
 
 HEROKU = 'https://neuromaps-web.herokuapp.com'
+"""URL of the neuromaps-web server that receives uploads."""
 VERT_MAP = {
     163842: '164k',
     40962: '41k',
@@ -27,31 +26,52 @@ VERT_MAP = {
     4002: '4k',
     2562: '3k'
 }
+"""Density label of each vertex count accepted for upload."""
 REV_VERT_MAP = {v: k for k, v in VERT_MAP.items()}
+"""Vertex count of each density label in :data:`VERT_MAP`."""
 
 
 def upload_annotation(files, user, osf_token=None, nmweb_token=None):
-    """
-    Workflow for contributing new brain annotation `files` to `neuromaps`
+    """Upload brain annotation `files` to the neuromaps OSF repository.
+
+    The files are sent to the neuromaps-web server
+    (``http://127.0.0.1:5000`` if ``$NMWEB_DEBUG`` is non-zero). Each
+    filename must follow the neuromaps convention, with the keys in the order
+    ``source``, ``desc``, ``space``, ``den`` or ``res``, ``hemi``:
+
+    - a surface file (``den``) is a single-array ``.func.gii`` in ``fsLR``,
+      ``fsaverage`` or ``civet`` with a ``hemi`` key, whose vertex count
+      matches ``den``;
+    - a volume file (``res``) is a single-volume ``.nii.gz`` in ``MNI152``
+      whose voxel size matches ``res``.
 
     Parameters
     ----------
-    files : str or os.PathLike or tuple
-        File(s) to be contributed
-    user : str
-        E-mail address that can be used to contact you in case the `neuromaps`
-        maintainers have questions about the uploaded files. Default: None
-    osf_token : str, optional
-        Personal access token with authorization to OSF repository. Only needed
-        if trying to upload files large than 30 MB. Default: None
-    nmweb_token : str, optional
-        Personal access token for `neuromaps-web` server. If provided (and
-        authorized) a PR will be created automatically. Default: None
+    files
+        Path, or tuple of paths, of the files to upload.
+    user
+        E-mail address at which the neuromaps maintainers can contact the
+        contributor.
+    osf_token
+        OSF personal access token, required for files larger than 30 MB. If
+        None, ``$NEUROMAPS_OSF_TOKEN`` is used.
+    nmweb_token
+        neuromaps-web access token; if authorised, a pull request is opened
+        automatically. If None, ``$NEUROMAPS_NMWEB_TOKEN`` is used.
 
     Returns
     -------
-    response : requests.Response
-        Response object from `neuromaps-web` API
+    requests.Response
+        Response of the neuromaps-web API.
+
+    Raises
+    ------
+    ValueError
+        If a file breaks the filename convention or does not match its keys,
+        if a file larger than 30 MB lacks an authorised `osf_token`, or if a
+        file matches an existing annotation.
+    requests.HTTPError
+        If the upload fails.
     """
 
     url = HEROKU

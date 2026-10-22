@@ -1,7 +1,5 @@
 # -*- coding: utf-8 -*-
-"""
-Functions for operating on images + surfaces
-"""
+"""Loading, construction and conversion of volume and surface images."""
 
 import gzip
 import os
@@ -17,23 +15,23 @@ PARCIGNORE = [
     'unknown', 'corpuscallosum', 'Background+FreeSurfer_Defined_Medial_Wall',
     '???', 'Unknown', 'Medial_wall', 'Medial wall', 'medial_wall'
 ]
+"""Label names treated as background: unknown and medial-wall labels."""
 
 
 def construct_surf_gii(vert, tri):
-    """
-    Constructs surface gifti image from `vert` and `tri`
+    """Construct a GIFTI surface from the mesh `vert` and `tri`.
 
     Parameters
     ----------
-    vert : (N, 3)
-        Vertices of surface mesh
-    tri : (T, 3)
-        Triangles comprising surface mesh
+    vert
+        Vertex coordinates, ``(N, 3)``, stored as float32.
+    tri
+        Triangles as vertex indices, ``(T, 3)``, stored as int32.
 
     Returns
     -------
-    img : nib.gifti.GiftiImage
-        Surface image
+    nib.GiftiImage
+        The surface, with the coordinate system set to Talairach (code 3).
     """
 
     vert = nib.gifti.GiftiDataArray(vert, 'NIFTI_INTENT_POINTSET',
@@ -48,18 +46,30 @@ def construct_surf_gii(vert, tri):
 
 def construct_shape_gii(data, names=None, intent='NIFTI_INTENT_SHAPE',
                         labels=None):
-    """
-    Constructs shape gifti image from `data`
+    """Construct a GIFTI image with one data array per feature of `data`.
 
     Parameters
     ----------
-    data : (N[, F]) array_like
-        Input data (where `F` corresponds to different features, if applicable)
+    data
+        Per-vertex data, ``(N,)`` or ``(N, F)``.
+    names
+        Names of the `F` features, stored as the ``Name`` metadata.
+    intent
+        NIfTI intent of the arrays: ``'NIFTI_INTENT_SHAPE'`` (stored as
+        float32) or ``'NIFTI_INTENT_LABEL'`` (int32); other intents are stored
+        as float32.
+    labels
+        Label names, keyed by their position; used for the label intent only.
 
     Returns
     -------
-    img : nib.gifti.GiftiImage
-        Shape image
+    nib.GiftiImage
+        The image.
+
+    Raises
+    ------
+    ValueError
+        If `names` does not have `F` entries.
     """
 
     intent_dtypes = {
@@ -95,18 +105,21 @@ def construct_shape_gii(data, names=None, intent='NIFTI_INTENT_SHAPE',
 
 
 def fix_coordsys(fn, val=3):
-    """
-    Sets {xform,data}space of coordsys for GIFTI image `fn` to `val`
+    """Set the data and transform spaces of the GIFTI file `fn` to `val`.
+
+    The file is overwritten.
 
     Parameters
     ----------
-    fn : str or os.PathLike
-        Path to GIFTI image
+    fn
+        Path to the GIFTI file; the first data array is changed.
+    val
+        NIfTI xform code (3, Talairach, by default).
 
     Returns
     -------
-    fn : os.PathLike
-        Path to GIFTI image
+    pathlib.Path
+        `fn`.
     """
 
     fn = Path(fn)
@@ -118,19 +131,17 @@ def fix_coordsys(fn, val=3):
 
 
 def load_nifti(img):
-    """
-    Loads nifti file `img`. If `img` is already a loaded (i.e. is a
-    nib.Nifti1Image object), it is returned as-is.
+    """Load the NIfTI file `img`, or return a ``nib.Nifti1Image`` as is.
 
     Parameters
     ----------
-    img : os.PathLike or nib.Nifti1Image object
-        Image to be loaded
+    img
+        Path to a NIfTI file, or a loaded NIfTI image.
 
     Returns
     -------
-    img : nib.Nifti1Image
-        Loaded NIFTI image
+    nib.Nifti1Image
+        The image.
     """
 
     try:
@@ -146,27 +157,25 @@ def load_nifti(img):
 
 
 def load_gifti(img):
-    """
-    Loads gifti file `img`
+    """Load the GIFTI file `img`, or return a ``nib.GiftiImage`` as is.
 
-    Will try to gunzip `img` if gzip is detected, and will pass pre-loaded
-    GiftiImage object
+    A file ending in ``.gii.gz`` is decompressed.
 
     Parameters
     ----------
-    img : os.PathLike or nib.GiftiImage object
-        Image to be loaded
+    img
+        Path to a GIFTI file, or a loaded GIFTI image.
 
     Returns
     -------
-    img : nib.GiftiImage
-        Loaded GIFTI images
+    nib.GiftiImage
+        The image.
     """
 
     try:
         img = nib.load(img)
     except (ImageFileError, TypeError) as err:
-        # it's gzipped, so read the gzip and pipe it in
+        # nibabel cannot load a gzipped GIFTI; decompress it first
         if isinstance(err, ImageFileError) and str(err).endswith('.gii.gz"'):
             with gzip.GzipFile(img) as gz:
                 img = nib.GiftiImage.from_bytes(gz.read())
@@ -182,25 +191,20 @@ def load_gifti(img):
 
 
 def load_data(data):
-    """
-    Small utility function to load and stack `data` images (gifti / nifti) into
-    numpy arrays.
+    """Load `data` images (GIFTI or NIfTI) and stack them into an array.
 
     Parameters
     ----------
-    data: path_like or niimg_like or giimg_like or array_like or tuple
-        Data images to be loaded. `data` can be a path-like object (`str` or
-        `os.PathLike`) pointing to an image file, a volumetric image
-        (niimg_like, e.g. nib.Nifti1Image) or a surface-based image
-        (giimg_like, e.g. nib.GiftiImage). If `data` is already parcellated
-        (array-like), it is converted to an array and returned as-is.
-        Images stored in a tuple will be loaded into numpy arrays, then
-        stacked.
+    data
+        A path or a GIFTI or NIfTI image, or a tuple of them; or an array of
+        parcellated data, returned as an array.
 
     Returns
     -------
-    out : np.ndarray
-        Loaded `data`
+    np.ndarray
+        The data, squeezed: GIFTI data concatenated along the vertices (the
+        hemispheres of a ``(L, R)`` tuple in order), NIfTI data stacked along a
+        fourth axis.
     """
 
     if (isinstance(data, (str, os.PathLike, np.ndarray))
@@ -231,21 +235,19 @@ def load_data(data):
 
 
 def obj_to_gifti(obj, fn=None):
-    """
-    Converts CIVET `obj` surface file to GIFTI format
+    """Convert the CIVET surface file `obj` to a GIFTI surface file.
 
     Parameters
     ----------
-    obj : str or os.PathLike
-        CIVET file to be converted
-    fn : str or os.PathLike, None
-        Output filename. If not supplied uses input `obj` filename (with
-        appropriate suffix). Default: None
+    obj
+        Path to the CIVET ``.obj`` file.
+    fn
+        Output path; `obj` if None. A ``.obj`` suffix becomes ``.surf.gii``.
 
     Returns
     -------
-    fn : os.PathLike
-        Path to saved image file
+    pathlib.Path
+        Absolute path to the GIFTI file.
     """
 
     from .civet import read_civet_surf
@@ -262,21 +264,19 @@ def obj_to_gifti(obj, fn=None):
 
 
 def fssurf_to_gifti(surf, fn=None):
-    """
-    Converts FreeSurfer `surf` surface file to GIFTI format
+    """Convert the FreeSurfer surface file `surf` to a GIFTI surface file.
 
     Parameters
     ----------
-    obj : str or os.PathLike
-        FreeSurfer surface file to be converted
-    fn : str or os.PathLike, None
-        Output filename. If not supplied uses input `surf` filename (with
-        appropriate suffix). Default: None
+    surf
+        Path to the FreeSurfer surface file, as a str.
+    fn
+        Output path; `surf` with ``.surf.gii`` appended if None.
 
     Returns
     -------
-    fn : os.PathLike
-        Path to saved image file
+    pathlib.Path
+        Path to the GIFTI file.
     """
 
     img = construct_surf_gii(*nib.freesurfer.read_geometry(Path(surf)))
@@ -289,23 +289,21 @@ def fssurf_to_gifti(surf, fn=None):
 
 
 def fsmorph_to_gifti(morph, fn=None, modifier=None):
-    """
-    Converts FreeSurfer `morph` data file to GIFTI format
+    """Convert the FreeSurfer morphometry file `morph` to a GIFTI shape file.
 
     Parameters
     ----------
-    obj : str or os.PathLike
-        FreeSurfer morph file to be converted
-    fn : str or os.PathLike, None
-        Output filename. If not supplied uses input `morph` filename (with
-        appropriate suffix). Default: None
-    modifier : float, optional
-        Scalar factor to modify (multiply) the morphometric data. Default: None
+    morph
+        Path to the FreeSurfer morphometry file, as a str.
+    fn
+        Output path; `morph` with ``.shape.gii`` appended if None.
+    modifier
+        Factor by which the data are multiplied.
 
     Returns
     -------
-    fn : os.PathLike
-        Path to saved image file
+    pathlib.Path
+        Path to the GIFTI file.
     """
 
     data = nib.freesurfer.read_morph_data(Path(morph))
@@ -321,24 +319,33 @@ def fsmorph_to_gifti(morph, fn=None, modifier=None):
 
 
 def interp_surface(data, src, trg, method='nearest'):
-    """
-    Interpolate `data` on `src` surface to `trg` surface
+    """Interpolate `data` from the `src` surface to the `trg` surface.
+
+    The values are interpolated in 3-D at the vertex coordinates of `trg`
+    (:func:`scipy.interpolate.griddata`); the surfaces must be aligned, for
+    example as registered spheres.
 
     Parameters
     ----------
-    data : str or os.PathLike
-        Path to (gifti) data file defined on `src` surface
-    src : str or os.PathLike
-        Path to (gifti) file defining surface of `data`
-    trg : str or os.PathLike
-        Path to (gifti) file defining desired output surface
-    method : {'nearest', 'linear'}
-        Method for interpolation. Default {'nearest'}
+    data
+        Path to the GIFTI data on `src`.
+    src
+        Path to the GIFTI surface of `data`.
+    trg
+        Path to the GIFTI target surface.
+    method
+        ``'nearest'`` or ``'linear'``.
 
     Returns
     -------
-    interp : np.ndarray
-        Input `data` interpolated to `trg` surface
+    np.ndarray
+        `data` at the vertices of `trg`; ``nan`` outside the convex hull of
+        `src` for ``'linear'``.
+
+    Raises
+    ------
+    ValueError
+        If `method` is not valid, or `src` and `data` differ in vertex count.
     """
 
     if method not in ('nearest', 'linear'):
@@ -355,22 +362,19 @@ def interp_surface(data, src, trg, method='nearest'):
 
 
 def vertex_areas(surface):
-    """
-    Calculates vertex areas from `surface` file
+    """Compute the area of each vertex of `surface`.
 
-    Vertex area is calculated as the sum of 1/3 the area of each triangle in
-    which the vertex participates
+    The area of a vertex is one third of the summed area of its triangles.
 
     Parameters
     ----------
-    surface : str or os.PathLike
-        Path to (gifti) file defining surface for which areas should be
-        computed
+    surface
+        Path to the GIFTI surface.
 
     Returns
     -------
-    areas : np.ndarray
-        Vertex areas
+    np.ndarray
+        Vertex areas, ``(N,)``, in the squared units of the coordinates.
     """
 
     vert, tri = load_gifti(surface).agg_data()
@@ -383,18 +387,18 @@ def vertex_areas(surface):
 
 
 def average_surfaces(*surfs):
-    """
-    Generates average surface from input `surfs`
+    """Average the vertex coordinates of the surfaces `surfs`.
 
     Parameters
     ----------
-    surfs : str or os.PathLike
-        Path to (gifti) surfaces to be averaged. Surfaces should be aligned!
+    *surfs
+        Paths to aligned GIFTI surfaces with the same triangles; the triangles
+        of the first are used.
 
     Returns
     -------
-    average : nib.gifti.GiftiImage
-        Averaged surface
+    nib.GiftiImage
+        The average surface.
     """
 
     n_surfs = len(surfs)
@@ -414,24 +418,21 @@ def average_surfaces(*surfs):
 
 
 def _relabel(labels, minval=0, bgval=None):
-    """
-    Relabels `labels` so that they're consecutive
+    """Relabel `labels` to consecutive integers from `minval`.
 
     Parameters
     ----------
-    labels : (N,) array_like
-        Labels to be re-labelled
-    minval : int, optional
-        What the new minimum value of the labels should be. Default: 0
-    bgval : int, optional
-        What the background value should be; the new labels will start at
-        `minval` but the first value of these labels (i.e., labels == `minval`)
-        will be set to `bgval`. Default: None
+    labels
+        Labels, ``(N,)``.
+    minval
+        New value of the smallest label.
+    bgval
+        If given, the new value of the smallest label instead of `minval`.
 
     Returns
-    ------
-    labels : (N,) np.ndarray
-        New labels
+    -------
+    np.ndarray
+        The new labels, ``(N,)``, in the order of the old ones.
     """
 
     labels = np.unique(labels, return_inverse=True)[-1] + minval
@@ -441,27 +442,25 @@ def _relabel(labels, minval=0, bgval=None):
 
 
 def relabel_gifti(parcellation, background=None, offset=None):
-    """
-    Updates GIFTI images so label IDs are consecutive across hemispheres
+    """Relabel GIFTI label images consecutively across hemispheres.
+
+    The background is 0; the labels of the first image become ``1..K``, and
+    those of the second continue from ``K + 1``, or from `offset`.
 
     Parameters
     ----------
-    parcellation : (2,) tuple-of-str
-        Surface label files in GIFTI format (lh.label.gii, rh.label.gii)
-    background : list-of-str, optional
-        If provided, a list of IDs in `parcellation` that should be set to 0
-        (the presumptive background value). Other IDs will be shifted so they
-        are consecutive (i.e., 0--N). If not specified will use labels in
-        `lytemaps.images.PARCIGNORE`. Default: None
-    offset : int, optional
-        What the lowest value in `parcellation[1]` should be not including
-        background value. If not specified it will be purely consecutive from
-        `parcellation[0]`. Default: None
+    parcellation
+        GIFTI label images or paths, ``(L, R)``, or a single one.
+    background
+        Names of the labels set to 0, the background; :data:`PARCIGNORE` if
+        None.
+    offset
+        Lowest non-background label of the second image.
 
     Returns
     -------
-    relabelled : (2,) tuple-of-nib.gifti.GiftiImage
-        Re-labelled `parcellation` files
+    tuple of nib.GiftiImage
+        The relabelled images.
     """
 
     relabelled = tuple()
@@ -511,23 +510,23 @@ def relabel_gifti(parcellation, background=None, offset=None):
 
 
 def annot_to_gifti(parcellation, background=None):
-    """
-    Converts FreeSurfer-style annotation `parcellation` files to GIFTI images
+    """Convert FreeSurfer annotation files `parcellation` to GIFTI images.
+
+    The labels are then made consecutive across hemispheres with
+    :func:`relabel_gifti`.
 
     Parameters
     ----------
-    parcellation : tuple of str or os.PathLike
-        Paths to surface annotation files (.annot)
-    background : list-of-str, optional
-        If provided, a list of IDs in `parcellation` that should be set to 0
-        (the presumptive background value). Other IDs will be shifted so they
-        are consecutive (i.e., 0--N). If not specified will use labels in
-        `lytemaps.images.PARCIGNORE`. Default: None
+    parcellation
+        Path, or tuple of paths, to ``.annot`` files.
+    background
+        Names of the labels set to 0, the background; :data:`PARCIGNORE` if
+        None.
 
     Returns
     -------
-    gifti : tuple-of-nib.GiftiImage
-        Converted GIFTI images
+    tuple of nib.GiftiImage
+        The GIFTI label images.
     """
 
     if not isinstance(parcellation, tuple):
@@ -552,18 +551,18 @@ def annot_to_gifti(parcellation, background=None):
 
 
 def dlabel_to_gifti(parcellation):
-    """
-    Converts CIFTI dlabel file to GIFTI images
+    """Convert the cortical labels of a CIFTI dlabel file to GIFTI images.
 
     Parameters
     ----------
-    parcellation : str or os.PathLike
-        Path to CIFTI parcellation file (.dlabel.nii)
+    parcellation
+        Path to the ``.dlabel.nii`` file.
 
     Returns
     -------
-    gifti : tuple-of-nib.GiftiImage
-        Converted GIFTI images
+    tuple of nib.GiftiImage
+        Label images of the left and right cortex; vertices not in the CIFTI
+        file are 0.
     """
 
     structures = ('CORTEX_LEFT', 'CORTEX_RIGHT')
@@ -599,22 +598,20 @@ def dlabel_to_gifti(parcellation):
 
 
 def minc_to_nifti(img, fn=None):
-    """
-    Converts MINC `img` to NIfTI format (and re-orients to RAS)
+    """Convert MINC `img` to NIfTI format, reoriented to RAS.
 
     Parameters
     ----------
-    img : str or os.PathLike
-        Path to MINC file to be converted
-    fn : str or os.PathLike, optional
-        Filepath to where converted NIfTI image should be stored. If not
-        supplied the converted image is not saved to disk and is returned.
-        Default: None
+    img
+        Path to the MINC file.
+    fn
+        Output path; a ``.mnc`` suffix becomes ``.nii.gz``. If None, the image
+        is returned and not saved.
 
     Returns
     -------
-    out : nib.Nifti1Image or os.PathLike
-        Converted image (if `fn` is None) or path to saved file on disk
+    nib.Nifti1Image or pathlib.Path
+        The image if `fn` is None, else the absolute path of the saved file.
     """
 
     mnc = nib.load(img)

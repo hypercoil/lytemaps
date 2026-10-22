@@ -1,7 +1,5 @@
 # -*- coding: utf-8 -*-
-"""
-Utilites for loading / creating datasets
-"""
+"""Helpers for locating and downloading datasets."""
 
 import hashlib
 import json
@@ -15,25 +13,33 @@ import pooch
 import requests
 
 RESTRICTED = ["grh4d"]
-BASE_URL = 'https://files.osf.io/v1/resources/' # Not currently used
+"""OSF projects whose files require an OSF token."""
+BASE_URL = 'https://files.osf.io/v1/resources/'
+"""Base URL of the OSF storage API.
+
+Unused by :data:`ATLASES` and :data:`ANNOTATIONS`, whose registries give
+the URL of every file.
+"""
 
 
 def _osfify_urls(data: Any, return_restricted: bool = True) -> Any:
-    """
-    Formats `data` object with OSF API URL
+    """Expand the ``url`` entries of `data` into OSF API URLs, recursively.
+
+    A ``url`` given as ``[project, path]`` becomes an OSF storage URL. An
+    entry whose ``url`` is None is dropped, as is a restricted entry unless
+    `return_restricted`.
 
     Parameters
     ----------
-    data : object
-        If dict with a `url` key, will format OSF_API with relevant values
-    return_restricted : bool, optional
-        Whether to return restricted annotations. These will only be accesible
-        with a valid OSF token. Default: True
+    data
+        Nested dicts and lists of dataset records.
+    return_restricted
+        If True, keep restricted entries, which require an OSF token.
 
     Returns
     -------
-    data : object
-        Input data with all `url` dict keys formatted
+    Any
+        `data`, with the URLs expanded.
     """
 
     OSF_API = "https://files.osf.io/v1/resources/{}/providers/osfstorage/{}"
@@ -146,6 +152,11 @@ ATLASES = pooch.create(
     urls=_ATLAS_URLS,
     env='NEUROMAPS_DATA',
 )
+"""pooch registry of the template atlases.
+
+The files are cached in ``neuromaps`` in the user cache directory, or in
+``$NEUROMAPS_DATA``.
+"""
 ANNOTATIONS = pooch.create(
     path=pooch.os_cache('neuromaps/annotations'),
     base_url=BASE_URL,
@@ -158,27 +169,36 @@ ANNOTATIONS = pooch.create(
     urls=_ANNOTATIONS_URLS,
     env='NEUROMAPS_DATA',
 )
+"""pooch registry of the brain annotations.
+
+The files are cached in ``neuromaps/annotations`` in the user cache
+directory, or in ``$NEUROMAPS_DATA``.
+"""
 
 
 def get_dataset_info(
     name: str,
     return_restricted: bool = True,
 ) -> Union[Mapping, List[Mapping]]:
-    """
-    Returns information for requested dataset `name`
+    """Return the records of the dataset `name` in the dataset index.
 
     Parameters
     ----------
-    name : str
-        Name of dataset
-    return_restricted : bool, optional
-        Whether to return restricted annotations. These will only be accesible
-        with a valid OSF token. Default: True
+    name
+        Dataset name, a top-level key of the index (``'annotations'``, or an
+        atlas name).
+    return_restricted
+        If True, include restricted entries, which require an OSF token.
 
     Returns
     -------
-    dataset : dict or list-of-dict
-        Information on requested data
+    dict or list of dict
+        The records of `name`, with OSF URLs expanded.
+
+    Raises
+    ------
+    KeyError
+        If `name` is not in the index.
     """
 
     fn = str(files('lytemaps').joinpath('datasets/data/osf.json'))
@@ -195,20 +215,18 @@ def get_dataset_info(
 
 
 def get_data_dir(data_dir: Optional[str] = None) -> str:
-    """
-    Gets path to neuromaps data directory
+    """Return the neuromaps data directory, creating it if needed.
 
     Parameters
     ----------
-    data_dir : str, optional
-        Path to use as data directory. If not specified, will check for
-        environmental variable 'NEUROMAPS_DATA'; if that is not set, will
-        use `~/neuromaps-data` instead. Default: None
+    data_dir
+        Data directory. If None, ``$NEUROMAPS_DATA``, or the ``neuromaps``
+        directory of the user cache (:func:`pooch.os_cache`) if that is unset.
 
     Returns
     -------
-    data_dir : str
-        Path to use as data directory
+    str
+        Path to the data directory, with ``~`` expanded.
     """
 
     if data_dir is None:
@@ -224,22 +242,7 @@ def get_data_dir(data_dir: Optional[str] = None) -> str:
 
 
 def _get_token(token: Optional[str] = None) -> Optional[str]:
-    """
-    Returns `token` if provided or set as environmental variable
-
-    Parameters
-    ----------
-    token : str, optional
-        OSF personal access token for accessing restricted annotations. Will
-        also check the environmental variable 'NEUROMAPS_OSF_TOKEN' if not
-        provided; if that is not set no token will be provided and restricted
-        annotations will be inaccessible. Default: None
-
-    Returns
-    -------
-    token : str
-        OSF token
-    """
+    """Return `token`, or ``$NEUROMAPS_OSF_TOKEN`` if `token` is None."""
 
     if token is None:
         token = os.environ.get('NEUROMAPS_OSF_TOKEN', None)
@@ -248,21 +251,10 @@ def _get_token(token: Optional[str] = None) -> Optional[str]:
 
 
 def _get_session(token: Optional[str] = None) -> requests.Session:
-    """
-    Returns requests.Session with `token` auth in header if supplied
+    """Return a ``requests.Session`` authorised by the OSF token `token`.
 
-    Parameters
-    ----------
-    token : str, optional
-        OSF personal access token for accessing restricted annotations. Will
-        also check the environmental variable 'NEUROMAPS_OSF_TOKEN' if not
-        provided; if that is not set no token will be provided and restricted
-        annotations will be inaccessible. Default: None
-
-    Returns
-    -------
-    session : requests.Session
-        Session instance with authentication in header
+    Without a token (see :func:`_get_token`), the session sends no
+    authorisation header.
     """
 
     session = requests.Session()
@@ -274,10 +266,8 @@ def _get_session(token: Optional[str] = None) -> requests.Session:
 
 
 def _md5_sum_file(path: str) -> str:
-    """
-    Stolen from nilearn.
-    Calculates the MD5 sum of a file.
-    """
+    """Return the MD5 hex digest of the file at `path`."""
+    # from nilearn
     with open(path, 'rb') as f:
         m = hashlib.md5()
         while True:
@@ -289,9 +279,7 @@ def _md5_sum_file(path: str) -> str:
 
 
 class Bunch(dict):
-    """
-    Stolen from sklearn.utils.Bunch
-    """
+    """Dictionary whose keys are also attributes."""
 
     def __init__(self, **kwargs):
         super().__init__(kwargs)

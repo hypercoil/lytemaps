@@ -1,7 +1,5 @@
 # -*- coding: utf-8 -*-
-"""
-Functions for working with triangle meshes + surfaces
-"""
+"""Geometry and graph operations on triangle meshes."""
 
 import numpy as np
 from joblib import Parallel, delayed
@@ -11,25 +9,26 @@ from .images import PARCIGNORE, load_gifti, relabel_gifti
 
 
 def point_in_triangle(point, triangle, return_pdist=True):
-    """
-    Checks whether `point` falls inside `triangle`
+    """Check whether the projection of `point` falls inside `triangle`.
 
     Parameters
     ----------
-    point : (3,) array_like
-        Coordinates of point
-    triangle (3, 3) array_like
-        Coordinates of triangle
-    return_pdist : bool, optional
-        Whether to return planar distance (see outputs). Default: True
+    point
+        Point coordinates, ``(3,)``.
+    triangle
+        Vertex coordinates of the triangle, ``(3, 3)``.
+    return_pdist
+        If True, also return a measure of the distance to the plane.
 
     Returns
     -------
-    inside : bool
-        Whether `point` is inside triangle
-    pdist : float
-        The approximate distance of the point to the plane of the triangle.
-        Only returned if `return_pdist` is True
+    inside
+        True if `point`, projected onto the plane of `triangle`, lies inside
+        it.
+    pdist
+        Absolute triple product of `point` with two edges of `triangle`,
+        proportional to the distance of `point` from the plane of `triangle`;
+        returned if `return_pdist`.
     """
 
     A, B, C = triangle
@@ -55,21 +54,20 @@ def point_in_triangle(point, triangle, return_pdist=True):
 
 
 def which_triangle(point, triangles):
-    """
-    Determines which of `triangles` the provided `point` falls inside
+    """Find which of `triangles` contains `point`.
 
     Parameters
     ----------
-    point : (3,) array_like
-        Coordinates of point
-    triangles : (N, 3, 3) array_like
-        Coordinates of `N` triangles to check
+    point
+        Point coordinates, ``(3,)``.
+    triangles
+        Vertex coordinates of `N` triangles, ``(N, 3, 3)``.
 
     Returns
     -------
-    idx : int
-        Index of `triangles` that `point` is inside of. If `point` does not
-        fall within any of `triangles` then this will be None
+    int or None
+        Index of the triangle that contains the projection of `point` and is
+        nearest its plane; None if no triangle contains it.
     """
 
     idx, planar = None, np.inf
@@ -82,18 +80,17 @@ def which_triangle(point, triangles):
 
 
 def _get_edges(faces):
-    """
-    Gets set of edges from `faces`
+    """Get the three edges of each face, with sorted vertex indices.
 
     Parameters
     ----------
-    faces : (F, 3) array_like
-        Set of indices creating triangular faces of a mesh
+    faces
+        Triangles as vertex indices, ``(F, 3)``.
 
     Returns
     -------
-    edges : (F*3, 2) array_like
-        All edges in `faces`
+    np.ndarray
+        Edges, ``(3F, 2)``, duplicates included.
     """
 
     faces = np.asarray(faces)
@@ -103,30 +100,30 @@ def _get_edges(faces):
 
 
 def get_shared_triangles(faces):
-    """
-    Returns dictionary of triangles sharing edges from `faces`
+    """Map each edge shared by two triangles to those triangles.
 
     Parameters
     ----------
-    faces : (N, 3)
-        Triangles comprising mesh
+    faces
+        Triangles as vertex indices, ``(F, 3)``.
 
     Returns
     -------
-    shared : dict
-        Where keys are len-2 tuple of vertex ids for the shared edge and values
-        are the triangles that have this shared edge.
+    dict
+        Maps each shared edge, a sorted pair of vertex indices, to a
+        ``(2, 3)`` array of the vertex indices of its two triangles, with the
+        vertex not on the edge last.
     """
 
     # first generate the list of edges for the provided faces and the
-    # index for which face the edge is from (which is just the index of the
-    # face repeated thrice, since each face generates three direct edges)
+    # index of the face of each edge (each face index repeated three times,
+    # one per direct edge of the face)
     edges = _get_edges(faces)
     edges_face = np.repeat(np.arange(len(faces)), 3)
 
-    # every edge appears twice in a watertight surface, so we'll first get the
-    # indices for each duplicate edge in `edges` (this should, assuming all
-    # goes well, have rows equal to len(edges) // 2)
+    # every edge appears twice in a watertight surface; find the indices of
+    # each duplicated edge in `edges` (len(edges) // 2 rows for a watertight
+    # surface)
     order = np.lexsort(edges.T[::-1])
     edges_sorted = edges[order]
     dupe = np.any(edges_sorted[1:] != edges_sorted[:-1], axis=1)
@@ -169,22 +166,21 @@ def get_shared_triangles(faces):
 
 
 def get_direct_edges(vertices, faces):
-    """
-    Gets (unique) direct edges and weights in mesh describes by inputs.
+    """Get the unique direct edges of a mesh and their lengths.
 
     Parameters
     ----------
-    vertices : (N, 3) array_like
-        Coordinates of `vertices` comprising mesh with `faces`
-    faces : (F, 3) array_like
-        Indices of `vertices` that compose triangular faces of mesh
+    vertices
+        Vertex coordinates, ``(N, 3)``.
+    faces
+        Triangles as vertex indices, ``(F, 3)``.
 
     Returns
     -------
-    edges : (E, 2) array_like
-        Indices of `vertices` comprising direct edges (without duplicates)
-    weights : (E, 1) array_like
-        Distances between `edges`
+    edges
+        Vertex indices of the edges, ``(E, 2)``.
+    weights
+        Euclidean lengths of the edges, ``(E,)``.
     """
 
     edges = np.unique(_get_edges(faces), axis=0)
@@ -193,31 +189,28 @@ def get_direct_edges(vertices, faces):
 
 
 def get_indirect_edges(vertices, faces):
-    """
-    Gets indirect edges and weights in mesh described by inputs
+    """Get the indirect edges of a mesh and their lengths across the surface.
 
-    Indirect edges are between two vertices that participate in faces sharing
-    an edge
+    An indirect edge joins the two vertices opposite a shared edge. Its length
+    is the path from one vertex to the other through the midpoint of the feet
+    of their perpendiculars on the shared edge.
 
     Parameters
     ----------
-    vertices : (N, 3) array_like
-        Coordinates of `vertices` comprising mesh with `faces`
-    faces : (F, 3) array_like
-        Indices of `vertices` that compose triangular faces of mesh
+    vertices
+        Vertex coordinates, ``(N, 3)``.
+    faces
+        Triangles as vertex indices, ``(F, 3)``.
 
     Returns
     -------
-    edges : (E, 2) array_like
-        Indices of `vertices` comprising indirect edges (without duplicates)
-    weights : (E, 1) array_like
-        Distances between `edges` on surface
-
-    References
-    ----------
-    https://github.com/mikedh/trimesh (MIT licensed)
+    edges
+        Vertex indices of the indirect edges, ``(E, 2)``.
+    weights
+        Lengths of the indirect edges, ``(E,)``.
     """
 
+    # after trimesh (https://github.com/mikedh/trimesh, MIT licence)
     triangles = np.stack(list(get_shared_triangles(faces).values()), axis=0)
     indirect_edges = triangles[..., -1]
 
@@ -238,37 +231,40 @@ def get_indirect_edges(vertices, faces):
     norms = np.linalg.norm(vertices[indirect_edges] - midpoints, axis=-1)
     weights = np.sum(norms, axis=-1)
 
-    # NOTE: weights won't be perfectly accurate for a small subset of triangle
-    # pairs where either triangle has angle >90 along the shared edge. in these
-    # the midpoint lies _outside_ the shared edge, so neighboring triangles
-    # would need to be taken into account. that said, this occurs in only a
-    # minority of cases and the difference tends to be in the ~0.001 mm range
+    # The weights are inexact for triangle pairs where either triangle has an
+    # angle above 90 degrees at the shared edge: the midpoint then lies
+    # outside the shared edge, and an exact weight would need the
+    # neighbouring triangles. Such pairs are a minority, and the error is
+    # about 0.001 mm.
     return indirect_edges, weights
 
 
 def make_surf_graph(vertices, faces, mask=None):
-    """
-    Constructs adjacency graph from `surf`.
+    """Construct the weighted graph of the direct and indirect edges of a mesh.
+
+    The weights are the edge lengths of :func:`get_direct_edges` and
+    :func:`get_indirect_edges`; shortest paths on the graph approximate
+    geodesic distances.
 
     Parameters
     ----------
-    vertices : (N, 3) array_like
-        Coordinates of `vertices` comprising mesh with `faces`
-    faces : (F, 3) array_like
-        Indices of `vertices` that compose triangular faces of mesh
-    mask : (N,) array_like, optional (default None)
-        Boolean mask indicating which vertices should be removed from generated
-        graph. If not supplied, all vertices are used.
+    vertices
+        Vertex coordinates, ``(N, 3)``.
+    faces
+        Triangles as vertex indices, ``(F, 3)``.
+    mask
+        Boolean, ``(N,)``; edges with a vertex where `mask` is True are
+        removed.
 
     Returns
     -------
-    graph : scipy.sparse.csr_matrix
-        Sparse matrix representing graph of `vertices` and `faces`
+    scipy.sparse.csr_matrix
+        Weighted adjacency matrix, ``(N, N)``, with each edge stored once.
 
     Raises
     ------
     ValueError
-        Inconsistent number of vertices in `mask` and `vertices`
+        If `mask` and `vertices` differ in length.
     """
 
     if mask is not None and len(mask) != len(vertices):
@@ -293,24 +289,22 @@ def make_surf_graph(vertices, faces, mask=None):
 
 
 def _get_graph_distance(vertex, graph, labels=None):
-    """
-    Gets surface distance of `vertex` to all other vertices in `graph`
+    """Get shortest-path distances from `vertex` to every vertex of `graph`.
 
     Parameters
     ----------
-    vertex : int
-        Index of vertex for which to calculate surface distance
-    graph : array_like
-        Graph along which to calculate shortest path distances
-    labels : array_like, optional
-        Labels indicating parcel to which each vertex belongs. If provided,
-        distances will be averaged within distinct labels
+    vertex
+        Index of the source vertex.
+    graph
+        Weighted adjacency matrix, ``(N, N)``.
+    labels
+        Parcel label of each vertex, ``(N,)``. If given, the distances are
+        averaged within each label, `vertex` excluded.
 
     Returns
     -------
-    dist : (N,) numpy.ndarray
-        Distance of `vertex` to all other vertices in `graph` (or to all
-        parcels in `labels`, if provided)
+    np.ndarray
+        Distances, ``(1, N)``, or ``(L,)`` per label; float32.
     """
 
     dist = sparse.csgraph.dijkstra(graph, directed=False, indices=[vertex])
@@ -325,42 +319,36 @@ def _get_graph_distance(vertex, graph, labels=None):
 
 def get_surface_distance(surface, parcellation=None, medial=None,
                          medial_labels=None, drop=None, n_proc=1):
-    """
-    Calculates surface distance for vertices in `surface`
+    """Compute geodesic distances between the vertices or parcels of `surface`.
+
+    Distances are shortest paths on the graph of :func:`make_surf_graph`;
+    paths cannot cross the medial wall when it is given.
 
     Parameters
     ----------
-    surface : str or os.PathLike
-        Path to surface file on which to calculate distance
-    parcellation : str or os.PathLike, optional
-        Path to file with parcel labels for provided `surface`. If provided
-        will calculate parcel-parcel distances instead of vertex distances,
-        where parcel-parcel distance is the average distance between all
-        constituent vertices in two parcels. Default: None
-    medial : str or os.PathLike, optional
-        Path to file indicating which vertices correspond to the medial wall
-        (0 indicates medial wall). If provided will prohibit calculation of
-        surface distance along the medial wall. Superseded by `medial_labels`
-        if both are provided. Default: None
-    medial_labels : list of str, optional
-        List of parcel names that comprise the medial wall and through which
-        travel should be disallowed. Only valid if `parcellation` is provided;
-        supersedes `medial` if both are provided. Default: None
-    drop : list of str, optional
-        List of parcel names that should be dropped from the final distance
-        matrix (if `parcellation` is provided). If not specified, will ignore
-        parcels commonly used to reference the medial wall (e.g., 'unknown',
-        'corpuscallosum', '???', 'Background+FreeSurfer_Defined_Medial_Wall').
-        Default: None
-    n_proc : int, optional
-        Number of processors to use for parallelizing distance calculation. If
-        negative, will use max available processors plus 1 minus the specified
-        number. Default: 1 (no parallelization)
+    surface
+        Path to the GIFTI surface.
+    parcellation
+        Path to a GIFTI label file on `surface`. If given, the distance between
+        two parcels is the average distance between their vertices, and the
+        parcels in `drop` (and the background) are excluded.
+    medial
+        Path to a GIFTI file that is 0 on the medial wall.
+    medial_labels
+        Names of parcels of `parcellation` that form the medial wall; they are
+        added to `drop`.
+    drop
+        Names of parcels to exclude; :data:`~lytemaps.images.PARCIGNORE`, the
+        usual medial-wall labels, if None.
+    n_proc
+        Number of parallel jobs (``joblib``; negative counts from the number
+        of CPUs).
 
     Returns
     -------
-    distance : (N, N) numpy.ndarray
-        Surface distance between vertices/parcels on `surface`
+    np.ndarray
+        Distances, ``(N, N)`` between vertices, or ``(P, P)`` between the
+        remaining parcels.
     """
 
     if drop is None:
@@ -402,22 +390,21 @@ def get_surface_distance(surface, parcellation=None, medial=None,
 
 
 def _geodesic_parcel_centroid(vertices, faces, inds):
-    """
-    Calculates parcel centroids based on surface distance
+    """Find the parcel vertex with least mean geodesic distance to the others.
 
     Parameters
     ----------
-    vertices : (N, 3)
-        Coordinates of vertices defining surface
-    faces : (F, 3)
-        Triangular faces defining surface
-    inds : (R,)
-        Indices of `vertices` that belong to parcel
+    vertices
+        Vertex coordinates, ``(N, 3)``.
+    faces
+        Triangles as vertex indices, ``(F, 3)``.
+    inds
+        Indices of the vertices of the parcel, ``(R,)``.
 
     Returns
-    --------
-    roi : (3,) numpy.ndarray
-        Vertex corresponding to centroid of parcel
+    -------
+    np.ndarray
+        Coordinates of the centroid vertex, ``(3,)``.
     """
 
     mask = np.ones(len(vertices), dtype=bool)

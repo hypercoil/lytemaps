@@ -1,7 +1,5 @@
 # -*- coding: utf-8 -*-
-"""
-Functions for statistical analyses
-"""
+"""Spatial correlation of brain maps and permutation tests."""
 
 from functools import partial
 
@@ -33,45 +31,43 @@ def _chk2_asarray(a, b, axis):
 
 def compare_images(src, trg, metric='pearsonr', ignore_zero=True, nulls=None,
                    nan_policy='omit', return_nulls=False):
-    """
-    Compares images `src` and `trg`
+    """Compute the similarity of the maps `src` and `trg`.
 
-    If `src` and `trg` represent data from multiple hemispheres the data are
-    concatenated across hemispheres prior to comparison
+    Maps of two hemispheres are concatenated before comparison.
 
     Parameters
     ----------
-    src, trg : tuple or str or os.PathLike or img_like or array-like
-        Images (nib.Nifti1Image or nib.GiftiImage) or parcellated data
-        to be compared.
-    metric : {'pearsonr', 'spearmanr', callable}, optional
-        Type of similarity metric to use to compare `src` and `trg` images. If
-        a callable function is provided it must accept two inputs and return a
-        single value (the similarity metric). Default: 'pearsonr'
-    ignore_zero : bool, optional
-        Whether to perform comparisons ignoring all zero values in `src` and
-        `trg` data. Default: True
-    nulls : array_like, optional
-        Null data for `src` to use in generating a non-parametric p-value.
-        If not specified a parameteric p-value is generated. Default: None
-    nan_policy : {'propagate', 'raise', 'omit'}, optional
-        Defines how to handle when input contains nan. 'propagate' propagates
-        the nan values to the callable metric (will return nan if the metric
-        is `spearmanr` `or pearsonr`), 'raise' throws an error, 'omit' performs
-        the calculations ignoring nan values. Default: 'omit'
-    return_nulls : bool, optional
-        Whether to return the null distribution of comparisons. Can only be set
-        to `True` if `nulls` is not None. Default: False
+    src, trg
+        Maps: paths, ``nib.Nifti1Image`` or ``nib.GiftiImage``, ``(L, R)``
+        tuples of them, or arrays of parcellated data.
+    metric
+        ``'pearsonr'``, ``'spearmanr'``, or a callable that takes two arrays
+        and returns a float.
+    ignore_zero
+        If True, entries that are zero in either map are excluded.
+    nulls
+        Null maps of `src`, ``(N, P)``, for a non-parametric p-value (see
+        :func:`permtest_metric`). If None, no p-value is computed.
+    nan_policy
+        ``'omit'`` excludes entries that are ``nan`` in either map,
+        ``'raise'`` raises ``ValueError``, ``'propagate'`` keeps them.
+    return_nulls
+        If True, also return the null distribution; requires `nulls`.
 
     Returns
     -------
-    similarity : float
-         Comparison metric between `src` and `trg`
-    pvalue : float
-        The p-value of `similarity`, if `nulls` is not None
-    nulls : (n_perm, ) array_like
-        Null distribution of similarity metrics. Only returned if
-        `return_nulls` is True.
+    similarity
+        Similarity of `src` and `trg`.
+    pvalue
+        Two-tailed non-parametric p-value; returned if `nulls` is given.
+    nulls
+        Similarities of the null maps with `trg`, ``(P,)``; returned if
+        `return_nulls`.
+
+    Raises
+    ------
+    ValueError
+        If `metric` is not valid, or `return_nulls` is True without `nulls`.
     """
 
     methods = ('pearsonr', 'spearmanr')
@@ -122,54 +118,48 @@ def compare_images(src, trg, metric='pearsonr', ignore_zero=True, nulls=None,
 
 def permtest_metric(a, b, metric='pearsonr', n_perm=1000, seed=0, nulls=None,
                     nan_policy='propagate', return_nulls=False):
-    """
-    Generates non-parameteric p-value of `a` and `b` for `metric`
+    """Compute a non-parametric p-value of `metric` between `a` and `b`.
 
-    Calculates two-tailed p-value for hypothesis of whether samples `a` and `b`
-    are related using permutation tests
+    The p-value is two-tailed: the fraction of the `n_perm` permutations of
+    `a`, or of the null arrays `nulls`, whose absolute similarity with `b`
+    is at least that of `a`, counting `a` itself. The smallest p-value is
+    therefore ``1 / (n_perm + 1)``.
 
     Parameters
     ----------
-    a, b : (N,) array_like
-        Sample observations. These arrays must have the same length
-    metric : {'pearsonr', 'spearmanr', callable}, optional
-        Type of similarity metric to use to compare `a` and `b`. If a callable
-        function is provided it must accept two inputs and return a single
-        value (the similarity metric). Default: 'pearsonr'
-    n_perm : int, optional
-        Number of permutations to assess. Unless `a` and `b` are very small
-        this will approximate a randomization test via Monte Carlo simulations.
-        Default: 1000
-    seed : {int, np.random.RandomState instance, None}, optional
-        Seed for random number generation. Set to None for pseudo-randomness.
-        Default: 0
-    nulls : (N, P) array_like, optional
-        Null array used in place of shuffled `a` array to compute null
-        distribution of correlations. Array must have the same length as `a`
-        and `b`. Providing this will override the value supplied to `n_perm`.
-        When not specified a standard permutation is used to shuffle `a`.
-        Default: None
-    nan_policy : {'propagate', 'raise', 'omit'}, optional
-        Defines how to handle when inputs contain nan. 'propagate' returns nan,
-        'raise' throws an error, 'omit' performs the calculations ignoring nan
-        values. Default: 'propagate'
-    return_nulls : bool, optional
-        Whether to return the null distribution of comparisons. Default: False
+    a, b
+        Samples of equal length, ``(N,)``.
+    metric
+        ``'pearsonr'``, ``'spearmanr'``, or a callable that takes two arrays
+        and returns a float.
+    n_perm
+        Number of random permutations of `a`.
+    seed
+        ``None``, an int or a ``np.random.RandomState``.
+    nulls
+        Null arrays, ``(N, P)``, used in place of permutations of `a`; then
+        ``n_perm = P``.
+    nan_policy
+        ``'propagate'`` returns ``nan`` if an input contains ``nan``,
+        ``'raise'`` raises ``ValueError``, ``'omit'`` ignores the ``nan``
+        entries.
+    return_nulls
+        If True, also return the null distribution.
 
     Returns
     -------
-    similarity : float
-        Similarity metric
-    pvalue : float
-        Non-parametric p-value
-    nulls : (n_perm, ) array_like
-        Null distribution of similarity metrics. Only returned if
-        `return_nulls` is True.
+    similarity
+        Similarity of `a` and `b`.
+    pvalue
+        Two-tailed non-parametric p-value.
+    nulls
+        Null similarities, ``(n_perm,)``; returned if `return_nulls`.
 
-    Notes
-    -----
-    The lowest p-value that can be returned by this function is equal to 1 /
-    (`n_perm` + 1).
+    Raises
+    ------
+    ValueError
+        If `a` and `b` differ in length, or they contain ``nan`` and
+        `nan_policy` is ``'raise'``.
     """
 
     def nan_wrap(a, b, nan_policy='propagate'):
@@ -223,33 +213,38 @@ def permtest_metric(a, b, metric='pearsonr', n_perm=1000, seed=0, nulls=None,
 
 
 def efficient_pearsonr(a, b, ddof=1, nan_policy='propagate', return_pval=True):
-    """
-    Computes correlation of matching columns in `a` and `b`
+    """Compute the Pearson correlation of the matching columns of `a` and `b`.
+
+    Empty inputs return ``(nan, nan)``.
 
     Parameters
     ----------
-    a,b : array_like
-        Sample observations. These arrays must have the same length and either
-        an equivalent number of columns or be broadcastable
-    ddof : int, optional
-        Degrees of freedom correction in the calculation of the standard
-        deviation. Default: 1
-    nan_policy : {'propagate', 'raise', 'omit'}, optional
-        Defines how to handle when input contains nan. 'propagate' returns nan,
-        'raise' throws an error, 'omit' performs the calculations ignoring nan
-        values. Default: 'propagate'
+    a, b
+        Samples, ``(N,)`` or ``(N, K)``, of equal length; the columns
+        broadcast if their numbers differ.
+    ddof
+        Delta degrees of freedom of the standard deviations.
+    nan_policy
+        ``'propagate'`` returns ``nan`` if an input contains ``nan``,
+        ``'raise'`` raises ``ValueError``, ``'omit'`` ignores the ``nan``
+        entries. With ``'omit'``, an entry that is ``nan`` in either input is
+        excluded from both.
+    return_pval
+        If True, also return the p-values.
 
     Returns
     -------
-    corr : float or numpy.ndarray
-        Pearson's correlation coefficient between matching columns of inputs
-    pval : float or numpy.ndarray
-        Two-tailed p-values. Only returned if `return_pval` is True
+    corr
+        Correlation of each column pair, a float or ``(K,)``.
+    pval
+        Two-tailed parametric p-values, as for :func:`scipy.stats.pearsonr`;
+        returned if `return_pval`.
 
-    Notes
-    -----
-    If either input contains nan and nan_policy is set to 'omit', both arrays
-    will be masked to omit the nan entries.
+    Raises
+    ------
+    ValueError
+        If `a` and `b` differ in length, `nan_policy` is not valid, or they
+        contain ``nan`` and `nan_policy` is ``'raise'``.
     """
 
     a, b, axis = _chk2_asarray(a, b, 0)
@@ -288,11 +283,9 @@ def efficient_pearsonr(a, b, ddof=1, nan_policy='propagate', return_pval=True):
     corr = np.squeeze(np.clip(corr, -1, 1)) / 1
 
     if return_pval:
-        # taken from scipy.stats
+        # as in scipy.stats.pearsonr; ``betainc`` is the regularised
+        # incomplete beta function
         ab = (n_obs / 2) - 1
-        # scipy.special.btdtr was removed in scipy 1.15; the
-        # regularized incomplete beta function ``betainc(a, b, x)``
-        # is the same quantity.
         prob = 2 * special.betainc(ab, ab, 0.5 * (1 - np.abs(corr)))
 
         return corr, prob

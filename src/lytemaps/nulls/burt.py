@@ -1,6 +1,11 @@
 # -*- coding: utf-8 -*-
-"""
-Implementation of surrogate map generation as in Burt et al., 2018, Nat Neuro
+"""Surrogate brain maps with matched spatial autocorrelation (Burt 2018).
+
+The map is modelled as a spatial autoregressive process,
+``y = rho * W @ y + u``, with weights ``W`` that decay as ``exp(-d / d0)``
+with the distance ``d``. A surrogate solves
+``(I - rho * W) s = u`` for Gaussian noise ``u`` and takes the values of
+`y` in the rank order of ``s``.
 """
 
 import warnings
@@ -12,20 +17,20 @@ from scipy.stats import boxcox
 
 
 def _make_weight_matrix(x, d0):
-    """
-    Constructs weight matrix from distance matrix + autocorrelation estimate
+    """Construct the weight matrix ``exp(-x / d0)``, zero on the diagonal.
 
     Parameters
     ----------
-    x : array_like
-        Distance matrix
-    d0 : float
-        Estimate of spatial scale of autocorrelation
+    x
+        Distance matrix, ``(N, N)``.
+    d0
+        Spatial scale of the autocorrelation, in the units of `x`.
 
     Returns
     -------
-    W : numpy.ndarray
-        Weight matrix
+    np.ndarray
+        Weights, ``(N, N)``, each column divided by the sum of the matching
+        row.
     """
 
     with np.errstate(over='ignore'):
@@ -36,28 +41,27 @@ def _make_weight_matrix(x, d0):
 
 
 def estimate_rho_d0(x, y, rho=None, d0=None):
-    """
-    Uses a least-squares fit to estimate `rho` and `d0`
+    """Estimate `rho` and `d0` by a least-squares fit to `y`.
+
+    `y` is Box-Cox transformed and centred, and the residual
+    ``y - rho * W(d0) @ y`` is minimised by Levenberg-Marquardt.
 
     Parameters
     ----------
-    x : array_like
-        Distance matrix
-    y : array_like
-        Dependent brain-imaging variable; all values must be positive in order
-        for successful Box-Cox transformation
-    rho : float, optional
-        Initial guess for rho parameter. Default: 1.0
-    d0 : float, optional
-        Initial guess for d0 (spatial scale of autocorrelation) parameter.
-        Default: 1.0
+    x
+        Distance matrix, ``(N, N)``.
+    y
+        Brain map, ``(N,)``; all values must be positive for the Box-Cox
+        transform.
+    rho
+        Initial value of `rho`; 1.0 if None.
+    d0
+        Initial value of `d0`; 1.0 if None.
 
     Returns
     -------
-    rho_hat : float
-        Estimate of `rho` based on least-squares fit between `x` and `y`
-    d0_hat : float
-        Estimate of `d0` based on least-squares fit between `x` and `y`
+    np.ndarray
+        The estimates ``[rho, d0]``.
     """
 
     def _estimate(parameters, x, y):
@@ -78,32 +82,34 @@ def estimate_rho_d0(x, y, rho=None, d0=None):
 
 def make_surrogate(x, y, rho=None, d0=None, seed=None, return_order=False,
                    return_params=False):
-    """
-    Generates surrogate map of `y`, retaining characteristic spatial features
+    """Generate a surrogate map of `y` with its spatial autocorrelation.
 
     Parameters
     ----------
-    x : array_like
-        Distance matrix
-    y : array_like
-        Dependent brain-imaging variable; all values must be positive
-    rho : float, optional
-        Estimate for rho parameter. If not provided will be estimated from
-        input data. Default: None
-    d0 : float, optional
-        Estimate for d0 parameter. If not provided will be estimated from input
-        data. Default: None
-    return_order : bool, optional
-        Whether to return rank order of generated `surrogate` before values
-        were replaced with `y`
+    x
+        Distance matrix, ``(N, N)``.
+    y
+        Brain map, ``(N,)``; all values must be positive if `rho` or `d0` is
+        estimated.
+    rho, d0
+        Model parameters; both are estimated with :func:`estimate_rho_d0` if
+        either is None.
+    seed
+        Seed of ``np.random.default_rng``.
+    return_order
+        If True, also return the rank order.
+    return_params
+        If True, also return ``(rho, d0)``.
 
     Returns
     -------
-    surrogate : array_like
-        Input `y` matrix, permuted according to surrogate map with similar
-        spatial autocorrelation factor
-    order : array_like
-        Rank-order of `surrogate` before values were replaced with `y`
+    surrogate
+        The values of `y` permuted into the surrogate's rank order, ``(N,)``.
+    order
+        Indices that sort the surrogate before the values of `y` are
+        assigned; returned if `return_order`.
+    params
+        ``(rho, d0)``; returned if `return_params`.
     """
 
     rs = np.random.default_rng(seed)
@@ -131,26 +137,36 @@ def make_surrogate(x, y, rho=None, d0=None, seed=None, return_order=False,
 
 def batch_surrogates(x, y, rho=None, d0=None, seed=None, n_surr=1000,
                      n_jobs=1):
-    """
-    Generates `n_surr` surrogates maps of `y` using Burt-2018 method
+    """Generate `n_surr` surrogate maps of `y` by the Burt 2018 method.
 
     Parameters
     ----------
-    x : (N, N) array_like
-        Distance matrix
-    y : (N,) array_like
-        Dependent brain-imaging variable; all values must be positive
-    n_surr : int, optional
-        Number of surrogates maps to generate. Default: 1000
-    n_jobs : int, optional
-        Number of processes to use while generating surrogate maps. Default: 1
-    seed : {int, None}, optional
-        Random seed for generating surrogates. Default: None
+    x
+        Distance matrix, ``(N, N)``.
+    y
+        Brain map, ``(N,)``; all values must be positive if `rho` or `d0` is
+        estimated.
+    rho, d0
+        Model parameters; both are estimated with :func:`estimate_rho_d0` if
+        either is None.
+    seed
+        Seed of ``np.random.default_rng``, from which each surrogate's seed is
+        drawn.
+    n_surr
+        Number of surrogates.
+    n_jobs
+        Number of parallel jobs (``joblib``). If more than half the entries of
+        ``I - rho * W`` are near zero, a sparse solver is used.
 
     Returns
     -------
-    surrs : (N, `n_surr`)
-        Generated surrogate maps
+    np.ndarray
+        Surrogates, ``(N, n_surr)``.
+
+    Warns
+    -----
+    UserWarning
+        If `n_jobs` is not 1 and joblib is not installed.
     """
 
     try:

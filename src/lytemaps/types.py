@@ -1,16 +1,13 @@
-"""Typed result objects for lytemaps queries.
+"""Typed results of lytemaps fetches.
 
-A lytemaps fetch returns either a bare ``pathlib.Path`` (the
-default, matching templateflow and neuromaps's existing
-contracts) or — when the caller passes ``as_spec=True`` — a
-typed :class:`Spec` subclass carrying the entity tuple, the
-filesystem path, the backend that satisfied the query, and
-optional citation/metadata hints.
+A fetch returns a ``pathlib.Path`` by default, as templateflow and
+neuromaps do. With ``as_spec=True`` it returns a :class:`Spec` subclass
+with the path, the entities of the file, the backend that resolved the
+query, and optional citations and metadata.
 
-Specs are frozen dataclasses; the path field gives the concrete
-``pathlib.Path``. Specs are deliberately not subclasses of
-``Path`` — that would tempt accidental string-coercion and hide
-the metadata.
+Specs are frozen dataclasses and implement ``os.PathLike``. They are not
+subclasses of ``Path``, so that string coercion cannot drop the metadata
+unnoticed.
 """
 from __future__ import annotations
 
@@ -19,175 +16,128 @@ from pathlib import Path
 from typing import Any, Literal, Mapping, Optional
 
 Source = Literal["templateflow", "osf", "user"]
-"""Which backend produced this spec. ``"user"`` is reserved for
-specs the caller constructed directly (e.g., for a local file
-they want to feed into a lytemaps function)."""
+"""Backend that resolved a spec.
+
+``"user"`` marks a spec that the caller constructed, for example for a
+local file.
+"""
 
 
 @dataclass(frozen=True)
 class Spec:
-    """Base class for typed fetch results.
+    """Base class of typed fetch results.
 
-    Every concrete subclass carries:
-
-    - ``path`` — the filesystem path to the resource
-    - ``source`` — which backend resolved the query
-    - ``citation`` — optional tuple of citation strings
-    - ``metadata`` — optional free-form metadata mapping
-
-    Plus per-subclass canonical entity fields (see below).
+    Every subclass has the fields of :class:`Spec` and adds the entity
+    fields of its kind of resource.
     """
 
     path: Path
+    """Path of the file."""
     source: Source
+    """Backend that resolved the query."""
     citation: tuple[str, ...] = ()
-    # Stored as a tuple-of-pairs so Spec stays hashable.
+    """Citations of the resource (DOIs or URLs)."""
     metadata: tuple[tuple[str, Any], ...] = ()
+    """Further metadata as ``(key, value)`` pairs; see
+    :attr:`Spec.metadata_dict`."""
+    # A tuple of pairs rather than a dict keeps Spec hashable.
 
     @property
     def metadata_dict(self) -> Mapping[str, Any]:
-        """Return the metadata as a fresh dict view."""
+        """A new dict of :attr:`Spec.metadata`."""
         return dict(self.metadata)
 
     def __fspath__(self) -> str:
-        """Make specs ``os.PathLike`` so they can be passed
-        directly to ``open()``, ``nib.load()``, etc."""
+        """Return the path, which makes a spec ``os.PathLike``."""
         return str(self.path)
 
 
 @dataclass(frozen=True)
 class TemplateSpec(Spec):
-    """A resource fetched from the template/atlas backbone.
-
-    Carries the canonical entity tuple for a templateflow- or
-    OSF-resolved template file (volume, surface, mask, etc.).
-
-    Attributes
-    ----------
-    template : str
-        The template ID (``"fsLR"``, ``"MNI152NLin2009cAsym"``).
-    suffix : str, optional
-        The file suffix (``"T1w"``, ``"midthickness"``).
-    hemi : str, optional
-        Hemisphere code (``"L"``/``"R"``), if surface.
-    density : str, optional
-        Surface vertex density (``"32k"``, ``"164k"``).
-    resolution : int, optional
-        Volume voxel size in mm.
-    desc : str, optional
-        Free-form descriptor.
-    cohort : int, optional
-        Developmental cohort index.
-    extension : str, optional
-        File extension including the leading dot.
-    """
+    """Template file (volume, surface, mask, ...) with its entities."""
 
     template: str = ""
+    """Template identifier (``"fsLR"``, ``"MNI152NLin2009cAsym"``)."""
     suffix: Optional[str] = None
+    """File suffix (``"T1w"``, ``"midthickness"``)."""
     hemi: Optional[str] = None
+    """Hemisphere of a surface file, ``"L"`` or ``"R"``."""
     density: Optional[str] = None
+    """Vertex density of a surface file (``"32k"``, ``"164k"``)."""
     resolution: Optional[int] = None
+    """Templateflow resolution index (``res-`` entity) of a volume file."""
     desc: Optional[str] = None
+    """Free-form descriptor."""
     cohort: Optional[int] = None
+    """Developmental cohort index."""
     extension: Optional[str] = None
+    """File extension, including the leading dot."""
 
 
 @dataclass(frozen=True)
 class SurfaceSpec(TemplateSpec):
-    """A surface-mesh resource (typically ``.surf.gii``).
-
-    The defaults reflect the canonical "render this" surface:
-    suffix ``midthickness``, extension ``.surf.gii``.
-    """
+    """Surface mesh file, by default a midthickness ``.surf.gii``."""
 
     suffix: str = "midthickness"
+    """File suffix (``"midthickness"``, ``"pial"``, ``"sphere"``, ...)."""
     extension: str = ".surf.gii"
+    """File extension, including the leading dot."""
 
 
 @dataclass(frozen=True)
 class AtlasSpec(TemplateSpec):
-    """A parcellation/atlas resource attached to a template.
-
-    Attributes
-    ----------
-    atlas : str
-        The atlas name (``"Schaefer2018"``, ``"HCP"``, …).
-    scale : int, optional
-        Scale parameter for atlases that ship at multiple
-        resolutions (Schaefer, Lausanne).
-    segmentation : str, optional
-        Variant identifier (``"7n"``, ``"17n"``, ``"aparc"``).
-    label : str, optional
-        Single-label / tissue extractor.
-    """
+    """Parcellation file attached to a template."""
 
     atlas: str = ""
+    """Atlas name (``"Schaefer2018"``, ``"HCP"``, ...)."""
     scale: Optional[int] = None
+    """Scale of an atlas published at several resolutions (Schaefer,
+    Lausanne)."""
     segmentation: Optional[str] = None
+    """Atlas variant (``"7n"``, ``"17n"``, ``"aparc"``)."""
     label: Optional[str] = None
+    """Single label or tissue class."""
 
 
 @dataclass(frozen=True)
 class AnnotationSpec(Spec):
-    """A neuromaps annotation (per-vertex or per-voxel brain map).
+    """neuromaps annotation: a per-vertex or per-voxel brain map.
 
-    Annotations live on OSF and are *not* templateflow content
-    today. The canonical identity tuple is
-    ``(source, desc, space, den_or_res, hemi)``.
-
-    Attributes
-    ----------
-    source : str
-        Provenance — the toolbox or author+year (``"abagen"``,
-        ``"hcps1200"``, ``"neurosynth"``).
-    desc : str
-        Feature within source (``"genepc1"``, ``"thickness"``).
-    space : str
-        The template the annotation lives in (``"fsLR"``,
-        ``"MNI152"``).
-    density : str, optional
-        Surface density if ``space`` is a surface.
-    resolution : int, optional
-        Volume resolution if ``space`` is volumetric.
-    hemi : str, optional
-        Hemisphere if the annotation is surface-and-split.
-    tags : tuple[str, ...]
-        Annotation tags (modality, system, frequency band, …).
+    Annotations are hosted on OSF, not on templateflow. An annotation is
+    identified by ``(source, desc, space, density or resolution, hemi)``.
     """
 
     source: str = ""
+    """Provenance: a toolbox or an author and year (``"abagen"``,
+    ``"hcps1200"``, ``"neurosynth"``)."""
     desc: str = ""
+    """Feature within the source (``"genepc1"``, ``"thickness"``)."""
     space: str = ""
+    """Template of the annotation (``"fsLR"``, ``"MNI152"``)."""
     density: Optional[str] = None
+    """Vertex density, if `space` is a surface."""
     resolution: Optional[int] = None
+    """Voxel resolution, if `space` is volumetric."""
     hemi: Optional[str] = None
+    """Hemisphere of a surface annotation stored per hemisphere."""
     tags: tuple[str, ...] = ()
+    """Annotation tags (modality, system, frequency band, ...)."""
 
 
 @dataclass(frozen=True)
 class TransformSpec(Spec):
-    """A transform file (volumetric warp, surface deformation).
-
-    Attributes
-    ----------
-    from_template : str
-        Source template ID.
-    to_template : str
-        Target template ID.
-    mode : str
-        ``"image"`` or ``"points"`` — what the transform applies
-        to.
-    suffix : str
-        Always ``"xfm"`` for templateflow transform files.
-    extension : str, optional
-        File extension (``".h5"``, ``".mat"``, ``".txt"``).
-    """
+    """Transform file (volumetric warp, surface deformation)."""
 
     from_template: str = ""
+    """Source template identifier."""
     to_template: str = ""
+    """Target template identifier."""
     mode: str = "image"
+    """What the transform applies to, ``"image"`` or ``"points"``."""
     suffix: str = "xfm"
+    """File suffix; ``"xfm"`` for templateflow transforms."""
     extension: Optional[str] = None
+    """File extension (``".h5"``, ``".mat"``, ``".txt"``)."""
 
 
 # ---------------------------------------------------------------------------
@@ -198,24 +148,20 @@ class TransformSpec(Spec):
 def template_metadata_from_description(
     description: Mapping[str, Any],
 ) -> dict[str, Any]:
-    """Extract a lytemaps-friendly metadata mapping from a
-    templateflow ``template_description.json`` payload.
+    """Extract metadata from a templateflow ``template_description.json``.
 
-    The descriptor keys we care about:
+    Parameters
+    ----------
+    description
+        Parsed template description.
 
-    - ``Name`` — long template name
-    - ``Identifier`` — canonical template ID
-    - ``License`` — license string
-    - ``Authors`` — list of authors
-    - ``ReferencesAndLinks`` — list of citations or DOI URLs
-    - ``Species`` — species string (``"Human"``, ``"Macaque"``)
-    - ``Resolution`` — list of resolution values
-    - ``RRID`` — research resource identifier
-
-    Returns a flat dict suitable for stuffing into
-    ``Spec.metadata``. Citation-shaped entries are *not*
-    extracted here (use the dedicated ``citation=`` field on the
-    spec for those).
+    Returns
+    -------
+    dict[str, Any]
+        The entries ``Name``, ``Identifier``, ``License``, ``Authors``,
+        ``Species``, ``Resolution`` and ``RRID`` that are present. Citations
+        (``ReferencesAndLinks``) are returned by
+        :func:`citations_from_description`.
     """
     return {
         k: description[k]
@@ -235,7 +181,7 @@ def template_metadata_from_description(
 def citations_from_description(
     description: Mapping[str, Any],
 ) -> tuple[str, ...]:
-    """Extract the citation tuple from a templateflow descriptor."""
+    """Return the ``ReferencesAndLinks`` of `description` as a tuple."""
     refs = description.get("ReferencesAndLinks", ())
     if isinstance(refs, str):
         return (refs,)
