@@ -107,68 +107,286 @@
   },
   "BMEX": {
     "template_description.json": {
-      "url": ["qpjx6", "6a175f0b057c9bfee28293d7"],
+      "url": [
+        "qpjx6",
+        "6a175f0b057c9bfee28293d7"
+      ],
       "md5": "29c7a06f3a01ed3eaaaedce5a73d0bca"
     },
     "cohort-1_res-08_T2w": {
-      "url": ["qpjx6", "6a175f0cea7c74b6e1829204"],
+      "url": [
+        "qpjx6",
+        "6a175f0cea7c74b6e1829204"
+      ],
       "md5": "10cd2a4cef70d53fc01554667518822e"
     },
     "cohort-2_res-08_T1w": {
-      "url": ["qpjx6", "6a175f0d365b2e64af829b0d"],
+      "url": [
+        "qpjx6",
+        "6a175f0d365b2e64af829b0d"
+      ],
       "md5": "90b082fe1d0f3c5ab9282d2b9693d4bc"
     },
     "cohort-2_res-08_T2w": {
-      "url": ["qpjx6", "6a175f0bd7bb299e22cc768c"],
+      "url": [
+        "qpjx6",
+        "6a175f0bd7bb299e22cc768c"
+      ],
       "md5": "6aa5c257d3221e3fa457ba3816a152dd"
     },
     "cohort-3_res-08_T1w": {
-      "url": ["qpjx6", "6a175f0c365b2e64af829b0b"],
+      "url": [
+        "qpjx6",
+        "6a175f0c365b2e64af829b0b"
+      ],
       "md5": "90b082fe1d0f3c5ab9282d2b9693d4bc"
     },
     "cohort-3_res-08_T2w": {
-      "url": ["qpjx6", "6a175f078b3b06f044f7ce54"],
+      "url": [
+        "qpjx6",
+        "6a175f078b3b06f044f7ce54"
+      ],
       "md5": "6aa5c257d3221e3fa457ba3816a152dd"
     },
     "cohort-4_res-08_T1w": {
-      "url": ["qpjx6", "6a175f0f3ac531f040f7cb40"],
+      "url": [
+        "qpjx6",
+        "6a175f0f3ac531f040f7cb40"
+      ],
       "md5": "d411b861c8afd41141e2a87e4157fd3e"
     },
     "cohort-4_res-08_T2w": {
-      "url": ["qpjx6", "6a175f0dd7bb299e22cc7690"],
+      "url": [
+        "qpjx6",
+        "6a175f0dd7bb299e22cc7690"
+      ],
       "md5": "7adaa653ed5a0fed0e3e41aeb8d4ede9"
     },
     "cohort-5_res-08_T1w": {
-      "url": ["qpjx6", "6a175f0d228de06907cc7b3a"],
+      "url": [
+        "qpjx6",
+        "6a175f0d228de06907cc7b3a"
+      ],
       "md5": "521dfae6c708fb021eaafe6c8853c15d"
     },
     "cohort-5_res-08_T2w": {
-      "url": ["qpjx6", "6a175f0f86a6ec448b829288"],
+      "url": [
+        "qpjx6",
+        "6a175f0f86a6ec448b829288"
+      ],
       "md5": "5716cab3aed2aff34d421bb09e010d92"
     },
     "cohort-6_res-08_T1w": {
-      "url": ["qpjx6", "6a175f0eddadf8f7c44a5d70"],
+      "url": [
+        "qpjx6",
+        "6a175f0eddadf8f7c44a5d70"
+      ],
       "md5": "a340faaff299ab03666c44a10026fbbe"
     },
     "cohort-6_res-08_T2w": {
-      "url": ["qpjx6", "6a175f10eb30319adbf7c7cd"],
+      "url": [
+        "qpjx6",
+        "6a175f10eb30319adbf7c7cd"
+      ],
       "md5": "392bc4504fe0100091fb008253e75b48"
     },
     "cohort-7_res-08_T1w": {
-      "url": ["qpjx6", "6a175f10ccd4eebd66cc7ee6"],
+      "url": [
+        "qpjx6",
+        "6a175f10ccd4eebd66cc7ee6"
+      ],
       "md5": "a340faaff299ab03666c44a10026fbbe"
     },
     "cohort-7_res-08_T2w": {
-      "url": ["qpjx6", "6a175f0f8b3b06f044f7ce57"],
+      "url": [
+        "qpjx6",
+        "6a175f0f8b3b06f044f7ce57"
+      ],
       "md5": "392bc4504fe0100091fb008253e75b48"
     },
     "cohort-8_res-08_T1w": {
-      "url": ["qpjx6", "6a175f10923496f370cc7762"],
+      "url": [
+        "qpjx6",
+        "6a175f10923496f370cc7762"
+      ],
       "md5": "c1bcafb96e42b810992db6515cecd0c2"
     },
     "cohort-8_res-08_T2w": {
-      "url": ["qpjx6", "6a175f0dd7bb299e22cc768e"],
+      "url": [
+        "qpjx6",
+        "6a175f0dd7bb299e22cc768e"
+      ],
       "md5": "5ae33f28d5fc5cd165e5eff04e30e7ff"
+    }
+  },
+  "LifespanStrip": {
+    "template_description.json": {
+      "url": [
+        "qpjx6",
+        "6a193efc0b3920ab11ddce65"
+      ],
+      "md5": "6b6b0d820209c19c17020d25ae531ad7"
+    },
+    "cohort-1_res-2_T1w": {
+      "url": [
+        "qpjx6",
+        "6a193efb301b69153fddd023"
+      ],
+      "md5": "a66d036d8ed41c0764579555eab1003c"
+    },
+    "cohort-1_res-2_desc-brain_mask": {
+      "url": [
+        "qpjx6",
+        "6a193ef80a3651780c592ce2"
+      ],
+      "md5": "80882c7f81ec63e03eecc92d513b2bac"
+    },
+    "cohort-2_res-2_T1w": {
+      "url": [
+        "qpjx6",
+        "6a193efb5238c8171d361cb6"
+      ],
+      "md5": "fa1a240b197cf3a601f3be7a8cf47d6c"
+    },
+    "cohort-2_res-2_desc-brain_mask": {
+      "url": [
+        "qpjx6",
+        "6a193ef80b3920ab11ddce5a"
+      ],
+      "md5": "2bccff28b1d8cd4d223d2e1991284202"
+    },
+    "cohort-3_res-2_T1w": {
+      "url": [
+        "qpjx6",
+        "6a193efcb52ecb6567ddd134"
+      ],
+      "md5": "3f8813a55056c61fe96cbd7cf3f579d7"
+    },
+    "cohort-3_res-2_desc-brain_mask": {
+      "url": [
+        "qpjx6",
+        "6a193ef8b52ecb6567ddd0db"
+      ],
+      "md5": "fa72c129d50284ef17451dfa8b2ba6dc"
+    },
+    "cohort-4_res-2_T1w": {
+      "url": [
+        "qpjx6",
+        "6a193ef90b3920ab11ddce5c"
+      ],
+      "md5": "92add1c8739545ffe9aecee2b9de79b5"
+    },
+    "cohort-4_res-2_desc-brain_mask": {
+      "url": [
+        "qpjx6",
+        "6a193ef85024696ec3361c16"
+      ],
+      "md5": "a6a65216234ceb12c3cdd3dc55e8cb73"
+    },
+    "cohort-5_res-2_T1w": {
+      "url": [
+        "qpjx6",
+        "6a193efb04ff4cd062361bf1"
+      ],
+      "md5": "b48688214b3f85eb74fcc20670f0dd14"
+    },
+    "cohort-5_res-2_desc-brain_mask": {
+      "url": [
+        "qpjx6",
+        "6a193efc5024696ec3361c18"
+      ],
+      "md5": "483f166cb500fe9767e2962ccfd50056"
+    },
+    "cohort-6_res-2_T1w": {
+      "url": [
+        "qpjx6",
+        "6a193ef89f8bbf3f3d361905"
+      ],
+      "md5": "fdfefacd7834b63c734e9625ff3fcfca"
+    },
+    "cohort-6_res-2_desc-brain_mask": {
+      "url": [
+        "qpjx6",
+        "6a193efcaa499a230c592bdc"
+      ],
+      "md5": "172ba9428fc39315f151503d40ccb512"
+    },
+    "cohort-7_res-2_T1w": {
+      "url": [
+        "qpjx6",
+        "6a193efc9f8bbf3f3d36190f"
+      ],
+      "md5": "e313e1cd5a614bc8cb3b377cfb604d5c"
+    },
+    "cohort-7_res-2_desc-brain_mask": {
+      "url": [
+        "qpjx6",
+        "6a193efc3ae8160243592ca3"
+      ],
+      "md5": "de003acea4d790f0b89bd441f6acaf22"
+    },
+    "cohort-8_res-2_T1w": {
+      "url": [
+        "qpjx6",
+        "6a193efc04ff4cd062361bf3"
+      ],
+      "md5": "5f586d0a1d6a75adb37e14a6c33af408"
+    },
+    "cohort-8_res-2_desc-brain_mask": {
+      "url": [
+        "qpjx6",
+        "6a193efb3ae8160243592ca0"
+      ],
+      "md5": "21bd860f31630e5c676e4586c629a156"
+    },
+    "cohort-9_res-2_T1w": {
+      "url": [
+        "qpjx6",
+        "6a193efc5238c8171d361cb8"
+      ],
+      "md5": "9843b342ea70b667fe30eb01c2cc7125"
+    },
+    "cohort-9_res-2_desc-brain_mask": {
+      "url": [
+        "qpjx6",
+        "6a193ef804ff4cd062361bed"
+      ],
+      "md5": "4e3b6d131842d9f9ebbe0b2b98ea0b6f"
+    },
+    "cohort-10_res-2_T1w": {
+      "url": [
+        "qpjx6",
+        "6a193efa3ae8160243592c9e"
+      ],
+      "md5": "6a16bebe50c13f957f99ec7183201eee"
+    },
+    "cohort-10_res-2_desc-brain_mask": {
+      "url": [
+        "qpjx6",
+        "6a193efb9f8bbf3f3d36190d"
+      ],
+      "md5": "a30dede1d3c4a3bb87dab2612c45e912"
+    },
+    "cohort-11_res-2_T1w": {
+      "url": [
+        "qpjx6",
+        "6a193efc5024696ec3361c19"
+      ],
+      "md5": "073e071d539a5b6bd4829040d6f7830e"
+    },
+    "cohort-11_res-2_desc-brain_mask": {
+      "url": [
+        "qpjx6",
+        "6a193efbaa499a230c592bd9"
+      ],
+      "md5": "a30dede1d3c4a3bb87dab2612c45e912"
+    },
+    "res-2_desc-histref_T1w": {
+      "url": [
+        "qpjx6",
+        "6a193ef83ae8160243592c9c"
+      ],
+      "md5": "98c9f4a8d566e9264e5b119364a9cf2a"
     }
   },
   "annotations": [

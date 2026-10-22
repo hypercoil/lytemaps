@@ -32,6 +32,12 @@ DENSITIES = dict(
     # cohort + modality; per-cohort + per-modality selection
     # happens inside ``fetch_bmex``.
     BMEX=['all'],
+    # LifespanStrip templates are 11 age-specific 2mm-iso T1w
+    # brain templates each paired with a binary brain mask, plus
+    # a single shared histogram-matching reference. The 'all' key
+    # is used purely to register the family in DENSITIES; per-
+    # cohort selection happens inside ``fetch_lifespan_strip``.
+    LifespanStrip=['all'],
 )
 """Available densities, or resolutions for MNI152, of each atlas."""
 
@@ -49,6 +55,29 @@ _BMEX_COHORT_ALIAS: Mapping[Any, int] = {
     'month18': 7, 'mo18': 7, '18mo': 7, 7: 7, '7': 7,
     'month24': 8, 'mo24': 8, '24mo': 8, 8: 8, '8': 8,
     'adult': 8,  # Sun et al. NBME 2025: month24 is the adult-applicable variant
+}
+
+
+# Cohort label aliases for LifespanStrip (cohorts 1..11 = Month0,
+# Month3, Month6, Month9, Month12, Month18, Month24, Adolescent,
+# Adult, Elder, Year65-80). The canonical id is the integer; the
+# string labels are convenience for callers who'd rather write
+# ``fetch_lifespan_strip(cohort='adult')`` than ``cohort=9``. The
+# ``Year65-80`` cohort gets the no-hyphen alias ``year65to80`` to
+# stay BIDS-compliant in the filename entity values.
+_LIFESPAN_STRIP_COHORT_ALIAS: Mapping[Any, int] = {
+    'month0': 1, 'mo0': 1, '0mo': 1, 1: 1, '1': 1,
+    'month3': 2, 'mo3': 2, '3mo': 2, 2: 2, '2': 2,
+    'month6': 3, 'mo6': 3, '6mo': 3, 3: 3, '3': 3,
+    'month9': 4, 'mo9': 4, '9mo': 4, 4: 4, '4': 4,
+    'month12': 5, 'mo12': 5, '12mo': 5, 5: 5, '5': 5,
+    'month18': 6, 'mo18': 6, '18mo': 6, 6: 6, '6': 6,
+    'month24': 7, 'mo24': 7, '24mo': 7, 7: 7, '7': 7,
+    'adolescent': 8, 'teen': 8, 8: 8, '8': 8,
+    'adult': 9, 9: 9, '9': 9,
+    'elder': 10, 10: 10, '10': 10,
+    'year65to80': 11, 'year65-80': 11, '65-80': 11, '65to80': 11,
+    11: 11, '11': 11,
 }
 
 
@@ -332,6 +361,148 @@ def fetch_bmex(
             f'{suffix} variant; available: {available}'
         )
     return _fetch_one(ci, suffix)
+
+
+def fetch_lifespan_strip(
+    cohort: Any = 'adult',
+    suffix: str | None = None,
+    verbose: int = 1,
+) -> Bunch | Path:
+    """Fetch LifespanStrip age-specific brain templates + masks.
+
+    The LifespanStrip release (Wang et al., *Nat Biomed Eng* 9:700-715,
+    2025) ships 11 age-specific 2 mm isotropic T1w brain templates,
+    each paired with a binary brain mask, used as the moving
+    image + mask for the atlas-empowered rigid STN + dense-flow
+    registration in the LifespanStrip inference pipeline. The age
+    cohorts span the full lifespan: Month0/3/6/9/12/18/24 for
+    infants, Adolescent for 3-18yr, Adult for 19-64yr, Elder and
+    Year65-80 for >=65yr.
+
+    The templates are in LAS orientation at 128 x 128 x 128 voxels
+    (2 mm**3 isotropic) with intensity in the original ``int16``
+    range (the network normalises to ``[0, 1]`` at inference time;
+    don't pre-normalise here).
+
+    Parameters
+    ----------
+    cohort : int, str, or None, default 'adult'
+        Cohort selector. Accepts the integer index 1-11 or the
+        string labels 'month0', 'month3', ..., 'month24',
+        'adolescent', 'adult', 'elder', 'year65to80'. Pass ``None``
+        to get a Bunch of all 11 (T1w + mask) Bunches keyed by
+        cohort integer.
+    suffix : {'T1w', 'mask'}, optional
+        File-suffix selector. If given, returns a single ``Path``
+        (``T1w`` -> brain template, ``mask`` -> binary brain mask).
+        If ``None``, returns a Bunch with both ``T1w`` and ``mask``
+        ``Path``s for the requested cohort -- the natural unit for
+        feeding into the LifespanStrip model's ``fix_image`` and
+        ``atlas_mask`` inputs.
+    verbose : int
+
+    Returns
+    -------
+    Path or Bunch
+        Single ``Path`` if ``suffix`` is given; a Bunch keyed by
+        ``T1w`` / ``mask`` if ``suffix`` is None and ``cohort`` is
+        specified; a Bunch keyed by ``cohort_<N>`` (each value a
+        T1w + mask sub-Bunch) if both are None.
+
+    Notes
+    -----
+    The histogram-matching reference template (used by the upstream
+    preprocessing pipeline, NOT as conditioning into the network)
+    is fetched separately via :func:`fetch_lifespan_strip_histref`.
+
+    References
+    ----------
+    Wang L., Sun Y., Seidlitz J., Bethlehem R. A. I.,
+    Alexander-Bloch A., Dorfschmidt L., Li G., Elison J. T.,
+    Lin W., Wang L. (2025). A lifespan-generalizable skull-
+    stripping model for magnetic resonance images that leverages
+    prior knowledge from brain atlases. Nature Biomedical
+    Engineering 9:700-715. doi:10.1038/s41551-024-01337-w.
+    """
+    valid_suffixes = ('T1w', 'mask')
+
+    def _fetch_one(ci: int, s: str) -> Path:
+        """Pooch-fetch a single tpl-LifespanStrip file."""
+        if s == 'T1w':
+            stem = f'cohort-{ci}_res-2_T1w'
+        elif s == 'mask':
+            stem = f'cohort-{ci}_res-2_desc-brain_mask'
+        else:
+            raise ValueError(
+                f'fetch_lifespan_strip: unknown suffix {s!r}; '
+                f'available: {valid_suffixes}'
+            )
+        registry_key = f'tpl-LifespanStrip/tpl-LifespanStrip_{stem}.nii.gz'
+        return Path(ATLASES.fetch(registry_key))
+
+    if cohort is None and suffix is None:
+        # Bunch of all 11 cohorts, each a sub-Bunch with T1w + mask.
+        flat: dict[str, Bunch] = {}
+        for ci in range(1, 12):
+            flat[f'cohort_{ci}'] = _bunch_outputs(
+                valid_suffixes,
+                [_fetch_one(ci, s) for s in valid_suffixes],
+                False,
+            )
+        return _bunch_outputs(list(flat.keys()), list(flat.values()), False)
+
+    if cohort is None:
+        raise ValueError(
+            'fetch_lifespan_strip: must specify cohort when suffix is given'
+        )
+
+    if cohort not in _LIFESPAN_STRIP_COHORT_ALIAS:
+        raise ValueError(
+            f'fetch_lifespan_strip: unknown cohort {cohort!r}; available: '
+            f'{sorted({k for k in _LIFESPAN_STRIP_COHORT_ALIAS if isinstance(k, str)})}'
+        )
+    ci = _LIFESPAN_STRIP_COHORT_ALIAS[cohort]
+
+    if suffix is None:
+        # Both T1w + mask for this cohort.
+        return _bunch_outputs(
+            valid_suffixes,
+            [_fetch_one(ci, s) for s in valid_suffixes],
+            False,
+        )
+
+    if suffix not in valid_suffixes:
+        raise ValueError(
+            f'fetch_lifespan_strip: unknown suffix {suffix!r}; '
+            f'available: {valid_suffixes}'
+        )
+    return _fetch_one(ci, suffix)
+
+
+def fetch_lifespan_strip_histref(verbose: int = 1) -> Path:
+    """Fetch the LifespanStrip histogram-matching reference template.
+
+    The upstream preprocessing pipeline (RAI orient -> N4 ->
+    resample -> histogram-match -> min-max) matches every subject
+    volume's intensity histogram to this single shared reference
+    before running the network forward. The template is NOT used as
+    a conditioning input (the cohort-specific brain templates are);
+    it just establishes the intensity range the network expects.
+
+    Returns
+    -------
+    Path to the ``tpl-LifespanStrip_res-2_desc-histref_T1w.nii.gz``
+    file in the lytemaps cache.
+
+    References
+    ----------
+    Wang L. et al. (2025). Nat Biomed Eng 9:700-715. See
+    :func:`fetch_lifespan_strip` for the full citation.
+    """
+    registry_key = (
+        'tpl-LifespanStrip/tpl-LifespanStrip_res-2_desc-histref_T1w.nii.gz'
+    )
+    return Path(ATLASES.fetch(registry_key))
 
 
 def fetch_regfusion(atlas: str, verbose: int = 1) -> Bunch:
